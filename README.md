@@ -51,3 +51,45 @@ Meeting times TBD- maybe Thurs 3:30-4:30 or Monday 4:15-5
 Name candidates for team
   Game goblins? but include a math term?
     -math terms ideas= Integral, coefficient, implicit, convergence, exponential, instantaneous, f(x), + C, concavity, continuity, frustum, hyperbolic functions, absolute extrema
+/////////////////////////////////////////////////////////////////////////
+2/8/24 3:30pm
+Meeting 3
+
+Participants
+  Hannah
+  Felicity (scribe)
+  Arman
+  Anthony
+  Kenneth
+
+Agenda
+** anthony's email with Prof DeMarco **
+team roles
+agree on tools for this first stage-
+  github
+  discord
+  godot- gdscript
+  google docs? I'm not sure how to use github for diagrams/drawing
+discuss timeline for when to start
+  set up a team calendar
+    gantt chart?
+  think about time estimations
+    our project is a bit less design and a bit more implementation since we don't need to worry about the user inputs and stuff like that.
+  list out some preliminary requirements/constraints(platform(s))
+
+Minutes
+decided 
+  platforms- no web apps
+  game genre- typing game
+    -hospital game might be too much for us but well ask tomorrow for more details
+
+We will have a more solid idea before starting on coding.
+
+tools decided on 
+  draw.io
+  trello/gantt chart
+  github
+  discord
+  godot-gdscript
+
+possible team name- linear goblins studios
