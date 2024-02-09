@@ -78,6 +78,7 @@ discuss timeline for when to start
   list out some preliminary requirements/constraints(platform(s))
 
 Minutes
+time th 3:30-4:30
 decided 
   platforms- no web apps
   game genre- typing game
@@ -87,8 +88,7 @@ We will have a more solid idea before starting on coding.
 
 tools decided on 
   draw.io
-  trello/gantt chart
-  github
+  github-also   supports kanban
   discord
   godot-gdscript
 
