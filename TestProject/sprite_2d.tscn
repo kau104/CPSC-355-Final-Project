@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://s8kqrb6wojca"]
+
+[ext_resource type="Texture2D" uid="uid://bgm7rqbwl0b8" path="res://icon.svg" id="1_bhws1"]
+[ext_resource type="Script" path="res://MySprite2D.cs" id="2_krjcq"]
+
+[node name="Sprite2D" type="Sprite2D"]
+position = Vector2(573, 286)
+texture = ExtResource("1_bhws1")
+script = ExtResource("2_krjcq")
