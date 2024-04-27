@@ -1,17 +1,46 @@
-[gd_scene load_steps=2 format=3 uid="uid://desn8nbk1u0h4"]
+[gd_scene load_steps=5 format=3 uid="uid://desn8nbk1u0h4"]
 
 [ext_resource type="Script" path="res://WordObject.cs" id="1_t0vep"]
 
-[node name="WordObject" type="Node2D"]
-position = Vector2(494, 229)
+[sub_resource type="FontFile" id="FontFile_qhrgq"]
+cache/0/64/0/ascent = 0.0
+cache/0/64/0/descent = 0.0
+cache/0/64/0/underline_position = 0.0
+cache/0/64/0/underline_thickness = 0.0
+cache/0/64/0/scale = 1.0
+cache/0/64/0/kerning_overrides/64/0 = Vector2(0, 0)
+cache/0/64/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/64/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+
+[sub_resource type="Theme" id="Theme_rapex"]
+default_font = SubResource("FontFile_qhrgq")
+default_font_size = 64
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4wg0"]
+
+[node name="WordObject" type="Area2D"]
+position = Vector2(700, 425)
 script = ExtResource("1_t0vep")
+metadata/_edit_group_ = true
 
 [node name="WordText" type="Label" parent="."]
-offset_left = -63.0
-offset_top = -47.0
-offset_right = 66.0
-offset_bottom = 41.0
+offset_right = 16.0
+offset_bottom = 87.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = SubResource("Theme_rapex")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.517647, 0.572549, 0, 1)
-theme_override_font_sizes/font_size = 64
-text = "null"
+text = "l"
+
+[node name="WordCollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2(8, 43.5)
+shape = SubResource("RectangleShape2D_u4wg0")
+
+[connection signal="mouse_entered" from="." to="." method="OnMouseEntered"]

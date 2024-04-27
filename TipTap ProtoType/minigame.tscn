@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3 uid="uid://b7t04lpld41lk"]
+
+[ext_resource type="Script" path="res://minigame.cs" id="1_4tmao"]
+[ext_resource type="PackedScene" uid="uid://8rlpti7cfmxg" path="res://word_input.tscn" id="3_1ia4w"]
+[ext_resource type="Texture2D" uid="uid://crbvmelo2wl20" path="res://textures/quit_art.png" id="4_7upc8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ullps"]
+
+[node name="Minigame" type="Node"]
+script = ExtResource("1_4tmao")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.847059, 0.882353, 0.584314, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WordInput" parent="." instance=ExtResource("3_1ia4w")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.0
+offset_top = -74.0
+offset_right = 153.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="WordSpawnTimer" type="Timer" parent="."]
+wait_time = 1.6
+
+[node name="Return" type="Button" parent="."]
+offset_left = 15.0
+offset_top = 734.0
+offset_right = 466.0
+offset_bottom = 929.0
+scale = Vector2(0.5, 0.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ullps")
+icon = ExtResource("4_7upc8")
+
+[connection signal="SubmitWord" from="WordInput" to="." method="OnWordSubmitted"]
+[connection signal="timeout" from="WordSpawnTimer" to="." method="OnWordSpawnTimerTimeout"]
+[connection signal="pressed" from="Return" to="." method="OnReturnPresed"]
