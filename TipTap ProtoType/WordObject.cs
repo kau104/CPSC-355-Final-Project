@@ -3,23 +3,16 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
-public partial class WordObject : Area2D
+public partial class WordObject : Node2D
 {
         [Export]
         public double timeOnScreen = 0;
-        public Label textbox;
-        private CollisionShape2D collision;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-                Visible = false;
-                textbox = GetNode<Label>("WordText");
-                collision = GetNode<CollisionShape2D>("WordCollisionShape");
-
+		var textbox = GetNode<Label>("WordText");
 		int index = (int)(GD.Randi() % wordList.Count);
 		textbox.Text = wordList[index];
-
-                UpdateCollision();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,13 +21,9 @@ public partial class WordObject : Area2D
                 timeOnScreen += delta;
 	}
 
-        public void OnMouseEntered()
-        {
-                GD.Print("TEST");
-        }
-
 	public void CheckWord(string word)
 	{
+		var textbox = GetNode<Label>("WordText");
 		if (textbox.Text == word) QueueFree();
 	}
 
@@ -45,29 +34,13 @@ public partial class WordObject : Area2D
 
         public void highlightWord()
         {
+                var label = GetNode<Label>("WordText");
                 var new_sb = new StyleBoxFlat();
                 new_sb.BgColor = Color.Color8(90,90,190,180);
-                textbox.AddThemeStyleboxOverride("normal", new_sb);
+                label.AddThemeStyleboxOverride("normal", new_sb);
         }
 
-        public bool IsColliding()
-        {
-                return GetOverlappingAreas().Count != 0;
-        }
-
-        public void UpdateCollision()
-        {
-                string word = textbox.Text;
-                Vector2 textSize = textbox.GetThemeFont("font").GetStringSize(word, HorizontalAlignment.Left, -1, 64);
-                var rect = new RectangleShape2D();
-                rect.Size = textSize;
-
-                collision.Shape = rect;
-                collision.Position = new Vector2(textSize.X/2, textSize.Y/2);
-        }
-
-	private List<string> wordList = new List<string>() 
-        {"he", "of", "would", "if", "to", "was", "his", "very", "long", "and",
+	private List<string> wordList = new List<string>() {"he", "of", "would", "if", "to", "was", "his", "very", "long", "and",
         "that", "had", "your", "about", "a", "she", "him", "its", "got", "I",
         "on", "her", "around", "six", "you", "they", "some", "don't", "never",
         "it", "but", "as", "right", "seven", "in", "at", "then", "green", "eight",
