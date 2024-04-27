@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkynpra8usck3"]
+
+[ext_resource type="Texture2D" uid="uid://bwldj3v6e0gjx" path="res://textures/crossroads_art.png" id="1_arjap"]
+[ext_resource type="Script" path="res://crossroads.cs" id="2_idd8l"]
+
+[node name="CrossroadsArt" type="Sprite2D"]
+position = Vector2(710.156, 460.563)
+scale = Vector2(0.693033, 0.693033)
+texture = ExtResource("1_arjap")
+script = ExtResource("2_idd8l")
+
+[node name="Crossroads" type="Button" parent="."]
+offset_left = -489.0
+offset_top = -21.0
+offset_right = 8.0
+offset_bottom = 146.0
+
+[connection signal="pressed" from="Crossroads" to="." method="_on_crossroads_pressed"]

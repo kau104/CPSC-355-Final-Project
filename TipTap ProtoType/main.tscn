@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://b7t04lpld41lk"]
+[gd_scene load_steps=5 format=3 uid="uid://b7t04lpld41lk"]
 
 [ext_resource type="Script" path="res://main.cs" id="1_gcc0y"]
 [ext_resource type="PackedScene" uid="uid://8rlpti7cfmxg" path="res://word_input.tscn" id="1_hwquh"]
 [ext_resource type="PackedScene" uid="uid://desn8nbk1u0h4" path="res://word_object.tscn" id="2_drirw"]
+[ext_resource type="Texture2D" uid="uid://cqwy3la1bcrsd" path="res://textures/tiptaptype level 1 prototype background.png" id="3_t445f"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_gcc0y")
@@ -22,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_t445f")
 
 [node name="WordInput" parent="." instance=ExtResource("1_hwquh")]
 anchors_preset = 7
