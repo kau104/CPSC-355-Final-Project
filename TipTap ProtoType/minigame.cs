@@ -59,7 +59,7 @@ public partial class minigame : Node
 	{
 		GetTree().CallGroup("HighlightedWord", "CheckWord", word);
 		await ToSignal(GetTree().CreateTimer(0.05), "timeout");
-		HighlightNewWord();
+		if (GetTree().GetNodesInGroup("AllWords").Count != 0) HighlightNewWord();
 	}
 
 	private void HighlightNewWord()
