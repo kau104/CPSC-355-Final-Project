@@ -15,7 +15,8 @@ public partial class main_menu : MarginContainer
 
 	public void OnNewGamePressed()
 	{
-		GetTree().ChangeSceneToFile("res://level_select.tscn");
+		GetTree().ChangeSceneToFile("res://crossroads.tscn");
+		Console.Write("TESTING");
 	}
 
 	public void OnQuitPressed()

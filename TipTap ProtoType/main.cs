@@ -62,4 +62,5 @@ public partial class main : Node
 		mostRecentWord.AddToGroup("HighlightedWord");
 		GetTree().CallGroup("HighlightedWord", "highlightWord");
 	}
+
 }
