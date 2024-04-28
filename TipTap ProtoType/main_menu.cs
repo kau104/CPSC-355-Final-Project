@@ -23,7 +23,7 @@ public partial class main_menu : MarginContainer
 	{
 		audioPlayer.Play();
 		await Task.Delay(250);
-		GetTree().ChangeSceneToFile("res://crossraods.tscn");
+		GetTree().ChangeSceneToFile("res://crossroads.tscn");
 		//Console.Write("TESTING");
 	}
 
