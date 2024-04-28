@@ -82,7 +82,7 @@ public partial class minigame : Node
 
 	private void OnReturnPresed()
 	{
-		GetTree().ChangeSceneToFile("res://level_select.tscn");
+		GetTree().ChangeSceneToFile("res://crossroads.tscn");
 	}
 
 }
