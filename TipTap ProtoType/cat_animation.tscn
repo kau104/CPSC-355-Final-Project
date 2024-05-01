@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://cfiv1lno55mtf"]
+[gd_scene load_steps=8 format=3 uid="uid://cfiv1lno55mtf"]
 
 [ext_resource type="Texture2D" uid="uid://husve8n51b2g" path="res://textures/cat_downdown.png" id="1_k3p18"]
 [ext_resource type="Texture2D" uid="uid://ce227441c5ff4" path="res://textures/cat_down.png" id="2_8gee7"]
 [ext_resource type="Texture2D" uid="uid://bvdcy0st1pqj8" path="res://textures/cat_up.png" id="3_8meyl"]
 [ext_resource type="Texture2D" uid="uid://hgyltq0bpd1y" path="res://textures/cat_standing.png" id="4_23h0t"]
 [ext_resource type="Script" path="res://Cat.cs" id="5_xtb2m"]
+[ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/main_menu_art.png" id="6_xw2rx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_edesj"]
 animations = [{
@@ -35,3 +36,13 @@ sprite_frames = SubResource("SpriteFrames_edesj")
 autoplay = "default"
 frame_progress = 0.969424
 script = ExtResource("5_xtb2m")
+
+[node name="mainmenubutton" type="TextureButton" parent="."]
+offset_left = 79.0
+offset_top = 57.0
+offset_right = 703.0
+offset_bottom = 323.0
+scale = Vector2(0.287399, 0.287399)
+texture_normal = ExtResource("6_xw2rx")
+
+[connection signal="pressed" from="mainmenubutton" to="Cat" method="_on_mainmenubutton_pressed"]

@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bkynpra8usck3"]
+[gd_scene load_steps=4 format=3 uid="uid://bkynpra8usck3"]
 
 [ext_resource type="Texture2D" uid="uid://bwldj3v6e0gjx" path="res://textures/crossroads_art.png" id="1_arjap"]
 [ext_resource type="Script" path="res://crossroads.cs" id="2_idd8l"]
+[ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/main_menu_art.png" id="3_alget"]
 
 [node name="CrossroadsArt" type="Sprite2D"]
 position = Vector2(710.156, 460.563)
@@ -10,9 +11,45 @@ texture = ExtResource("1_arjap")
 script = ExtResource("2_idd8l")
 
 [node name="Crossroads" type="Button" parent="."]
-offset_left = -489.0
-offset_top = -21.0
-offset_right = 8.0
-offset_bottom = 146.0
+offset_left = 690.94
+offset_top = 173.783
+offset_right = 901.94
+offset_bottom = 482.783
+
+[node name="Coming Soon!" type="Button" parent="."]
+offset_left = -309.013
+offset_top = 43.9186
+offset_right = -106.013
+offset_bottom = 252.919
+text = "COMING
+ SOON
+"
+
+[node name="Coming Soon!" type="Button" parent="Coming Soon!"]
+offset_left = 585.831
+offset_top = -64.932
+offset_right = 757.831
+offset_bottom = 82.068
+text = "COMING
+ SOON
+"
+
+[node name="TextureButton" type="TextureButton" parent="."]
+offset_left = -141.632
+offset_top = 346.934
+offset_right = 482.368
+offset_bottom = 612.934
+scale = Vector2(0.55097, 0.55097)
+texture_normal = ExtResource("3_alget")
+
+[node name="Button" type="Button" parent="."]
+offset_left = -691.0
+offset_top = 164.0
+offset_right = -358.0
+offset_bottom = 274.0
 
 [connection signal="pressed" from="Crossroads" to="." method="_on_crossroads_pressed"]
+[connection signal="pressed" from="Coming Soon!" to="." method="_on_coming_soon_pressed"]
+[connection signal="pressed" from="Coming Soon!/Coming Soon!" to="." method="_on_coming_soon_pressed"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
