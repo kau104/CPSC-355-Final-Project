@@ -1,0 +1,6 @@
+Main Typing Mechanic:
+  Player enters an entire word/sentence at a time
+  Player presses enter to submit the word
+  The submission is checked and each incorrect character is highlighted/colored red to show errors
+  Player retypes the submission
+  Player continues until correct
