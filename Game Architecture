@@ -4,3 +4,10 @@ Main Typing Mechanic:
   The submission is checked and each incorrect character is highlighted/colored red to show errors
   Player retypes the submission
   Player continues until correct
+
+
+Level Architecture:
+  4 Worlds (1 Tutorial World)
+  Each world has 3 levels with increasing difficulty
+
+  2/3 Secret levels, as well as hidden objects
