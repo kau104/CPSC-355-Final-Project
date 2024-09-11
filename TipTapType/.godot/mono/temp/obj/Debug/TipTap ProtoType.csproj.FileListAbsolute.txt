@@ -1,0 +1,35 @@
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\bin\Debug\TipTap ProtoType.deps.json
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\bin\Debug\TipTap ProtoType.runtimeconfig.json
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\bin\Debug\TipTap ProtoType.dll
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\bin\Debug\TipTap ProtoType.pdb
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\bin\Debug\GodotSharp.dll
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.csproj.AssemblyReference.cache
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.AssemblyInfoInputs.cache
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.AssemblyInfo.cs
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.csproj.CoreCompileInputs.cache
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap P.3C4CAFFA.Up2Date
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.dll
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\refint\TipTap ProtoType.dll
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.pdb
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\TipTap ProtoType.genruntimeconfig.cache
+C:\Users\raiji\OneDrive\Desktop\Kutztown Classes\CSC 354 010\TipTapType-main\TipTap ProtoType\.godot\mono\temp\obj\Debug\ref\TipTap ProtoType.dll
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\bin\Debug\TipTap ProtoType.deps.json
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\bin\Debug\TipTap ProtoType.runtimeconfig.json
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\bin\Debug\TipTap ProtoType.dll
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\bin\Debug\TipTap ProtoType.pdb
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\bin\Debug\GodotSharp.dll
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.csproj.AssemblyReference.cache
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.GeneratedMSBuildEditorConfig.editorconfig
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.AssemblyInfoInputs.cache
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.AssemblyInfo.cs
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.csproj.CoreCompileInputs.cache
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.sourcelink.json
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap P.3C4CAFFA.Up2Date
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.dll
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\refint\TipTap ProtoType.dll
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.pdb
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\TipTap ProtoType.genruntimeconfig.cache
+C:\Development\Github\TipTapType\TipTapType\.godot\mono\temp\obj\Debug\ref\TipTap ProtoType.dll

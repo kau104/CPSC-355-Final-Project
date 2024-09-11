@@ -1,0 +1,114 @@
+[gd_scene load_steps=14 format=3 uid="uid://uey313wipwks"]
+
+[ext_resource type="Texture2D" uid="uid://fimauboen7vm" path="res://textures/title_art.png" id="1_h1qm5"]
+[ext_resource type="Script" path="res://main_menu.cs" id="1_ueqyc"]
+[ext_resource type="Texture2D" uid="uid://cgvqnjmr8fiio" path="res://textures/settings_art.png" id="2_wr2ra"]
+[ext_resource type="Texture2D" uid="uid://crbvmelo2wl20" path="res://textures/quit_art.png" id="3_en51q"]
+[ext_resource type="Texture2D" uid="uid://womq6t0y6rsm" path="res://textures/cat1.png" id="4_7l85g"]
+[ext_resource type="Script" path="res://Cat.cs" id="5_fm7l4"]
+[ext_resource type="Texture2D" uid="uid://bjt3fuav4gt1j" path="res://textures/title_background_art.png" id="5_h2h1e"]
+[ext_resource type="Texture2D" uid="uid://ctdufhgcbeqi1" path="res://textures/cat2.png" id="5_ou2gy"]
+[ext_resource type="Texture2D" uid="uid://be5smh844atsi" path="res://textures/cat3.png" id="6_ng4fq"]
+[ext_resource type="Texture2D" uid="uid://0rwq7rsituoa" path="res://textures/new_game_art.png" id="7_rolc4"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="11_yogxb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ewbf4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_7l85g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ou2gy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ng4fq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ou2gy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rrbsk"]
+
+[node name="Main Menu" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_ueqyc")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 2
+texture = ExtResource("5_h2h1e")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Cat" type="AnimatedSprite2D" parent="MarginContainer/HBoxContainer/CenterContainer"]
+position = Vector2(381.25, 365)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_ewbf4")
+frame = 1
+frame_progress = 0.405592
+script = ExtResource("5_fm7l4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_h1qm5")
+expand_mode = 5
+
+[node name="New Game" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rrbsk")
+icon = ExtResource("7_rolc4")
+
+[node name="Settings" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rrbsk")
+icon = ExtResource("2_wr2ra")
+
+[node name="Quit" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rrbsk")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rrbsk")
+icon = ExtResource("3_en51q")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_yogxb")
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/New Game" to="." method="OnNewGamePressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Settings" to="." method="OnSettingsPressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Quit" to="." method="OnQuitPressed"]
