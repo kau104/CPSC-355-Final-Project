@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TipTap ProtoType")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+50cfe50cd626762fe0d4b3fa57e2f2f5c74bb46f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1fa64e4e0130f43d8fc1c9ecabded97ecd64e664")]
 [assembly: System.Reflection.AssemblyProductAttribute("TipTap ProtoType")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TipTap ProtoType")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
