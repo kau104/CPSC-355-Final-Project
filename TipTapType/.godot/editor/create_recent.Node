@@ -1,3 +1,7 @@
+Label
+RichTextLabel
+LineEdit
+TextEdit
 AudioStreamPlayer2D
 HSlider
 VSlider
