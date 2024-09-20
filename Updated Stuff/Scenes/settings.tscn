@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://bamypvvparqxf"]
+
+[ext_resource type="Script" path="res://Scripts/settings.gd" id="1_p7dgb"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_5jorp"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ynmlc"]
+
+[node name="Settings" type="Node2D"]
+script = ExtResource("1_p7dgb")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1161.0
+offset_bottom = 701.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_right = 1354.0
+offset_bottom = 809.0
+texture = SubResource("CanvasTexture_ynmlc")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 199.0
+offset_right = 1535.0
+offset_bottom = 1003.0
+scale = Vector2(7.21866, 6.78124)
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 427.0
+offset_right = 1138.0
+offset_bottom = 771.0
+text = "Main Menu"
+
+[node name="HSlider" type="HSlider" parent="."]
+offset_left = 326.0
+offset_top = 230.0
+offset_right = 1015.0
+offset_bottom = 398.0
+min_value = -30.0
+max_value = 0.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_5jorp")
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
