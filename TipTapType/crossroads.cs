@@ -1,29 +1,43 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class crossroads : Sprite2D
 {
-	private void _on_crossroads_pressed()
+	private AudioStreamPlayer2D audioPlayer;
+	
+	public override void _Ready()
 	{
+		audioPlayer = GetNode<AudioStreamPlayer2D>("AudioStreamPlayer2D");
+	}
+	
+	private async void _on_crossroads_pressed()
+	{
+		audioPlayer.Play();
+		await Task.Delay(250);
 		GetTree().ChangeSceneToFile("res://minigame.tscn");
 	}
-	private void _on_texture_button_pressed()
+	
+	private async void _on_texture_button_pressed()
 	{
+		audioPlayer.Play();
+		await Task.Delay(250);
 		GetTree().ChangeSceneToFile("res://main_menu.tscn");
-
 	}
 
-	private void _on_coming_soon_pressed()
+	private async void _on_coming_soon_pressed()
 	{
-		GetTree().ChangeSceneToFile("res://cat_animation.tscn");
+		audioPlayer.Play();
+		await Task.Delay(250);
+		var musicController = GetNode("/root/MusicController"); // Access the autoloaded singleton by its path
+		musicController.Call("play_candyMusic");
+		GetTree().ChangeSceneToFile("res://Scenes/CandyLandWorld.tscn");
 	}
 
-
-	private void _on_button_pressed()
+	private async void _on_button_pressed()
 	{
+		audioPlayer.Play();
+		await Task.Delay(250);
 		GetTree().ChangeSceneToFile("res://ScrollTyping.tscn");
 	}
-
-
 }
-

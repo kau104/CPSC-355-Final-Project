@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bkynpra8usck3"]
+[gd_scene load_steps=5 format=3 uid="uid://bkynpra8usck3"]
 
 [ext_resource type="Texture2D" uid="uid://bwldj3v6e0gjx" path="res://textures/crossroads_art.png" id="1_arjap"]
 [ext_resource type="Script" path="res://crossroads.cs" id="2_idd8l"]
 [ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/main_menu_art.png" id="3_alget"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="4_2bm0v"]
 
 [node name="CrossroadsArt" type="Sprite2D"]
 position = Vector2(710.156, 460.563)
@@ -26,6 +27,7 @@ text = "COMING
 "
 
 [node name="Coming Soon!" type="Button" parent="Coming Soon!"]
+layout_mode = 0
 offset_left = 585.831
 offset_top = -64.932
 offset_right = 757.831
@@ -47,6 +49,9 @@ offset_left = -691.0
 offset_top = 164.0
 offset_right = -358.0
 offset_bottom = 274.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_2bm0v")
 
 [connection signal="pressed" from="Crossroads" to="." method="_on_crossroads_pressed"]
 [connection signal="pressed" from="Coming Soon!" to="." method="_on_coming_soon_pressed"]

@@ -9,7 +9,7 @@ public partial class main_menu : MarginContainer
 	{
 		audioPlayer = GetNode<AudioStreamPlayer2D>("AudioStreamPlayer2D");
 		var musicController = GetNode("/root/MusicController"); // Access the autoloaded singleton by its path
-		musicController.Call("play_music");
+		musicController.Call("play_musicFirstTime");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
