@@ -3,7 +3,12 @@ var wordList = ["word1", "word2", "word3", "word4"]
 var current_word: String
 var upcoming_word: String
 var correct_words = 0
+var enterred_word = ""
+var characters_typed_succesfully = 0
+var characters_typed = 0
+var gameStopped = false
 signal correct_word_submitted
+signal text_changed(text: String)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -11,23 +16,49 @@ func _ready():
 	$CurrentWord.text = current_word
 	upcoming_word = wordList.pick_random()
 	$UpcomingWord.text = upcoming_word
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+
 	
-func _on_line_edit_word_submitted(enterred_word):
+func _unhandled_input(event: InputEvent) -> void:
+	if not gameStopped and event is InputEventKey and event.is_pressed() and not event.is_echo():
+		var typed_event = event as InputEventKey
+		if typed_event.get_physical_keycode() == KEY_ENTER:
+			_on_word_submitted()
+			return
+		var key_typed = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
+		enterred_word = enterred_word + key_typed
+		text_changed.emit(enterred_word)
+		
+	
+func _on_word_submitted():
 	if enterred_word == current_word:
 		correct_words += 1
-		$CorrectWords.text = str(correct_words)
+		characters_typed_succesfully += current_word.length()
+		characters_typed += current_word.length()
 		current_word = upcoming_word
 		$CurrentWord.text = upcoming_word
 		upcoming_word = wordList.pick_random()
 		$UpcomingWord.text = upcoming_word
-		$LineEdit._correct()
+		enterred_word = ""
+		text_changed.emit(enterred_word)
 	else:
-		$TypingDisplay._on_word_typer_wrong_word_submitted(current_word, enterred_word)
-		$LineEdit._wrong()
+		var letterStats = $TypingDisplay._on_word_typer_wrong_word_submitted(current_word, enterred_word)
+		characters_typed += letterStats[0]
+		characters_typed_succesfully += letterStats[1]
+		get_tree().paused = true
+		await get_tree().create_timer(1.0).timeout
+		get_tree().paused = false
+		enterred_word = ""
+		text_changed.emit(enterred_word)
+
+
+func _on_timer_timeout():
+	gameStopped = true
+	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
+	$StatDisplay.add_text("Total Letters: %d\n" % characters_typed)
+	$StatDisplay.add_text("Correct Letters: %d\n" % characters_typed_succesfully)
 	pass # Replace with function body.

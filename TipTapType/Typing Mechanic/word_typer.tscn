@@ -1,24 +1,13 @@
 [gd_scene load_steps=6 format=3 uid="uid://ck7j8yjr0xdt8"]
 
 [ext_resource type="Script" path="res://Typing Mechanic/word_typer.gd" id="1_dg0mf"]
-[ext_resource type="Script" path="res://Typing Mechanic/line_edit.gd" id="2_lmodb"]
 [ext_resource type="Script" path="res://Typing Mechanic/current_word.gd" id="3_feu15"]
 [ext_resource type="Script" path="res://Typing Mechanic/upcoming_word.gd" id="4_7w8d7"]
 [ext_resource type="Script" path="res://Typing Mechanic/typing_display.gd" id="5_q7dg4"]
+[ext_resource type="Script" path="res://Typing Mechanic/play_timer.gd" id="6_0qy56"]
 
 [node name="WordTyper" type="Node2D"]
 script = ExtResource("1_dg0mf")
-
-[node name="LineEdit" type="LineEdit" parent="." node_paths=PackedStringArray("shortcut_context")]
-offset_left = 405.0
-offset_top = 548.0
-offset_right = 878.0
-offset_bottom = 603.0
-shortcut_context = NodePath("..")
-shortcut_keys_enabled = false
-selecting_enabled = false
-drag_and_drop_selection_enabled = false
-script = ExtResource("2_lmodb")
 
 [node name="CurrentWord" type="RichTextLabel" parent="."]
 offset_left = 398.0
@@ -26,6 +15,7 @@ offset_top = 297.0
 offset_right = 779.0
 offset_bottom = 342.0
 text = "Word"
+scroll_active = false
 script = ExtResource("3_feu15")
 
 [node name="UpcomingWord" type="RichTextLabel" parent="."]
@@ -34,14 +24,16 @@ offset_top = 219.0
 offset_right = 775.0
 offset_bottom = 264.0
 text = "Next Word"
+scroll_active = false
 script = ExtResource("4_7w8d7")
 
-[node name="CorrectWords" type="RichTextLabel" parent="."]
+[node name="StatDisplay" type="RichTextLabel" parent="."]
 offset_left = 26.0
 offset_top = 127.0
 offset_right = 198.0
-offset_bottom = 172.0
-text = "Correct Words: "
+offset_bottom = 384.0
+text = "--------- Stats -----------"
+scroll_active = false
 
 [node name="TypingDisplay" type="RichTextLabel" parent="."]
 offset_left = 408.0
@@ -50,8 +42,21 @@ offset_right = 871.0
 offset_bottom = 535.0
 bbcode_enabled = true
 text = "This is what you are typing"
+scroll_active = false
 script = ExtResource("5_q7dg4")
 
-[connection signal="text_changed" from="LineEdit" to="TypingDisplay" method="_on_line_edit_text_changed"]
-[connection signal="text_submitted" from="LineEdit" to="LineEdit" method="_on_text_submitted"]
-[connection signal="word_submitted" from="LineEdit" to="." method="_on_line_edit_word_submitted"]
+[node name="Play Timer" type="Node2D" parent="."]
+script = ExtResource("6_0qy56")
+
+[node name="Timer" type="Timer" parent="Play Timer"]
+wait_time = 10.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Play Timer"]
+offset_left = 1070.0
+offset_top = 161.0
+offset_right = 1241.0
+offset_bottom = 226.0
+
+[connection signal="text_changed" from="." to="TypingDisplay" method="_on_word_typer_text_changed"]
+[connection signal="timeout" from="Play Timer/Timer" to="." method="_on_timer_timeout"]

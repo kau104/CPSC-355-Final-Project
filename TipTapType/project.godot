@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 MusicController="*res://autoload/MusicController.tscn"
 GlobalLock="*res://autoload/globalLock.tscn"
+PlayerVariables="*res://Player Variables/player_variables.gd"
 
 [display]
 
