@@ -29,6 +29,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if typed_event.get_physical_keycode() == KEY_ENTER:
 			_on_word_submitted()
 			return
+		if typed_event.get_physical_keycode() == KEY_BACKSPACE:
+			enterred_word = enterred_word.left(enterred_word.length()-1)
+			text_changed.emit(enterred_word)
 		var key_typed = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
 		enterred_word = enterred_word + key_typed
 		text_changed.emit(enterred_word)
