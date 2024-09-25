@@ -19,7 +19,7 @@ var correct_count = 0
 var numcorrect
 var incorrect_count = 0
 var numincorrect
-
+var winCondition = 3
 var attempts = 3
 var triesleft
 var max_attempts = 0
@@ -32,9 +32,10 @@ var endbanner
 # Edited by Kenneth Ly Au
 # Change the original word list to simple candy words
 var word_list = [
-	"Cocoa", "Milk Chocolate", "Dark Chocolate", "Hershey Bar", "Kisses", "Reese's", "Peanut Butter", 
-	"Almonds", "Caramel", "Crunch", "Syrup", "Cookies", "Cream", "Fudge", "S'mores", "Minis", 
-	"Twizzlers", "Truffles", "Wrapper", "Sweet", "Kit Kat", "Cookies & Cream", "Mint", "Crunch"
+	"chocolate", "gummy", "lollipop", "taffy", "caramel", "jellybean", "marshmallow", "toffee",
+	"bonbon", "licorice", "candybar", "peppermint", "nougat", "sourpatch", "fudge", "cottoncandy",
+	"butterscotch", "rockcandy", "jawbreaker", "gumdrop", "truffle", "sugar", "honeycomb", "chewinggum",
+	"mints", "fruitchew", "sweet", "chocolatechips", "gumball", "syrup"
 ]
 
 func _ready():
@@ -69,7 +70,10 @@ func _on_player_input_text_submitted(text):
 			start_new_word()
 			player_input.clear() # Clear the input field for the next word
 			correct_word()
-			if correct_count == 3:
+			if correct_count == winCondition:
+				$VictorySound.play()
+				MusicController.pauseMusic()
+				await get_tree().create_timer(3.1).timeout
 				end_game()
 				
 	else:
@@ -86,10 +90,13 @@ func end_game():
 
 func correct_word():
 	correct_count += 1
+	if(correct_count != winCondition):
+		$CorrectSound.play()
 	numcorrect.text = ": " + str(correct_count)
 
 func incorrect_word():
 	incorrect_count += 1
+	$WrongSound.play()
 	numincorrect.text = ": " + str(incorrect_count)
 # Called when the player types in the input field
 func _on_player_input_text_changed(new_text):

@@ -14,6 +14,10 @@ func play_musicFirstTime():
 func play_music():
 		$Music.stream = menuMusic
 		$Music.play()
+		
+func pauseMusic():
+	$Music.stop()
+	$Music.play()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

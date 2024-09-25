@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://c062l1mhs6wfy"]
+[gd_scene load_steps=4 format=3 uid="uid://dy8hurx0y7oa7"]
 
 [ext_resource type="Script" path="res://Scripts/candly_land_level_3.gd" id="1_p3uae"]
 [ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://tiptaptype level 1 prototype full.png" id="2_y4jsv"]
@@ -165,5 +165,5 @@ vertical_alignment = 3
 [connection signal="pressed" from="MainContainer/QuitButton" to="MainContainer" method="OnQuitButtonPressed"]
 [connection signal="pressed" from="MainContainer/Reset" to="MainContainer" method="OnResetPressed"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="." method="_on_player_input_text_submitted"]
-[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
+[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]

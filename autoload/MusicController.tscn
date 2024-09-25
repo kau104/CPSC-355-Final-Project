@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://d1hb8u84gnqp2"]
-
-[ext_resource type="Script" path="res://autoload/MusicController.gd" id="1_ye08q"]
-
-[node name="MusicController" type="Node"]
-script = ExtResource("1_ye08q")
-
-[node name="Music" type="AudioStreamPlayer" parent="."]
-autoplay = true

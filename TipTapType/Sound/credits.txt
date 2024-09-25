@@ -6,3 +6,9 @@ Game Music Loop 7 "XtremeFreddy":
 
 Error "u_31vnwfmzt6":
 	https://pixabay.com/sound-effects/error-126627/
+
+ringtone musikdj0123:
+	https://pixabay.com/sound-effects/mouse-click-153941/
+
+Ding~u_31vnwfmzt6:
+	https://pixabay.com/sound-effects/ding-126626/

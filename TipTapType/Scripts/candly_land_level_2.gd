@@ -19,7 +19,7 @@ var correct_count = 0
 var numcorrect
 var incorrect_count = 0
 var numincorrect
-
+var winCondition = 3
 var attempts = 3
 var triesleft
 var max_attempts = 0
@@ -73,7 +73,10 @@ func _on_player_input_text_submitted(text):
 			start_new_word()
 			player_input.clear() # Clear the input field for the next word
 			correct_word()
-			if correct_count == 3:
+			if correct_count == winCondition:
+				$VictorySound.play()
+				MusicController.pauseMusic()
+				await get_tree().create_timer(3.1).timeout
 				end_game()
 				
 	else:
@@ -85,15 +88,18 @@ func _on_player_input_text_submitted(text):
 func end_game():
 	endbanner.text = "Purrfect!"
 	#await(get_tree().create_timer(0.5), "timeout")
-	GlobalLock._unlockCandlyLandLevel3Lock()
+	GlobalLock._unlockCandlyLandLevel2Lock()
 	get_tree().change_scene_to_file("res://Scenes/CandyLandWorld.tscn")
 
 func correct_word():
 	correct_count += 1
+	if(correct_count != winCondition):
+		$CorrectSound.play()
 	numcorrect.text = ": " + str(correct_count)
 
 func incorrect_word():
 	incorrect_count += 1
+	$WrongSound.play()
 	numincorrect.text = ": " + str(incorrect_count)
 # Called when the player types in the input field
 func _on_player_input_text_changed(new_text):

@@ -64,6 +64,7 @@ stream = ExtResource("2_tbl22")
 
 [node name="ErrorSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_w8050")
+volume_db = 20.0
 
 [connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
 [connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]

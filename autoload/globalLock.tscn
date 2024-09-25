@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cwq7k4cu0w0pr"]
-
-[ext_resource type="Script" path="res://autoload/global_lock.gd" id="1_n3ovf"]
-
-[node name="GlobalLock" type="Node"]
-script = ExtResource("1_n3ovf")
