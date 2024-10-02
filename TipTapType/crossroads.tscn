@@ -17,23 +17,21 @@ offset_top = 173.783
 offset_right = 901.94
 offset_bottom = 482.783
 
-[node name="Coming Soon!" type="Button" parent="."]
-offset_left = -309.013
-offset_top = 43.9186
-offset_right = -106.013
-offset_bottom = 252.919
-text = "COMING
- SOON
-"
+[node name="Coming Soon2" type="Button" parent="."]
+offset_left = -308.0
+offset_top = 42.0
+offset_right = -79.0
+offset_bottom = 267.0
+text = "COMING SOON
+FOREST LEVEL"
 
-[node name="Coming Soon!" type="Button" parent="Coming Soon!"]
-layout_mode = 0
-offset_left = 585.831
-offset_top = -64.932
-offset_right = 757.831
-offset_bottom = 82.068
-text = "COMING
- SOON
+[node name="Coming Soon1" type="Button" parent="."]
+offset_left = 275.375
+offset_top = -59.9726
+offset_right = 478.375
+offset_bottom = 149.028
+text = "COMING SOON 
+CANDY LEVEL
 "
 
 [node name="TextureButton" type="TextureButton" parent="."]
@@ -54,7 +52,7 @@ offset_bottom = 274.0
 stream = ExtResource("4_2bm0v")
 
 [connection signal="pressed" from="Crossroads" to="." method="_on_crossroads_pressed"]
-[connection signal="pressed" from="Coming Soon!" to="." method="_on_coming_soon_pressed"]
-[connection signal="pressed" from="Coming Soon!/Coming Soon!" to="." method="_on_coming_soon_pressed"]
+[connection signal="pressed" from="Coming Soon2" to="." method="_on_coming_soon_2_pressed"]
+[connection signal="pressed" from="Coming Soon1" to="." method="_on_coming_soon_pressed"]
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

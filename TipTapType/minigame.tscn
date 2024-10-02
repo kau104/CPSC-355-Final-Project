@@ -44,11 +44,11 @@ offset_top = 734.0
 offset_right = 466.0
 offset_bottom = 929.0
 scale = Vector2(0.5, 0.5)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ullps")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ullps")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_ullps")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_ullps")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ullps")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ullps")
 icon = ExtResource("4_7upc8")
 
 [connection signal="SubmitWord" from="WordInput" to="." method="OnWordSubmitted"]

@@ -33,11 +33,11 @@ offset_top = 793.0
 offset_right = 1744.0
 offset_bottom = 988.0
 scale = Vector2(0.187805, 0.187805)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_p5l4t")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_p5l4t")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_p5l4t")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_p5l4t")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_p5l4t")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_p5l4t")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_p5l4t")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p5l4t")
 icon = ExtResource("4_58mi2")
 flat = true
 
