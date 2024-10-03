@@ -1,0 +1,22 @@
+	CandyLandLevel1
+	chocolate gummy lollipop
+	taffy caramel jellybean marshmallow
+	toffee bonbon licorice
+	candybar peppermint nougat
+	sourpatch fudge cottoncandy
+	butterscotch rockcandy jawbreaker
+	gumdrop truffle sugar
+	honeycomb chewinggum mints
+	fruitchew sweet chocolatechips
+	gumball syrup
+	eol
+	
+	CandyLandLevel2
+	I don't like Cocoa. I love Milk Chocolate. Dark Chocolate is gross. 
+	Hershey Bars are great. Please give me 5 Hershey's kisses. Wow you got me Reese's! My mom makes great Peanut Butter cookies.
+	Almonds are worse than chocolate. Caramel or strawberry? Crunch bars are way too good. Syrup will go great!Hmm Grandma's Cookies!
+	Whip Cream please! Double Chocolate Fudge. S'mores need good crackers. What are Minis?
+	Twizzlers are okay. Where do you get Truffles? Throw away the Wrapper.
+	Sugary Sweetness. Kit Kats are the best. 1 Cookies & Cream please!
+	Mint taste like toothpaste. Hot Hot Hot Chocolate.
+	eol

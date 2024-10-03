@@ -18,6 +18,3 @@ private void _on_mainmenubutton_pressed()
 	{
 	}
 }
-
-
-
