@@ -1,21 +1,31 @@
 extends Node2D
-var wordList = ["word1", "word2", "word3", "word4"]
-var current_word: String
-var upcoming_word: String
-var correct_words = 0
-var enterred_word = ""
-var characters_typed_succesfully = 0
-var characters_typed = 0
-var gameStopped = false
+var wordList : Array[String]
+var current_word : String
+var upcoming_word : String
+var correct_words : int
+var enterred_word : String
+var characters_typed_succesfully : int
+var characters_typed : int
+var gameStopped : bool
+const timerLength : int = 60
 signal correct_word_submitted
 signal text_changed(text: String)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	wordList = ["word1", "word2", "word3", "word4"]
+	correct_words = 0
+	enterred_word = ""
+	characters_typed_succesfully = 0
+	characters_typed = 0
+	gameStopped = false
+	
 	current_word = wordList.pick_random()
 	$CurrentWord.text = current_word
 	upcoming_word = wordList.pick_random()
 	$UpcomingWord.text = upcoming_word
+
+	$"Play Timer/Timer".start(timerLength)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -64,4 +74,17 @@ func _on_timer_timeout():
 	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
 	$StatDisplay.add_text("Total Letters: %d\n" % characters_typed)
 	$StatDisplay.add_text("Correct Letters: %d\n" % characters_typed_succesfully)
+
+
+func _on_quit_button_pressed():
+	get_tree().change_scene_to_file("res://crossroads.tscn")
+
+
+func _on_reset_pressed():
+	_ready()
+
+
+func _on_end_pressed():
+	$"Play Timer/Timer".stop()
+	$"Play Timer/Timer".emit_signal("timeout")
 	pass # Replace with function body.

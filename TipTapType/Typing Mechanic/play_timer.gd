@@ -4,7 +4,7 @@ extends Node
 @onready var timer= $Timer
 
 func _ready():
-	timer.start()
+	pass
 
 func time_left_to_live():
 	var time_left = timer.time_left

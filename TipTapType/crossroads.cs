@@ -49,6 +49,6 @@ public partial class crossroads : Sprite2D
 	{
 		audioPlayer.Play();
 		await Task.Delay(250);
-		GetTree().ChangeSceneToFile("res://ScrollTyping.tscn");
+		GetTree().ChangeSceneToFile("res://TutorialLevel1.tscn");
 	}
 }
