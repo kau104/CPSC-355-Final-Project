@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b0afcbv74qno8"]
+[gd_scene load_steps=8 format=3 uid="uid://b0afcbv74qno8"]
 
 [ext_resource type="Script" path="res://Scripts/candly_land_level_1.gd" id="1_5j2p3"]
 [ext_resource type="Texture2D" uid="uid://bbhrch51rxvqj" path="res://textures/L2 3 Layout Guide.png" id="2_36tl6"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="4_akwb6"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="5_26s7m"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="5_y8emv"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="7_n15co"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -177,6 +178,7 @@ stream = ExtResource("5_y8emv")
 volume_db = 10.0
 
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_n15co")
 
 [connection signal="button_down" from="MainContainer/QuitButton" to="." method="_on_quit_button_button_down"]
 [connection signal="pressed" from="MainContainer/QuitButton" to="MainContainer" method="OnQuitButtonPressed"]

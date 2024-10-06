@@ -31,15 +31,7 @@ var endbanner
 
 # Edited by Kenneth Ly Au
 # Change the original word list to simple candy words
-var word_list = [
-	"I don't like Cocoa.", "I love Milk Chocolate.", "Dark Chocolate is gross.", "Hershey Bars are great.", 
-	"Please give me 5 Hershey's kisses.", "Wow you got me Reese's!", "My mom makes great Peanut Butter cookies.", 
-	"Almonds are worse than chocolate.", "Caramel or strawberry?", "Crunch bars are way too good.", 
-	"Syrup will go great!", "Hmm Grandma's Cookies!", "Whip Cream please!", "Double Chocolate Fudge.", 
-	"S'mores need good crackers", "What are Minis?", "Twizzlers are okay.", "Where do you get Truffles?", 
-	"Throw away the Wrapper.", "Sugary Sweetness.", "Kit Kats are the best", "1 Cookies & Cream please!",
-	"Mint taste like toothpaste", "Hot Hot Hot Chocolate"
-]
+var word_list = []
 
 func _ready():
 	# Get references to the Label and LineEdit nodes
@@ -52,8 +44,26 @@ func _ready():
 	wordsremaining =  get_node("MainContainer/WordsLeft")
 	triesleft =  get_node("MainContainer/TriesLeft")
 	# Start the game by displaying the first word
+	populateList()
 	start_new_word()
 
+func populateList():
+	var search_str = "CandyLandLevel2"  # The string you're searching for
+	var file = FileAccess.open("res://Database/wordList.txt", FileAccess.READ)
+	if(file == null):  # Check if the file exists
+		return -1
+	else:
+		#search for the beginning of the word list of a certain level
+		var line = file.get_line().strip_edges() 
+		while(line != search_str): 
+			file.get_line().strip_edges() 
+		#once found the beginning of the level, append to the local level list
+		while(line != "eol"):
+			line = file.get_line().strip_edges()
+			word_list.append_array(line.split(" "))
+			print(word_list)
+	file.close()
+	
 func start_new_word():
 	# Choose a random word from the word_list array
 	var word = word_list[random.randi_range(0, word_list.size() - 1)]

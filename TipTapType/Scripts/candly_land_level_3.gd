@@ -31,21 +31,7 @@ var endbanner
 
 # Edited by Kenneth Ly Au
 # Change the original word list to simple candy words
-var word_list = [
-	"I don't like Cocoa, it is not sweet enough.", "I love Milk Chocolate better than mint.", 
-	"Dark Chocolate taste gross and bad.", "Hershey Bars are great, better King Size!", 
-	"Please give me more than 5 Hershey's kisses.", "Wow you got me Reese's, better share!", 
-	"My mom makes the best Peanut Butter and Chocolate cookies.", 
-	"Tasete Almonds worse than chocolate on cookies", "Would you like, Caramel, Chocolate, or strawberry?", 
-	"Crunch bars are way too good and sweet.", "Syrup will go great on pancakes!", 
-	"Hmm Grandma's Cookies tastes so good!", "More Whip Cream on my cocoa please!", 
-	"3 layer, Hot, Triple, Chocolate, Fudge, cake", "S'mores need good crackers and chocolate", 
-	"What are Minis? I have never had one", "Twizzlers are okay. Crunch bars are better.", 
-	"Where do you get the Truffles from?", "Throw away the wrapper, we got the golden ticket!", 
-	"Herey's Chocolate is just sugary sweetness.", "Kit Kats are the best in sets of 4", 
-	"1 Cookies & Cream ice cream bar please!", "Mint taste like toothpaste and is green", 
-	"Oh we got it! Hot Hot Hot Chocolate!"
-]
+var word_list = []
 
 func _ready():
 	# Get references to the Label and LineEdit nodes
@@ -58,8 +44,26 @@ func _ready():
 	wordsremaining =  get_node("MainContainer/WordsLeft")
 	triesleft =  get_node("MainContainer/TriesLeft")
 	# Start the game by displaying the first word
+	populateList()
 	start_new_word()
 
+func populateList():
+	var search_str = "CandyLandLevel3"  # The string you're searching for
+	var file = FileAccess.open("res://Database/wordList.txt", FileAccess.READ)
+	if(file == null):  # Check if the file exists
+		return -1
+	else:
+		#search for the beginning of the word list of a certain level
+		var line = file.get_line().strip_edges() 
+		while(line != search_str): 
+			file.get_line().strip_edges() 
+		#once found the beginning of the level, append to the local level list
+		while(line != "eol"):
+			line = file.get_line().strip_edges()
+			word_list.append_array(line.split(" "))
+			print(word_list)
+	file.close()
+	
 func start_new_word():
 	# Choose a random word from the word_list array
 	var word = word_list[random.randi_range(0, word_list.size() - 1)]

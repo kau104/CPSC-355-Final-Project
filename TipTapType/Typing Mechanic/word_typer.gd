@@ -13,6 +13,7 @@ signal text_changed(text: String)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	MusicController.play_tutorialMusic()
 	wordList = ["word1", "word2", "word3", "word4"]
 	correct_words = 0
 	enterred_word = ""
@@ -77,14 +78,21 @@ func _on_timer_timeout():
 
 
 func _on_quit_button_pressed():
+	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.25).timeout
+	MusicController.play_music()
 	get_tree().change_scene_to_file("res://crossroads.tscn")
 
 
 func _on_reset_pressed():
+	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.25).timeout
 	_ready()
 
 
 func _on_end_pressed():
+	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.25).timeout
 	$"Play Timer/Timer".stop()
 	$"Play Timer/Timer".emit_signal("timeout")
 	pass # Replace with function body.

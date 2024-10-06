@@ -33,12 +33,6 @@ var endbanner
 var search_str = "CandyLandLevel1"  # The string you're searching for
 # Edited by Kenneth Ly Au
 # Change the original word list to simple candy words
-#var word_list = [
-	#"chocolate", "gummy", "lollipop", "taffy", "caramel", "jellybean", "marshmallow", "toffee",
-	#"bonbon", "licorice", "candybar", "peppermint", "nougat", "sourpatch", "fudge", "cottoncandy",
-	#"butterscotch", "rockcandy", "jawbreaker", "gumdrop", "truffle", "sugar", "honeycomb", "chewinggum",
-	#"mints", "fruitchew", "sweet", "chocolatechips", "gumball", "syrup"
-#]
 var word_list = []
 
 func _ready():
@@ -128,4 +122,6 @@ func _on_player_input_text_changed(new_text):
 	_on_player_input_text_submitted(new_text)
 
 func _on_quit_button_button_down() -> void:
+	$ClickSound.play()
+	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/CandyLandWorld.tscn")

@@ -2,6 +2,7 @@ extends Node
 
 var menuMusic = load("res://Sound/732088__gregorquendel__tchaikovsky-the-seasons-12-december-christmas.mp3")
 var candyMusic = load("res://Sound/game-music-loop-7-145285.mp3")
+var tutorialMusdic = load("res://Sound/upbeat-fashion-lounge-186806.mp3")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Music.stream = menuMusic
@@ -21,7 +22,11 @@ func pauseMusic():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
+	
+func play_tutorialMusic():
+	$Music.stream = tutorialMusdic
+	$Music.play()	
+	
 func play_candyMusic():
-		$Music.stream = candyMusic
-		$Music.play()
+	$Music.stream = candyMusic
+	$Music.play()
