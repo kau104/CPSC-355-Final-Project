@@ -40,7 +40,7 @@ public partial class crossroads : Sprite2D
 		await Task.Delay(250);
 		var musicController = GetNode("/root/MusicController"); // Access the autoloaded singleton by its path
 		musicController.Call("play_candyMusic");
-		GetTree().ChangeSceneToFile("res://cat_animation.tscn");
+		GetTree().ChangeSceneToFile("res://Scenes/ForestWorld.tscn");
 	}
 
 

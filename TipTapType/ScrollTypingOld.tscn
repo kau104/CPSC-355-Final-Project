@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://b6qplw46xcf2n"]
+[gd_scene load_steps=3 format=3 uid="uid://bnid8feouwhyn"]
 
 [ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://tiptaptype level 1 prototype full.png" id="1_j41a2"]
 [ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://woodenboard.jpg" id="2_loi7s"]
@@ -161,5 +161,5 @@ vertical_alignment = 3
 
 [connection signal="pressed" from="MainContainer/QuitButton" to="MainContainer" method="OnQuitButtonPressed"]
 [connection signal="pressed" from="MainContainer/Reset" to="MainContainer" method="OnResetPressed"]
-[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]
+[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]

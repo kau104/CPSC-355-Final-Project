@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyro1c6rlxoan"]
+
+[ext_resource type="Script" path="res://Scripts/forest_world.gd" id="1_okryr"]
+[ext_resource type="Texture2D" uid="uid://b4j6iwwthxtgm" path="res://textures/LevelSelectPlaceholder1.png" id="2_1nn5j"]
+
+[node name="ForestWorld" type="Node2D"]
+script = ExtResource("1_okryr")
+
+[node name="LevelSelectPlaceholder1" type="Sprite2D" parent="."]
+position = Vector2(701.5, 429)
+scale = Vector2(1.27642, 1.2838)
+texture = ExtResource("2_1nn5j")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 5.0
+offset_right = 1398.0
+offset_bottom = 860.0
+
+[node name="Level1btn" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 132.0
+offset_right = 280.0
+offset_bottom = 219.0
+text = "Level 1"
+
+[node name="Level2btn" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 130.0
+offset_right = 548.0
+offset_bottom = 221.0
+text = "Level 2"
+
+[node name="Level3btn" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 136.0
+offset_right = 809.0
+offset_bottom = 225.0
+text = "Level 3"
+
+[node name="Exitbtn" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 316.0
+offset_right = 559.0
+offset_bottom = 347.0
+text = "Exit"
+
+[connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
+[connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]
+[connection signal="pressed" from="Control/Level3btn" to="." method="_on_level_3_btn_pressed"]
+[connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
