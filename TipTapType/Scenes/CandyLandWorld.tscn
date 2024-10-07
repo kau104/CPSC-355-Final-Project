@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cpxh44prelmft"]
+[gd_scene load_steps=6 format=3 uid="uid://cpxh44prelmft"]
 
 [ext_resource type="Script" path="res://Scripts/CandyLandWorld.gd" id="1_jbntl"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_tbl22"]
+[ext_resource type="Texture2D" uid="uid://cxmx52kpkpd4c" path="res://textures/LevelSelectPlaceholder2.png" id="2_xqgkd"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_gmj55"]
@@ -26,6 +27,11 @@ offset_top = -2.0
 offset_right = 24.407
 offset_bottom = 16.9
 texture = SubResource("CanvasTexture_gmj55")
+
+[node name="LevelSelectPlaceholder2" type="Sprite2D" parent="Control"]
+position = Vector2(455, 254)
+scale = Vector2(0.8395, 0.786357)
+texture = ExtResource("2_xqgkd")
 
 [node name="Level1btn" type="Button" parent="Control"]
 layout_mode = 0
