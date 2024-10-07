@@ -25,7 +25,7 @@ PlayerVariables="*res://Player Variables/player_variables.gd"
 
 window/size/viewport_width=1400
 window/size/viewport_height=850
-window/size/resizable=false
+window/stretch/mode="canvas_items"
 
 [dotnet]
 

@@ -44,5 +44,3 @@ public partial class main : Node
 			GetTree().Quit();
 	}
 }
-
-
