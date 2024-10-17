@@ -1,11 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cpxh44prelmft"]
+[gd_scene load_steps=7 format=3 uid="uid://cpxh44prelmft"]
 
 [ext_resource type="Script" path="res://Scripts/CandyLandWorld.gd" id="1_jbntl"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_tbl22"]
 [ext_resource type="Texture2D" uid="uid://cxmx52kpkpd4c" path="res://textures/LevelSelectPlaceholder2.png" id="2_xqgkd"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_gmj55"]
+[ext_resource type="Texture2D" uid="uid://pryxypnhg13h" path="res://textures/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail.png" id="5_ssn52"]
+[ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="6_y50vc"]
 
 [node name="CandyLandWorld" type="Node2D"]
 script = ExtResource("1_jbntl")
@@ -18,51 +18,41 @@ offset_top = 5.0
 offset_right = 884.0
 offset_bottom = 500.0
 
-[node name="TextureRect" type="TextureRect" parent="Control"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.953
-anchor_bottom = 0.98
-offset_top = -2.0
-offset_right = 24.407
-offset_bottom = 16.9
-texture = SubResource("CanvasTexture_gmj55")
-
 [node name="LevelSelectPlaceholder2" type="Sprite2D" parent="Control"]
-position = Vector2(455, 254)
-scale = Vector2(0.8395, 0.786357)
+position = Vector2(698, 421)
+scale = Vector2(1.28839, 1.27474)
 texture = ExtResource("2_xqgkd")
 
 [node name="Level1btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 67.0
-offset_top = 132.0
-offset_right = 280.0
-offset_bottom = 219.0
+offset_left = 196.0
+offset_top = 364.0
+offset_right = 409.0
+offset_bottom = 451.0
 text = "Level 1"
 
 [node name="Level2btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 322.0
-offset_top = 130.0
-offset_right = 548.0
-offset_bottom = 221.0
+offset_left = 637.0
+offset_top = 359.0
+offset_right = 863.0
+offset_bottom = 450.0
 text = "Level 2"
 
 [node name="Level3btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 586.0
-offset_top = 136.0
-offset_right = 809.0
-offset_bottom = 225.0
+offset_left = 1058.0
+offset_top = 358.0
+offset_right = 1281.0
+offset_bottom = 447.0
 text = "Level 3"
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 313.0
-offset_top = 316.0
-offset_right = 559.0
-offset_bottom = 347.0
+offset_left = 577.0
+offset_top = 655.0
+offset_right = 823.0
+offset_bottom = 686.0
 text = "Exit"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
@@ -72,7 +62,19 @@ stream = ExtResource("2_tbl22")
 stream = ExtResource("3_w8050")
 volume_db = 20.0
 
+[node name="Button" type="Button" parent="."]
+offset_left = 906.0
+offset_top = 478.0
+offset_right = 1262.0
+offset_bottom = 834.0
+icon = ExtResource("5_ssn52")
+
+[node name="DingSoundEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_y50vc")
+volume_db = 2.971
+
 [connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
 [connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]
 [connection signal="pressed" from="Control/Level3btn" to="." method="_on_level_3_btn_pressed"]
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
