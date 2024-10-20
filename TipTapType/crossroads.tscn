@@ -6,8 +6,9 @@
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="4_2bm0v"]
 
 [node name="CrossroadsArt" type="Sprite2D"]
-position = Vector2(710.156, 460.563)
-scale = Vector2(0.693033, 0.693033)
+process_mode = 1
+position = Vector2(693, 428)
+scale = Vector2(0.69, 0.69)
 texture = ExtResource("1_arjap")
 script = ExtResource("2_idd8l")
 

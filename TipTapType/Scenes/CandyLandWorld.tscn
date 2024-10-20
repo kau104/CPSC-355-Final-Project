@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cpxh44prelmft"]
+[gd_scene load_steps=8 format=3 uid="uid://cpxh44prelmft"]
 
 [ext_resource type="Script" path="res://Scripts/CandyLandWorld.gd" id="1_jbntl"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_tbl22"]
@@ -6,17 +6,19 @@
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]
 [ext_resource type="Texture2D" uid="uid://pryxypnhg13h" path="res://textures/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail.png" id="5_ssn52"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="6_y50vc"]
+[ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="7_6j03s"]
 
 [node name="CandyLandWorld" type="Node2D"]
 script = ExtResource("1_jbntl")
 
 [node name="Control" type="Control" parent="."]
+process_mode = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 3.0
 offset_top = 5.0
-offset_right = 884.0
-offset_bottom = 500.0
+offset_right = 1406.0
+offset_bottom = 860.0
 
 [node name="LevelSelectPlaceholder2" type="Sprite2D" parent="Control"]
 position = Vector2(698, 421)
@@ -72,6 +74,18 @@ icon = ExtResource("5_ssn52")
 [node name="DingSoundEffect" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_y50vc")
 volume_db = 2.971
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_6j03s")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 278.0
+offset_top = 273.0
+offset_right = 278.0
+offset_bottom = 273.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(1.12, 1)
 
 [connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
 [connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]
