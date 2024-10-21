@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://b7t04lpld41lk"]
 
-[ext_resource type="Script" path="res://main.cs" id="1_gcc0y"]
+[ext_resource type="Script" path="res://prototype stuff/main.cs" id="1_gcc0y"]
 [ext_resource type="PackedScene" uid="uid://8rlpti7cfmxg" path="res://word_input.tscn" id="1_hwquh"]
 [ext_resource type="PackedScene" uid="uid://desn8nbk1u0h4" path="res://word_object.tscn" id="2_drirw"]
-[ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/main_menu_art.png" id="4_58mi2"]
+[ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/words and buttons/main_menu_art.png" id="4_58mi2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p5l4t"]
 

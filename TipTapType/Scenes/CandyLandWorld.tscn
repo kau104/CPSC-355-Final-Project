@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://cpxh44prelmft"]
 
 [ext_resource type="Script" path="res://Scripts/CandyLandWorld.gd" id="1_jbntl"]
+[ext_resource type="Texture2D" uid="uid://dbd4ayj4151cj" path="res://textures/L2 123 hub guide.png" id="2_au0jn"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_tbl22"]
-[ext_resource type="Texture2D" uid="uid://cxmx52kpkpd4c" path="res://textures/LevelSelectPlaceholder2.png" id="2_xqgkd"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]
 [ext_resource type="Texture2D" uid="uid://pryxypnhg13h" path="res://textures/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail.png" id="5_ssn52"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="6_y50vc"]
@@ -21,9 +21,9 @@ offset_right = 1406.0
 offset_bottom = 860.0
 
 [node name="LevelSelectPlaceholder2" type="Sprite2D" parent="Control"]
-position = Vector2(698, 421)
-scale = Vector2(1.28839, 1.27474)
-texture = ExtResource("2_xqgkd")
+position = Vector2(691, 388)
+scale = Vector2(0.828855, 0.820074)
+texture = ExtResource("2_au0jn")
 
 [node name="Level1btn" type="Button" parent="Control"]
 layout_mode = 0

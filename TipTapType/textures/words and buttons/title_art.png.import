@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvy14wpa2l7x"
-path="res://.godot/imported/L1 3 Layout Guide.png-085e2cbf89ea1c0a88f27e123c8577ac.ctex"
+uid="uid://fimauboen7vm"
+path="res://.godot/imported/title_art.png-8babc07351376c11513c578030afd98d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://L1 3 Layout Guide.png"
-dest_files=["res://.godot/imported/L1 3 Layout Guide.png-085e2cbf89ea1c0a88f27e123c8577ac.ctex"]
+source_file="res://textures/words and buttons/title_art.png"
+dest_files=["res://.godot/imported/title_art.png-8babc07351376c11513c578030afd98d.ctex"]
 
 [params]
 

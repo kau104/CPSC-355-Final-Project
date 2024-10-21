@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diclqut25june"
-path="res://.godot/imported/Keyboard.png-80ef85bac88725cab173164579732d75.ctex"
+uid="uid://hs06ug0w53ev"
+path="res://.godot/imported/L3 123 hub guide.png-887b4729d0ceb8a9708d4e77ab4a6974.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Keyboard.png"
-dest_files=["res://.godot/imported/Keyboard.png-80ef85bac88725cab173164579732d75.ctex"]
+source_file="res://textures/L3 123 hub guide.png"
+dest_files=["res://.godot/imported/L3 123 hub guide.png-887b4729d0ceb8a9708d4e77ab4a6974.ctex"]
 
 [params]
 

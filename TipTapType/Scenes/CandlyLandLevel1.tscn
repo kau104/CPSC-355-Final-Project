@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/candly_land_level_1.gd" id="1_5j2p3"]
 [ext_resource type="Texture2D" uid="uid://bbhrch51rxvqj" path="res://textures/L2 3 Layout Guide.png" id="2_36tl6"]
-[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://woodenboard.jpg" id="3_1en7l"]
+[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="3_1en7l"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="4_akwb6"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="5_26s7m"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="5_y8emv"]

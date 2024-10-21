@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://tfrxhkxogmde"]
+[gd_scene load_steps=5 format=3 uid="uid://pw3tkpdn8k2r"]
 
-[ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://tiptaptype level 1 prototype full.png" id="1_32cak"]
-[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://woodenboard.jpg" id="2_1qmf0"]
+[ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://textures/tiptaptype level 1 prototype full (2).png" id="1_32cak"]
+[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="2_1qmf0"]
 [ext_resource type="PackedScene" uid="uid://ck7j8yjr0xdt8" path="res://Typing Mechanic/word_typer.tscn" id="3_nvchf"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="4_h68is"]
 

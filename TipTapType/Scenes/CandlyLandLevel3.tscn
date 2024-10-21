@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://dy8hurx0y7oa7"]
 
 [ext_resource type="Script" path="res://Scripts/candly_land_level_3.gd" id="1_p3uae"]
-[ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://tiptaptype level 1 prototype full.png" id="2_y4jsv"]
-[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://woodenboard.jpg" id="3_ffkou"]
+[ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://textures/tiptaptype level 1 prototype full (2).png" id="2_y4jsv"]
+[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="3_ffkou"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)

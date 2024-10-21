@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://trxh1s5ti5mu"
-path="res://.godot/imported/tiptaptype level 1 prototype full.png-7fbcfdaff6f0088509a26c6dd13d69f4.ctex"
+uid="uid://ds23fde0inqfa"
+path="res://.godot/imported/L1 123 hub GUIDE.png-bbd2d197820288d5380aa30f711d6bec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tiptaptype level 1 prototype full.png"
-dest_files=["res://.godot/imported/tiptaptype level 1 prototype full.png-7fbcfdaff6f0088509a26c6dd13d69f4.ctex"]
+source_file="res://textures/L1 123 hub GUIDE.png"
+dest_files=["res://.godot/imported/L1 123 hub GUIDE.png-bbd2d197820288d5380aa30f711d6bec.ctex"]
 
 [params]
 

@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://bamypvvparqxf"]
+
+[ext_resource type="Script" path="res://settings.cs" id="1_e5ou5"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ynmlc"]
+
+[sub_resource type="GDScript" id="GDScript_ofjbl"]
+
+[node name="Settings" type="Node2D"]
+script = ExtResource("1_e5ou5")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1161.0
+offset_bottom = 701.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_right = 1354.0
+offset_bottom = 809.0
+texture = SubResource("CanvasTexture_ynmlc")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 199.0
+offset_right = 1535.0
+offset_bottom = 1003.0
+scale = Vector2(7.21866, 6.78124)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="Control/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+script = SubResource("GDScript_ofjbl")
+
+[node name="Button" type="Button" parent="Control/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="Control/MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

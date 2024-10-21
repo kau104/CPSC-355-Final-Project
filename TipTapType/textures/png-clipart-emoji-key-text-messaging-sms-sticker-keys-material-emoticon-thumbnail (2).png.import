@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce227441c5ff4"
-path="res://.godot/imported/cat_down.png-89654ffef0d7f7295f3239b919d67d0e.ctex"
+uid="uid://dgplt55f2b31s"
+path="res://.godot/imported/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail (2).png-bf5ef6fa72774e34501abd8c65f35b53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/cat_down.png"
-dest_files=["res://.godot/imported/cat_down.png-89654ffef0d7f7295f3239b919d67d0e.ctex"]
+source_file="res://textures/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail (2).png"
+dest_files=["res://.godot/imported/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail (2).png-bf5ef6fa72774e34501abd8c65f35b53.ctex"]
 
 [params]
 

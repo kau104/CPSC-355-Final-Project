@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fimauboen7vm"
-path="res://.godot/imported/title_art.png-9872a695230d00b3d19be92a83f0567e.ctex"
+uid="uid://trxh1s5ti5mu"
+path="res://.godot/imported/tiptaptype level 1 prototype full (2).png-6e5ef2d2fef84d691fdcda58227d22fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/title_art.png"
-dest_files=["res://.godot/imported/title_art.png-9872a695230d00b3d19be92a83f0567e.ctex"]
+source_file="res://textures/tiptaptype level 1 prototype full (2).png"
+dest_files=["res://.godot/imported/tiptaptype level 1 prototype full (2).png-6e5ef2d2fef84d691fdcda58227d22fc.ctex"]
 
 [params]
 

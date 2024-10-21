@@ -10,6 +10,8 @@ var gameStopped : bool
 const timerLength : int = 60
 signal correct_word_submitted
 signal text_changed(text: String)
+var end_screen_instance = preload("res://Scenes/game_end_screen.tscn")
+var end_screen = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -87,6 +89,9 @@ func _on_quit_button_pressed():
 func _on_reset_pressed():
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
+	if end_screen:
+		end_screen.queue_free()
+		end_screen = null
 	_ready()
 
 
@@ -95,4 +100,7 @@ func _on_end_pressed():
 	await get_tree().create_timer(0.25).timeout
 	$"Play Timer/Timer".stop()
 	$"Play Timer/Timer".emit_signal("timeout")
-	pass # Replace with function body.
+	if end_screen:
+		end_screen.queue_free()
+	end_screen = end_screen_instance.instantiate()
+	add_child(end_screen)

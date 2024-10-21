@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgvqnjmr8fiio"
-path="res://.godot/imported/settings_art.png-505d67dd853687d4adb0d4d4b0c1cbe6.ctex"
+uid="uid://dbd4ayj4151cj"
+path="res://.godot/imported/L2 123 hub guide.png-b20317cbb46c9177eb2cf8d2b31a83da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/settings_art.png"
-dest_files=["res://.godot/imported/settings_art.png-505d67dd853687d4adb0d4d4b0c1cbe6.ctex"]
+source_file="res://textures/L2 123 hub guide.png"
+dest_files=["res://.godot/imported/L2 123 hub guide.png-b20317cbb46c9177eb2cf8d2b31a83da.ctex"]
 
 [params]
 

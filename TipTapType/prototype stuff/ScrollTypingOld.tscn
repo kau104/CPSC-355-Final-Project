@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bnid8feouwhyn"]
 
-[ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://tiptaptype level 1 prototype full.png" id="1_j41a2"]
-[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://woodenboard.jpg" id="2_loi7s"]
+[ext_resource type="Texture2D" uid="uid://trxh1s5ti5mu" path="res://textures/tiptaptype level 1 prototype full (2).png" id="1_4r16e"]
+[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="2_6elg3"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -10,17 +10,17 @@ scale = Vector2(1.2191, 1.35166)
 offset_right = 2310.0
 offset_bottom = 1260.0
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_j41a2")
+texture = ExtResource("1_4r16e")
 
 [node name="ScoreBoard" type="Sprite2D" parent="."]
 position = Vector2(102, 179)
 scale = Vector2(0.488434, 1.1)
-texture = ExtResource("2_loi7s")
+texture = ExtResource("2_6elg3")
 
 [node name="WordBoard" type="Sprite2D" parent="."]
 position = Vector2(516, 78)
 scale = Vector2(0.809609, 0.727778)
-texture = ExtResource("2_loi7s")
+texture = ExtResource("2_6elg3")
 
 [node name="MainContainer" type="Control" parent="."]
 layout_mode = 3

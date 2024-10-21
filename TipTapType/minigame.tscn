@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://b7t04lpld41lk"]
 
 [ext_resource type="Script" path="res://minigame.cs" id="1_4tmao"]
-[ext_resource type="Texture2D" uid="uid://cqwy3la1bcrsd" path="res://textures/tiptaptype level 1 prototype background.png" id="2_xiiyx"]
+[ext_resource type="Texture2D" uid="uid://s0jmypjyrqbc" path="res://textures/L3 3 Layout Guide.png" id="2_0v5fy"]
 [ext_resource type="PackedScene" uid="uid://8rlpti7cfmxg" path="res://word_input.tscn" id="3_1ia4w"]
-[ext_resource type="Texture2D" uid="uid://crbvmelo2wl20" path="res://textures/quit_art.png" id="4_7upc8"]
+[ext_resource type="Texture2D" uid="uid://crbvmelo2wl20" path="res://textures/words and buttons/quit_art.png" id="4_7upc8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ullps"]
 
@@ -14,13 +14,14 @@ script = ExtResource("1_4tmao")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -260.0
-offset_top = -115.0
-offset_right = 260.0
-offset_bottom = 115.0
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 80.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_xiiyx")
+texture = ExtResource("2_0v5fy")
+expand_mode = 1
 
 [node name="WordInput" parent="." instance=ExtResource("3_1ia4w")]
 anchors_preset = 7

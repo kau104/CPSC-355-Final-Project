@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbed5tkx0b4jp"
-path="res://.godot/imported/2024_04_17_0fj_Kleki.png-8d6d79d8cca7c9bf7126ff560005d86b.ctex"
+uid="uid://hgyltq0bpd1y"
+path="res://.godot/imported/cat_standing.png-a5b3547c6a853f44bcdc32ce6038d8bf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/2024_04_17_0fj_Kleki.png"
-dest_files=["res://.godot/imported/2024_04_17_0fj_Kleki.png-8d6d79d8cca7c9bf7126ff560005d86b.ctex"]
+source_file="res://textures/prototype/cat_standing.png"
+dest_files=["res://.godot/imported/cat_standing.png-a5b3547c6a853f44bcdc32ce6038d8bf.ctex"]
 
 [params]
 

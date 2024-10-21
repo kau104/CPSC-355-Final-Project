@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba7c4igxuki40"
-path="res://.godot/imported/woodenboard.jpg-2f2e16c4b10b16b6b160e3f837b4e110.ctex"
+uid="uid://ctdufhgcbeqi1"
+path="res://.godot/imported/cat2.png-0f02e0a013b9eba860bc6d4c64a5dbc6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://woodenboard.jpg"
-dest_files=["res://.godot/imported/woodenboard.jpg-2f2e16c4b10b16b6b160e3f837b4e110.ctex"]
+source_file="res://textures/prototype/cat2.png"
+dest_files=["res://.godot/imported/cat2.png-0f02e0a013b9eba860bc6d4c64a5dbc6.ctex"]
 
 [params]
 
