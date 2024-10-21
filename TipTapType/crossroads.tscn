@@ -1,16 +1,17 @@
 [gd_scene load_steps=5 format=3 uid="uid://bkynpra8usck3"]
 
 [ext_resource type="Texture2D" uid="uid://bwldj3v6e0gjx" path="res://textures/crossroads_art.png" id="1_arjap"]
-[ext_resource type="Script" path="res://crossroads.cs" id="2_idd8l"]
+[ext_resource type="Script" path="res://crossroads.gd" id="2_avvp0"]
 [ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/main_menu_art.png" id="3_alget"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="4_2bm0v"]
 
 [node name="CrossroadsArt" type="Sprite2D"]
 process_mode = 1
-position = Vector2(693, 428)
+position = Vector2(711, 452)
 scale = Vector2(0.69, 0.69)
 texture = ExtResource("1_arjap")
-script = ExtResource("2_idd8l")
+script = ExtResource("2_avvp0")
+metadata/_edit_group_ = true
 
 [node name="Crossroads" type="Button" parent="."]
 offset_left = 690.94

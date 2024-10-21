@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 MusicController="*res://autoload/MusicController.tscn"
 GlobalLock="*res://autoload/globalLock.tscn"
-PlayerVariables="*res://Player Variables/player_variables.gd"
+SavingLoading="*res://GameSaving/saver_loader.gd"
 
 [display]
 
@@ -30,6 +30,10 @@ window/stretch/mode="canvas_items"
 [dotnet]
 
 project/assembly_name="TipTap ProtoType"
+
+[global_group]
+
+Persist="Objects saved as part of save data"
 
 [input]
 

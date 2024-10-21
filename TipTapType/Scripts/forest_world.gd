@@ -21,12 +21,12 @@ func _on_level_1_btn_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/ForestLevel1.tscn")
 
 func _on_level_2_btn_pressed() -> void:
-	if(GlobalLock.checkCandlyLandLevel2Lock() == false):
+	if(GlobalLock.forest_level2_unlocked):
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel2.tscn")
 
 func _on_level_3_btn_pressed() -> void:
-	if(GlobalLock.checkCandlyLandLevel2Lock() == false):
+	if(GlobalLock.forest_level3_unlocked):
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel3.tscn")
 
