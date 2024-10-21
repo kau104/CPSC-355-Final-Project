@@ -77,8 +77,10 @@ func _on_timer_timeout():
 	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
 	$StatDisplay.add_text("Total Letters: %d\n" % characters_typed)
 	$StatDisplay.add_text("Correct Letters: %d\n" % characters_typed_succesfully)
-
-
+	StatsController.correct_words = correct_words
+	StatsController.characters_typed = characters_typed
+#	StatsController.characters_typed_successfully = characters_typed_succesfully
+	
 func _on_quit_button_pressed():
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
@@ -104,3 +106,7 @@ func _on_end_pressed():
 		end_screen.queue_free()
 	end_screen = end_screen_instance.instantiate()
 	add_child(end_screen)
+	
+func calcFinalStats():
+	var wpm = correct_words
+	pass

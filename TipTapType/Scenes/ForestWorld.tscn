@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://cyro1c6rlxoan"]
 
 [ext_resource type="Script" path="res://Scripts/forest_world.gd" id="1_okryr"]
-[ext_resource type="Texture2D" uid="uid://b4j6iwwthxtgm" path="res://textures/LevelSelectPlaceholder1.png" id="2_1nn5j"]
+[ext_resource type="Texture2D" uid="uid://ds23fde0inqfa" path="res://textures/L1 123 hub GUIDE.png" id="2_xojor"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wng12"]
 bg_color = Color(1.2514e-06, 0.721245, 0.317537, 0.776471)
@@ -25,9 +25,9 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 script = ExtResource("1_okryr")
 
 [node name="LevelSelectPlaceholder1" type="Sprite2D" parent="."]
-position = Vector2(701.5, 429)
-scale = Vector2(1.27642, 1.2838)
-texture = ExtResource("2_1nn5j")
+position = Vector2(710, 420)
+scale = Vector2(0.78447, 0.789006)
+texture = ExtResource("2_xojor")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
