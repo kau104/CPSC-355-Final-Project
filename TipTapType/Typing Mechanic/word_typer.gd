@@ -82,14 +82,12 @@ func _on_timer_timeout():
 #	StatsController.characters_typed_successfully = characters_typed_succesfully
 	
 func _on_quit_button_pressed():
-	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
 	MusicController.play_music()
 	get_tree().change_scene_to_file("res://crossroads.tscn")
 
 
 func _on_reset_pressed():
-	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
 	if end_screen:
 		end_screen.queue_free()
@@ -98,7 +96,6 @@ func _on_reset_pressed():
 
 
 func _on_end_pressed():
-	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
 	$"Play Timer/Timer".stop()
 	$"Play Timer/Timer".emit_signal("timeout")

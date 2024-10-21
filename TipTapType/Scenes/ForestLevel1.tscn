@@ -21,6 +21,7 @@ scale = Vector2(0.773958, 0.811111)
 texture = ExtResource("1_q8yhv")
 
 [node name="Exitbtn" type="Button" parent="Control"]
+layout_mode = 0
 offset_right = 350.0
 offset_bottom = 105.0
 text = "Exit"
