@@ -1,18 +1,58 @@
-[gd_scene load_steps=2 format=3 uid="uid://cej6g1h8xm75b"]
+[gd_scene load_steps=10 format=3 uid="uid://cej6g1h8xm75b"]
 
 [ext_resource type="Script" path="res://Scripts/pause_menu.gd" id="1_vjfq3"]
+[ext_resource type="Texture2D" uid="uid://womq6t0y6rsm" path="res://textures/prototype/cat1.png" id="2_dshci"]
+[ext_resource type="Texture2D" uid="uid://ctdufhgcbeqi1" path="res://textures/prototype/cat2.png" id="3_mhotr"]
+[ext_resource type="Texture2D" uid="uid://be5smh844atsi" path="res://textures/prototype/cat3.png" id="4_wytgw"]
+[ext_resource type="Script" path="res://prototype stuff/cat.gd" id="5_1rt75"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="6_r6jqo"]
+
+[sub_resource type="Gradient" id="Gradient_xysxn"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n3g4c"]
+gradient = SubResource("Gradient_xysxn")
+width = 1920
+height = 1080
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.00917431, 0.954128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1m0dh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dshci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mhotr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wytgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mhotr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="PauseMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -2.0
 offset_right = -723.0
-offset_bottom = -516.0
+offset_bottom = -514.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vjfq3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 3.0
+offset_top = 5.0
+offset_right = 913.0
+offset_bottom = 545.0
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 0
@@ -21,16 +61,39 @@ offset_top = 5.0
 offset_right = 913.0
 offset_bottom = 545.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 2
+offset_left = -9.0
+offset_top = 2.0
+offset_right = 1159.0
+offset_bottom = 146.0
+texture = SubResource("GradientTexture2D_n3g4c")
 
-[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="Quit" type="Button" parent="."]
 layout_mode = 2
-text = "Resume"
-
-[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
+offset_left = 489.0
+offset_top = 392.0
+offset_right = 924.0
+offset_bottom = 423.0
 text = "Quit"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[node name="Resume" type="Button" parent="."]
+layout_mode = 2
+offset_left = 493.0
+offset_top = 334.0
+offset_right = 922.0
+offset_bottom = 365.0
+text = "Resume"
+
+[node name="Cat" type="AnimatedSprite2D" parent="."]
+position = Vector2(323, 359)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_1m0dh")
+frame_progress = 0.55749
+script = ExtResource("5_1rt75")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_r6jqo")
+
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Resume" to="." method="_on_resume_pressed"]

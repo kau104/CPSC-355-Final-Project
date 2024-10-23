@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cyro1c6rlxoan"]
+[gd_scene load_steps=10 format=3 uid="uid://cyro1c6rlxoan"]
 
 [ext_resource type="Script" path="res://Scripts/forest_world.gd" id="1_okryr"]
 [ext_resource type="Texture2D" uid="uid://ds23fde0inqfa" path="res://textures/L1 123 hub GUIDE.png" id="2_xojor"]
+[ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="3_o78q4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wng12"]
 bg_color = Color(1.2514e-06, 0.721245, 0.317537, 0.776471)
@@ -74,6 +75,12 @@ offset_top = 37.0
 offset_right = 1376.0
 offset_bottom = 68.0
 text = "Exit"
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_o78q4")]
+offset_left = -32.0
+offset_top = 3.0
+offset_right = -32.0
+offset_bottom = 3.0
 
 [connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
 [connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]

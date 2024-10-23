@@ -7,8 +7,11 @@
 ##/* Purpose: 		CandyLand Overworld Control				  */
 ##/************************************************************/
 extends Node
+
+#variables use to access and use PauseMenu Script
 @onready var pause_menu = $PauseMenu
 var paused = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if GlobalLock.candy_hidden_object_collected:
@@ -19,7 +22,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if(Input.is_action_just_pressed("pause")):
 		pauseMenu()
-
+		
+#uses the pause men script. 1 or true is pause 
 func pauseMenu():
 	if paused:
 		pause_menu.hide()

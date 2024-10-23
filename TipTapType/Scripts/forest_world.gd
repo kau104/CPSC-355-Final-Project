@@ -8,14 +8,28 @@
 ##/************************************************************/
 extends Node
 
+#variables use to access and use PauseMenu Script
+@onready var pause_menu = $PauseMenu
+var paused = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pause_menu.hide()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if(Input.is_action_just_pressed("pause")):
+		pauseMenu()
 
+#uses the pause men script. 1 or true is pause 
+func pauseMenu():
+	if paused:
+		pause_menu.hide()
+		Engine.time_scale = 1
+	else:
+		pause_menu.show()
+		Engine.time_scale = 0
+	paused = !paused
+		
 func _on_level_1_btn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/ForestLevel1.tscn")
