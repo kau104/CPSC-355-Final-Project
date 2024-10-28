@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmr454gp2vufk"]
+
+[ext_resource type="Script" path="res://Scenes/actor.gd" id="1_bkxsq"]
+[ext_resource type="Texture2D" uid="uid://womq6t0y6rsm" path="res://textures/prototype/cat1.png" id="1_dj6ps"]
+[ext_resource type="Script" path="res://Scripts/secretlevel.gd" id="1_rn0lt"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_54tq7"]
+
+[sub_resource type="Curve2D" id="Curve2D_a8c2i"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 9, 308, 0, 0, 0, 0, 1399, 308)
+}
+point_count = 2
+
+[node name="Secretlevel" type="Node2D"]
+script = ExtResource("1_rn0lt")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1100.0
+offset_bottom = 551.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_right = 1402.0
+offset_bottom = 853.0
+texture = SubResource("CanvasTexture_54tq7")
+
+[node name="Path2D" type="Path2D" parent="Control"]
+curve = SubResource("Curve2D_a8c2i")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Control/Path2D"]
+position = Vector2(9, 308)
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Path2D/PathFollow2D"]
+position = Vector2(35.9999, -10)
+scale = Vector2(0.11587, 0.124426)
+texture = ExtResource("1_dj6ps")
+script = ExtResource("1_bkxsq")
+
+[node name="Label" type="Label" parent="Control/Path2D/PathFollow2D"]
+modulate = Color(0, 0, 0, 1)
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hello World"
+
+[node name="TextEdit" type="TextEdit" parent="Control"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="LineEdit" type="LineEdit" parent="Control"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 422.0
+offset_right = 245.063
+offset_bottom = 453.0
+
+[connection signal="text_submitted" from="Control/LineEdit" to="." method="_on_line_edit_text_submitted"]
