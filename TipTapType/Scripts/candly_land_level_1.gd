@@ -14,6 +14,10 @@ var word_label
 var player_input
 var random = RandomNumberGenerator.new()
 
+#set up for the pause menu
+@onready var pause_menu = $PauseMenu
+var paused = false
+
 # Counters
 var correct_count = 0
 var numcorrect
@@ -35,6 +39,20 @@ var search_str = "CandyLandLevel1"  # The string you're searching for
 # Change the original word list to simple candy words
 var word_list = []
 
+func pauseMenu():
+	if(paused):
+		pause_menu.hide()
+		Engine.time_scale = 1
+	else:
+		pause_menu.show()
+		Engine.time_scale = 0
+	paused = !paused
+
+#If the player presses "esc" key, bring up the pause menu
+func _process(delta):
+	if(Input.is_action_just_pressed("pause")):
+		pauseMenu()
+	
 func _ready():
 	# Get references to the Label and LineEdit nodes
 	#word_label = $WordLabel

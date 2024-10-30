@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmr454gp2vufk"]
+
+[ext_resource type="Texture2D" uid="uid://womq6t0y6rsm" path="res://textures/prototype/cat1.png" id="1_dj6ps"]
+[ext_resource type="Script" path="res://Scripts/secretlevel.gd" id="1_rn0lt"]
+[ext_resource type="Script" path="res://Scripts/wordBox.gd" id="3_p6lsd"]
+[ext_resource type="Texture2D" uid="uid://dqslykchu1s1o" path="res://textures/heart-1179054.png" id="4_1vi1l"]
+[ext_resource type="Texture2D" uid="uid://d1pfd2txdw3cq" path="res://textures/L2 3 Chara.png" id="4_ita74"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_54tq7"]
+
+[sub_resource type="Curve2D" id="Curve2D_a8c2i"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 9, 308, 0, 0, 0, 0, 1399, 308)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81047"]
+size = Vector2(828.514, 176.812)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2kqx"]
+size = Vector2(289.449, 544.128)
+
+[node name="Secretlevel" type="Node2D"]
+script = ExtResource("1_rn0lt")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1100.0
+offset_bottom = 551.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_right = 1402.0
+offset_bottom = 853.0
+texture = SubResource("CanvasTexture_54tq7")
+
+[node name="Path2D" type="Path2D" parent="Control"]
+curve = SubResource("Curve2D_a8c2i")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Control/Path2D"]
+position = Vector2(9, 308)
+
+[node name="word" type="Sprite2D" parent="Control/Path2D/PathFollow2D"]
+visible = false
+position = Vector2(35.9999, -10)
+scale = Vector2(0.11587, 0.124426)
+texture = ExtResource("1_dj6ps")
+
+[node name="Area2D" type="Area2D" parent="Control/Path2D/PathFollow2D/word"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Path2D/PathFollow2D/word/Area2D"]
+position = Vector2(86.3044, 184.849)
+shape = SubResource("RectangleShape2D_81047")
+
+[node name="Label" type="Label" parent="Control/Path2D/PathFollow2D"]
+modulate = Color(0, 0, 0, 1)
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hello World"
+script = ExtResource("3_p6lsd")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextEdit" type="TextEdit" parent="Control"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Player" type="Sprite2D" parent="Control"]
+position = Vector2(1356, 308)
+scale = Vector2(0.214198, 0.255455)
+texture = ExtResource("4_ita74")
+
+[node name="PlayerArea2D" type="Area2D" parent="Control/Player"]
+
+[node name="PlayerShape2D" type="CollisionShape2D" parent="Control/Player/PlayerArea2D"]
+position = Vector2(28.0098, -5.87146)
+shape = SubResource("RectangleShape2D_g2kqx")
+
+[node name="LineEdit" type="LineEdit" parent="."]
+offset_left = 186.0
+offset_top = 462.0
+offset_right = 858.0
+offset_bottom = 493.0
+
+[node name="Heart2" type="Sprite2D" parent="."]
+position = Vector2(1188, 798)
+scale = Vector2(0.037, 0.0394157)
+texture = ExtResource("4_1vi1l")
+
+[node name="Heart3" type="Sprite2D" parent="."]
+position = Vector2(1300, 800)
+scale = Vector2(0.037, 0.0394157)
+texture = ExtResource("4_1vi1l")
+
+[node name="Heart1" type="Sprite2D" parent="."]
+position = Vector2(1071, 798)
+scale = Vector2(0.037, 0.0394157)
+texture = ExtResource("4_1vi1l")
+
+[connection signal="area_entered" from="Control/Path2D/PathFollow2D/word/Area2D" to="Control/Path2D/PathFollow2D/Label" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Control/Path2D/PathFollow2D/word/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_shape_entered" from="Control/Player/PlayerArea2D" to="." method="_on_area_2d_body_shape_entered"]
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
