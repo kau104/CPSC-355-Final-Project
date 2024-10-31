@@ -14,6 +14,10 @@ var word_label
 var player_input
 var random = RandomNumberGenerator.new()
 
+#set up for the pause menu
+@onready var pause_menu = $PauseMenu
+var paused = false
+
 # Counters
 var correct_count = 0
 var numcorrect
@@ -29,10 +33,26 @@ var numwordsleft = 6 # can be changed
 var wordsremaining
 var endbanner
 
+#key word to search for
+var search_str = "CandyLandLevel2"  # The string you're searching for
 # Edited by Kenneth Ly Au
 # Change the original word list to simple candy words
 var word_list = []
 
+func pauseMenu():
+	if(paused):
+		pause_menu.hide()
+		Engine.time_scale = 1
+	else:
+		pause_menu.show()
+		Engine.time_scale = 0
+	paused = !paused
+
+#If the player presses "esc" key, bring up the pause menu
+func _process(delta):
+	if(Input.is_action_just_pressed("pause")):
+		pauseMenu()
+	
 func _ready():
 	# Get references to the Label and LineEdit nodes
 	#word_label = $WordLabel
@@ -47,22 +67,32 @@ func _ready():
 	populateList()
 	start_new_word()
 
+#this function contructs strings, char by char, until the level's word list is completed
+#not elegant but it works
 func populateList():
-	var search_str = "CandyLandLevel2"  # The string you're searching for
 	var file = FileAccess.open("res://Database/wordList.txt", FileAccess.READ)
 	if(file == null):  # Check if the file exists
 		return -1
 	else:
 		#search for the beginning of the word list of a certain level
 		var line = file.get_line().strip_edges() 
+		print("file name = " + line)
 		while(line != search_str): 
-			file.get_line().strip_edges() 
+			#file.get_line().strip_edges() 
+			line = file.get_line().strip_edges() 
+			print("line = " + line)
+			#await get_tree().create_timer(0.99).timeout
+			if(line == search_str):
+				break
 		#once found the beginning of the level, append to the local level list
 		while(line != "eol"):
-			line = file.get_line().strip_edges()
-			word_list.append_array(line.split(" "))
+			#line = file.get_line().strip_edges()
+			line = file.get_line().strip_edges() 
+			#word_list.append_array(line.split(" "))
+			word_list.push_back(line)
 			print(word_list)
 	file.close()
+
 	
 func start_new_word():
 	# Choose a random word from the word_list array
@@ -118,4 +148,6 @@ func _on_player_input_text_changed(new_text):
 	_on_player_input_text_submitted(new_text)
 
 func _on_quit_button_button_down() -> void:
+	$ClickSound.play()
+	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/CandyLandWorld.tscn")

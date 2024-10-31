@@ -76,12 +76,20 @@ func populateList():
 	else:
 		#search for the beginning of the word list of a certain level
 		var line = file.get_line().strip_edges() 
+		print("file name = " + line)
 		while(line != search_str): 
-			file.get_line().strip_edges() 
+			#file.get_line().strip_edges() 
+			line = file.get_line().strip_edges() 
+			print("line = " + line)
+			#await get_tree().create_timer(0.99).timeout
+			if(line == search_str):
+				break
 		#once found the beginning of the level, append to the local level list
 		while(line != "eol"):
-			line = file.get_line().strip_edges()
-			word_list.append_array(line.split(" "))
+			#line = file.get_line().strip_edges()
+			line = file.get_line().strip_edges() 
+			#word_list.append_array(line.split(" "))
+			word_list.push_back(line)
 			print(word_list)
 	file.close()
 

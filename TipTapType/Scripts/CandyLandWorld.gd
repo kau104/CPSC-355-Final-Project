@@ -43,7 +43,8 @@ func _on_level_2_btn_pressed() -> void:
 		$AudioStreamPlayer2D.play()
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel2.tscn")
-	$ErrorSound.play()
+	else:
+		$ErrorSound.play()
 
 func _on_level_3_btn_pressed() -> void:
 	if(GlobalLock.candy_level3_unlocked):

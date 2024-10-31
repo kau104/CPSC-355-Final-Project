@@ -1,32 +1,33 @@
-[gd_scene load_steps=8 format=3 uid="uid://m6u5br5wp2b2"]
+[gd_scene load_steps=9 format=3 uid="uid://b70vjib0g406t"]
 
-[ext_resource type="Script" path="res://Scripts/candly_land_level_2.gd" id="1_h50ob"]
-[ext_resource type="Texture2D" uid="uid://bbhrch51rxvqj" path="res://textures/L2 3 Layout Guide.png" id="2_u5bdf"]
-[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="3_1puf2"]
-[ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="4_l0pf3"]
-[ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="5_edcsq"]
-[ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="6_yea6x"]
-[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="7_gl5ee"]
+[ext_resource type="Script" path="res://Scripts/candly_land_level_2.gd" id="1_r55a4"]
+[ext_resource type="Texture2D" uid="uid://bbhrch51rxvqj" path="res://textures/L2 3 Layout Guide.png" id="2_h223q"]
+[ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="3_66u8l"]
+[ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="4_bh473"]
+[ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="5_iwrxx"]
+[ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="6_cuxis"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="7_cjpb5"]
+[ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="8_gjsr0"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
-script = ExtResource("1_h50ob")
+script = ExtResource("1_r55a4")
 
 [node name="TutorialRoom" type="TextureRect" parent="."]
 offset_right = 2310.0
 offset_bottom = 1260.0
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_u5bdf")
+texture = ExtResource("2_h223q")
 
 [node name="ScoreBoard" type="Sprite2D" parent="."]
-position = Vector2(102, 179)
-scale = Vector2(0.488434, 1.1)
-texture = ExtResource("3_1puf2")
+position = Vector2(101.033, 296.741)
+scale = Vector2(0.576999, 1.40492)
+texture = ExtResource("3_66u8l")
 
 [node name="WordBoard" type="Sprite2D" parent="."]
 position = Vector2(516, 78)
 scale = Vector2(0.809609, 0.727778)
-texture = ExtResource("3_1puf2")
+texture = ExtResource("3_66u8l")
 
 [node name="MainContainer" type="Control" parent="."]
 layout_mode = 3
@@ -73,92 +74,92 @@ anchor_left = 0.838
 anchor_top = 0.5
 anchor_right = 0.838
 anchor_bottom = 0.5
-offset_left = 346.48
-offset_top = 209.0
-offset_right = 608.48
-offset_bottom = 256.0
+offset_left = 447.163
+offset_top = 297.388
+offset_right = 709.162
+offset_bottom = 344.388
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Type Here"
 
 [node name="NumCorrect" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 127.0
-offset_top = 100.0
-offset_right = 219.0
-offset_bottom = 123.0
+offset_left = 139.447
+offset_top = 212.332
+offset_right = 231.447
+offset_bottom = 235.332
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = ": 0"
 
 [node name="Correct" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 100.0
-offset_right = 124.0
-offset_bottom = 123.0
+offset_left = 39.3733
+offset_top = 208.632
+offset_right = 101.373
+offset_bottom = 231.632
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Correct"
 
 [node name="NumIncorrect" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 129.0
-offset_top = 147.0
-offset_right = 221.0
-offset_bottom = 170.0
+offset_left = 135.346
+offset_top = 250.803
+offset_right = 227.346
+offset_bottom = 273.803
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = ": 0"
 
 [node name="Incorrect" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 146.0
-offset_right = 130.0
-offset_bottom = 169.0
+offset_left = 34.4516
+offset_top = 247.104
+offset_right = 109.452
+offset_bottom = 270.104
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Incorrect"
 
 [node name="NumWordsLeft" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 133.0
-offset_top = 199.0
-offset_right = 225.0
-offset_bottom = 222.0
+offset_left = 136.166
+offset_top = 293.713
+offset_right = 228.166
+offset_bottom = 316.713
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = ": 6"
 
 [node name="NumTriesLeft" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 130.0
-offset_top = 254.0
-offset_right = 222.0
-offset_bottom = 277.0
+offset_left = 135.346
+offset_top = 337.363
+offset_right = 227.346
+offset_bottom = 360.363
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = ": 3"
 
 [node name="WordsLeft" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 47.0
-offset_top = 199.0
-offset_right = 131.0
-offset_bottom = 222.0
+offset_left = 23.788
+offset_top = 284.835
+offset_right = 107.788
+offset_bottom = 307.835
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Words Left"
 
 [node name="TriesLeft" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 47.0
-offset_top = 255.0
-offset_right = 122.0
-offset_bottom = 278.0
+offset_left = 31.9908
+offset_top = 334.404
+offset_right = 106.991
+offset_bottom = 357.404
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Tries Left"
 
 [node name="EndBanner" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 353.0
-offset_top = -0.999985
-offset_right = 936.0
-offset_bottom = 427.0
+offset_left = 441.309
+offset_top = -31.0729
+offset_right = 1024.31
+offset_bottom = 396.927
 rotation = 0.606855
 theme_override_colors/font_color = Color(0.960784, 0, 0, 1)
 theme_override_font_sizes/font_size = 150
@@ -166,23 +167,30 @@ horizontal_alignment = 1
 vertical_alignment = 3
 
 [node name="CorrectSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("4_l0pf3")
+stream = ExtResource("4_bh473")
 volume_db = 2.0
 
 [node name="WrongSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("5_edcsq")
+stream = ExtResource("5_iwrxx")
 volume_db = 10.0
 
 [node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("6_yea6x")
+stream = ExtResource("6_cuxis")
 volume_db = 10.0
 
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_gl5ee")
+stream = ExtResource("7_cjpb5")
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_gjsr0")]
+visible = false
+offset_left = -125.502
+offset_top = -89.5195
+offset_right = -125.502
+offset_bottom = -89.5195
 
 [connection signal="button_down" from="MainContainer/QuitButton" to="." method="_on_quit_button_button_down"]
 [connection signal="pressed" from="MainContainer/QuitButton" to="MainContainer" method="OnQuitButtonPressed"]
 [connection signal="pressed" from="MainContainer/Reset" to="MainContainer" method="OnResetPressed"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="." method="_on_player_input_text_submitted"]
-[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
+[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]
