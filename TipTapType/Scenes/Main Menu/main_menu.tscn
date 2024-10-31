@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://uey313wipwks"]
 
 [ext_resource type="Texture2D" uid="uid://fimauboen7vm" path="res://textures/words and buttons/title_art.png" id="1_h1qm5"]
-[ext_resource type="Script" path="res://main_menu.gd" id="1_if1vu"]
+[ext_resource type="Script" path="res://Scenes/Main Menu/main_menu.gd" id="1_if1vu"]
 [ext_resource type="Texture2D" uid="uid://cgvqnjmr8fiio" path="res://textures/words and buttons/settings_art.png" id="2_wr2ra"]
 [ext_resource type="Texture2D" uid="uid://crbvmelo2wl20" path="res://textures/words and buttons/quit_art.png" id="3_en51q"]
 [ext_resource type="Texture2D" uid="uid://womq6t0y6rsm" path="res://textures/prototype/cat1.png" id="4_7l85g"]

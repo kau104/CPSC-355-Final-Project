@@ -6,8 +6,9 @@ var correct_words : int
 var enterred_word : String
 var characters_typed_succesfully : int
 var characters_typed : int
+
 var gameStopped : bool
-const timerLength : int = 60
+const timerLength : int = 20
 signal correct_word_submitted
 signal text_changed(text: String)
 var end_screen_instance = preload("res://Scenes/game_end_screen.tscn")
@@ -55,6 +56,7 @@ func _on_word_submitted():
 		correct_words += 1
 		characters_typed_succesfully += current_word.length()
 		characters_typed += current_word.length()
+		_display_stats()
 		current_word = upcoming_word
 		$CurrentWord.text = upcoming_word
 		upcoming_word = wordList.pick_random()
@@ -65,6 +67,7 @@ func _on_word_submitted():
 		var letterStats = $TypingDisplay._on_word_typer_wrong_word_submitted(current_word, enterred_word)
 		characters_typed += letterStats[0]
 		characters_typed_succesfully += letterStats[1]
+		_display_stats()
 		get_tree().paused = true
 		await get_tree().create_timer(1.0).timeout
 		get_tree().paused = false
@@ -74,9 +77,7 @@ func _on_word_submitted():
 
 func _on_timer_timeout():
 	gameStopped = true
-	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
-	$StatDisplay.add_text("Total Letters: %d\n" % characters_typed)
-	$StatDisplay.add_text("Correct Letters: %d\n" % characters_typed_succesfully)
+	_display_stats()
 	StatsController.correct_words = correct_words
 	StatsController.characters_typed = characters_typed
 #	StatsController.characters_typed_successfully = characters_typed_succesfully
@@ -84,7 +85,7 @@ func _on_timer_timeout():
 func _on_quit_button_pressed():
 	await get_tree().create_timer(0.25).timeout
 	MusicController.play_music()
-	get_tree().change_scene_to_file("res://crossroads.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
 
 func _on_reset_pressed():
@@ -107,3 +108,10 @@ func _on_end_pressed():
 func calcFinalStats():
 	var wpm = correct_words
 	pass
+	
+func _display_stats():
+	$StatDisplay.clear()
+	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
+	$StatDisplay.add_text("Accuracy: %.2f%%\n" % (float(characters_typed_succesfully*100)/float(characters_typed)))
+	var timeElapsed : int = timerLength - $"Play Timer/Timer".time_left
+	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*timeElapsed)))

@@ -7,7 +7,7 @@ func _on_new_game_pressed():
 	SavingLoading.load_game()
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://crossroads.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
 func _on_quit_pressed():
 	$AudioStreamPlayer2D.play()

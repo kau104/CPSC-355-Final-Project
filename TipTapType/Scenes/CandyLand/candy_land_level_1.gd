@@ -34,7 +34,7 @@ var wordsremaining
 var endbanner
 
 #key word to search for
-var search_str = "CandyLandLevel2"  # The string you're searching for
+var search_str = "CandyLandLevel1"  # The string you're searching for
 # Edited by Kenneth Ly Au
 # Change the original word list to simple candy words
 var word_list = []
@@ -129,7 +129,7 @@ func end_game():
 	endbanner.text = "Purrfect!"
 	#await(get_tree().create_timer(0.5), "timeout")
 	GlobalLock._unlockCandlyLandLevel2Lock()
-	get_tree().change_scene_to_file("res://Scenes/CandyLandWorld.tscn")
+	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandWorld.tscn")
 
 func correct_word():
 	correct_count += 1
@@ -150,4 +150,4 @@ func _on_player_input_text_changed(new_text):
 func _on_quit_button_button_down() -> void:
 	$ClickSound.play()
 	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://Scenes/CandyLandWorld.tscn")
+	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandWorld.tscn")

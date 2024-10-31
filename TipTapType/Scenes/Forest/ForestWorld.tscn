@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://cyro1c6rlxoan"]
 
-[ext_resource type="Script" path="res://Scripts/forest_world.gd" id="1_okryr"]
+[ext_resource type="Script" path="res://Scenes/Forest/forest_world.gd" id="1_okryr"]
 [ext_resource type="Texture2D" uid="uid://ds23fde0inqfa" path="res://textures/L1 123 hub GUIDE.png" id="2_xojor"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="3_o78q4"]
 

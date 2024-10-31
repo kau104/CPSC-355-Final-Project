@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cpxh44prelmft"]
 
-[ext_resource type="Script" path="res://Scripts/CandyLandWorld.gd" id="1_jbntl"]
+[ext_resource type="Script" path="res://Scenes/CandyLand/CandyLandWorld.gd" id="1_jbntl"]
 [ext_resource type="Texture2D" uid="uid://dbd4ayj4151cj" path="res://textures/L2 123 hub guide.png" id="2_au0jn"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_tbl22"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]

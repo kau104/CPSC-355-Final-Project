@@ -32,7 +32,7 @@ func pauseMenu():
 		
 func _on_level_1_btn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://Scenes/ForestLevel1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel1.tscn")
 
 func _on_level_2_btn_pressed() -> void:
 	if(GlobalLock.forest_level2_unlocked):
@@ -47,4 +47,4 @@ func _on_level_3_btn_pressed() -> void:
 func _on_exitbtn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
 	MusicController.play_music()
-	get_tree().change_scene_to_file("res://crossroads.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")

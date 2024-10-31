@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cgvydl647wtvf"]
 
 [ext_resource type="Texture2D" uid="uid://bvy14wpa2l7x" path="res://textures/L1 3 Layout Guide.png" id="1_q8yhv"]
-[ext_resource type="Script" path="res://Scripts/forest_level_1.gd" id="1_xdr86"]
+[ext_resource type="Script" path="res://Scenes/Forest/forest_level_1.gd" id="1_xdr86"]
 [ext_resource type="Texture2D" uid="uid://diclqut25june" path="res://textures/Keyboard.png" id="2_5af8q"]
 
 [node name="ForestLevel1" type="Node2D"]

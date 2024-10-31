@@ -36,13 +36,13 @@ func pauseMenu():
 func _on_level_1_btn_pressed() -> void:
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel1.tscn")
 
 func _on_level_2_btn_pressed() -> void:
 	if(GlobalLock.candy_level2_unlocked):
 		$AudioStreamPlayer2D.play()
 		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel2.tscn")
+		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel2.tscn")
 	else:
 		$ErrorSound.play()
 
@@ -50,7 +50,7 @@ func _on_level_3_btn_pressed() -> void:
 	if(GlobalLock.candy_level3_unlocked):
 		$AudioStreamPlayer2D.play()
 		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel3.tscn")
+		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel3.tscn")
 	$ErrorSound.play()
 
 
@@ -58,7 +58,7 @@ func _on_exitbtn_pressed() -> void:
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
 	MusicController.play_music()
-	get_tree().change_scene_to_file("res://crossroads.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
 
 func _on_button_pressed() -> void:

@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://drwjh6n1qlpjp"]
 
-[ext_resource type="Script" path="res://Scripts/candly_land_level_3.gd" id="1_8m01e"]
+[ext_resource type="Script" path="res://Scenes/CandyLand/candy_land_level_3.gd" id="1_8m01e"]
 [ext_resource type="Texture2D" uid="uid://bbhrch51rxvqj" path="res://textures/L2 3 Layout Guide.png" id="2_ex56v"]
 [ext_resource type="Texture2D" uid="uid://ba7c4igxuki40" path="res://textures/woodenboard.jpg" id="3_38a0c"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="4_maj3c"]

@@ -15,12 +15,12 @@ func _on_word_typer_wrong_word_submitted(current_word, enterred_word):
 	var cor_letters = 0
 	var letters = 0
 	var new_word = ""
-	for a in current_word:
+	for a in enterred_word:
 		i += 1
-		if i > enterred_word.length():
+		if i > current_word.length():
 			letters += 1
 			new_word += ("[color=blue]" + a + "[/color]")
-		elif enterred_word[i-1] != a:
+		elif current_word[i-1] != a:
 			letters += 1
 			new_word += ("[color=red]" + enterred_word[i-1] + "[/color]")
 		else:
@@ -28,7 +28,6 @@ func _on_word_typer_wrong_word_submitted(current_word, enterred_word):
 			cor_letters += 1
 			new_word += ("[color=green]" + enterred_word[i-1] + "[/color]")
 	parse_bbcode(new_word)
-	print([letters, cor_letters])
 	return [letters, cor_letters]
 
 
