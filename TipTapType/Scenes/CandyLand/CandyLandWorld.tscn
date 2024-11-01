@@ -21,8 +21,8 @@ offset_right = 1406.0
 offset_bottom = 860.0
 
 [node name="LevelSelectPlaceholder2" type="Sprite2D" parent="Control"]
-position = Vector2(963.65, 538.08)
-scale = Vector2(1.00037, 0.985037)
+position = Vector2(957.186, 534.5)
+scale = Vector2(1.0071, 0.991667)
 texture = ExtResource("2_au0jn")
 
 [node name="Level1btn" type="Button" parent="Control"]

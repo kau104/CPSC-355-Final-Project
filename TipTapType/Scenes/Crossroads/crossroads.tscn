@@ -1,39 +1,43 @@
 [gd_scene load_steps=5 format=3 uid="uid://bkynpra8usck3"]
 
-[ext_resource type="Texture2D" uid="uid://bwldj3v6e0gjx" path="res://textures/crossroads_art.png" id="1_arjap"]
+[ext_resource type="Texture2D" uid="uid://w52lni8altfr" path="res://Scenes/Crossroads/placeholder hub guide.png" id="1_ljiay"]
 [ext_resource type="Script" path="res://Scenes/Crossroads/crossroads.gd" id="2_avvp0"]
 [ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/words and buttons/main_menu_art.png" id="3_alget"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="4_2bm0v"]
 
 [node name="CrossroadsArt" type="Sprite2D"]
 process_mode = 1
-position = Vector2(711, 452)
-scale = Vector2(0.69, 0.69)
-texture = ExtResource("1_arjap")
+position = Vector2(961, 540)
 script = ExtResource("2_avvp0")
 metadata/_edit_group_ = true
 
+[node name="PlaceholderHubGuide" type="Sprite2D" parent="."]
+position = Vector2(-9, 4)
+texture = ExtResource("1_ljiay")
+
 [node name="Crossroads" type="Button" parent="."]
-offset_left = 690.94
-offset_top = 173.783
-offset_right = 901.94
-offset_bottom = 482.783
+offset_left = 166.0
+offset_top = 160.0
+offset_right = 316.0
+offset_bottom = 391.0
+text = "Click for
+SNORKLE BEACH"
 
 [node name="Coming Soon2" type="Button" parent="."]
 offset_left = -308.0
 offset_top = 42.0
 offset_right = -79.0
 offset_bottom = 267.0
-text = "COMING SOON
-FOREST LEVEL"
+text = "Click for
+SPOOKY FOREST"
 
 [node name="Coming Soon1" type="Button" parent="."]
-offset_left = 275.375
-offset_top = -59.9726
-offset_right = 478.375
-offset_bottom = 149.028
-text = "COMING SOON 
-CANDY LEVEL
+offset_left = 321.0
+offset_top = 104.0
+offset_right = 524.0
+offset_bottom = 313.001
+text = "Click for
+CANDY LAND
 "
 
 [node name="TextureButton" type="TextureButton" parent="."]
@@ -45,10 +49,12 @@ scale = Vector2(0.55097, 0.55097)
 texture_normal = ExtResource("3_alget")
 
 [node name="Button" type="Button" parent="."]
-offset_left = -691.0
-offset_top = 164.0
-offset_right = -358.0
-offset_bottom = 274.0
+offset_left = -861.0
+offset_top = 267.0
+offset_right = -528.0
+offset_bottom = 377.0
+text = "Click for
+KING'S CASTLE"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_2bm0v")

@@ -16,18 +16,20 @@ offset_right = 1111.0
 offset_bottom = 27.0
 
 [node name="L13LayoutGuide" type="Sprite2D" parent="Control"]
-position = Vector2(-357, 426)
-scale = Vector2(0.773958, 0.811111)
+position = Vector2(-111, 577)
+scale = Vector2(0.996603, 1.04444)
 texture = ExtResource("1_q8yhv")
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
-offset_right = 350.0
-offset_bottom = 105.0
+offset_left = 489.0
+offset_top = 24.0
+offset_right = 839.0
+offset_bottom = 129.0
 text = "Exit"
 
 [node name="Keyboard" type="Sprite2D" parent="."]
-position = Vector2(713, 712)
+position = Vector2(980, 979)
 texture = ExtResource("2_5af8q")
 
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]

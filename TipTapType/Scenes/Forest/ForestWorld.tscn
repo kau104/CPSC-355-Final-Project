@@ -25,62 +25,62 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 [node name="ForestWorld" type="Node2D"]
 script = ExtResource("1_okryr")
 
+[node name="PauseMenu" parent="." instance=ExtResource("3_o78q4")]
+offset_left = 163.0
+offset_top = 31.0
+offset_right = 163.0
+offset_bottom = 31.0
+
 [node name="LevelSelectPlaceholder1" type="Sprite2D" parent="."]
-position = Vector2(710, 420)
-scale = Vector2(0.78447, 0.789006)
+position = Vector2(942.378, 551.468)
+scale = Vector2(1.02653, 1.03247)
 texture = ExtResource("2_xojor")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 12.0
-offset_top = 6.0
-offset_right = 1407.0
-offset_bottom = 861.0
+offset_left = 57.0
+offset_top = 56.0
+offset_right = 1831.0
+offset_bottom = 1068.0
 
 [node name="Level1btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 187.0
-offset_top = 187.0
-offset_right = 468.0
-offset_bottom = 627.0
+offset_left = 194.0
+offset_top = 257.0
+offset_right = 475.0
+offset_bottom = 697.0
 theme_override_styles/hover = SubResource("StyleBoxFlat_wng12")
 theme_override_styles/normal = SubResource("StyleBoxFlat_npv0p")
 text = "Click me"
 
 [node name="Level2btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 588.0
-offset_top = 178.0
-offset_right = 888.0
-offset_bottom = 627.0
+offset_left = 740.0
+offset_top = 283.0
+offset_right = 1040.0
+offset_bottom = 732.0
 theme_override_styles/hover = SubResource("StyleBoxFlat_4ba6m")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8f82t")
 text = "Level 2"
 
 [node name="Level3btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 1051.0
-offset_top = 193.0
-offset_right = 1329.0
-offset_bottom = 612.0
+offset_left = 1264.0
+offset_top = 334.0
+offset_right = 1542.0
+offset_bottom = 753.0
 theme_override_styles/hover = SubResource("StyleBoxFlat_gkva5")
 theme_override_styles/normal = SubResource("StyleBoxFlat_p2ypn")
 text = "Level 3"
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 1130.0
-offset_top = 37.0
-offset_right = 1376.0
-offset_bottom = 68.0
+offset_left = 1559.0
+offset_top = 19.0
+offset_right = 1805.0
+offset_bottom = 50.0
 text = "Exit"
-
-[node name="PauseMenu" parent="." instance=ExtResource("3_o78q4")]
-offset_left = -32.0
-offset_top = 3.0
-offset_right = -32.0
-offset_bottom = 3.0
 
 [connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
 [connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]
