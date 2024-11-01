@@ -14,8 +14,8 @@ scale = Vector2(1.2191, 1.35166)
 script = ExtResource("1_5j2p3")
 
 [node name="TutorialRoom" type="TextureRect" parent="."]
-offset_right = 2310.0
-offset_bottom = 1260.0
+offset_right = 3152.0
+offset_bottom = 1583.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_36tl6")
 
@@ -25,7 +25,7 @@ scale = Vector2(0.576999, 1.40492)
 texture = ExtResource("3_1en7l")
 
 [node name="WordBoard" type="Sprite2D" parent="."]
-position = Vector2(516, 78)
+position = Vector2(816.176, 88.0399)
 scale = Vector2(0.809609, 0.727778)
 texture = ExtResource("3_1en7l")
 
@@ -37,18 +37,18 @@ offset_bottom = 40.0
 
 [node name="QuitButton" type="Button" parent="MainContainer"]
 layout_mode = 0
-offset_left = 1040.0
-offset_top = 1.0
-offset_right = 1154.0
-offset_bottom = 47.0
+offset_left = 1416.62
+offset_top = 30.3331
+offset_right = 1530.62
+offset_bottom = 76.3331
 text = "QUIT"
 
 [node name="Reset" type="Button" parent="MainContainer"]
 layout_mode = 0
-offset_left = 1040.0
-offset_top = 52.0
-offset_right = 1154.0
-offset_bottom = 98.0
+offset_left = 1425.64
+offset_top = 107.275
+offset_right = 1539.64
+offset_bottom = 153.275
 text = "RESET"
 
 [node name="WordLabel" type="Label" parent="MainContainer"]
@@ -58,10 +58,10 @@ anchor_left = 17.59
 anchor_top = 0.325
 anchor_right = 17.59
 anchor_bottom = 0.325
-offset_left = -291.6
-offset_top = 51.0
-offset_right = -81.6
-offset_bottom = 93.0
+offset_left = 1.8385
+offset_top = 55.0645
+offset_right = 211.839
+offset_bottom = 97.0645
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Temporary"
@@ -74,10 +74,10 @@ anchor_left = 0.838
 anchor_top = 0.5
 anchor_right = 0.838
 anchor_bottom = 0.5
-offset_left = 447.163
-offset_top = 297.388
-offset_right = 709.162
-offset_bottom = 344.388
+offset_left = 663.716
+offset_top = 374.33
+offset_right = 925.715
+offset_bottom = 421.33
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Type Here"
@@ -155,11 +155,12 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Tries Left"
 
 [node name="EndBanner" type="Label" parent="MainContainer"]
+visible = false
 layout_mode = 0
-offset_left = 441.309
-offset_top = -31.0729
-offset_right = 1024.31
-offset_bottom = 396.927
+offset_left = 666.885
+offset_top = 10.3577
+offset_right = 1249.89
+offset_bottom = 438.358
 rotation = 0.606855
 theme_override_colors/font_color = Color(0.960784, 0, 0, 1)
 theme_override_font_sizes/font_size = 150

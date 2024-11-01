@@ -21,40 +21,40 @@ offset_right = 1406.0
 offset_bottom = 860.0
 
 [node name="LevelSelectPlaceholder2" type="Sprite2D" parent="Control"]
-position = Vector2(691, 388)
-scale = Vector2(0.828855, 0.820074)
+position = Vector2(963.65, 538.08)
+scale = Vector2(1.00037, 0.985037)
 texture = ExtResource("2_au0jn")
 
 [node name="Level1btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 196.0
-offset_top = 364.0
-offset_right = 409.0
-offset_bottom = 451.0
+offset_left = 354.0
+offset_top = 454.0
+offset_right = 567.0
+offset_bottom = 541.0
 text = "Level 1"
 
 [node name="Level2btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 637.0
-offset_top = 359.0
-offset_right = 863.0
-offset_bottom = 450.0
+offset_left = 855.0
+offset_top = 453.0
+offset_right = 1081.0
+offset_bottom = 544.0
 text = "Level 2"
 
 [node name="Level3btn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 1058.0
-offset_top = 358.0
-offset_right = 1281.0
-offset_bottom = 447.0
+offset_left = 1260.0
+offset_top = 454.0
+offset_right = 1483.0
+offset_bottom = 543.0
 text = "Level 3"
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 577.0
-offset_top = 655.0
-offset_right = 823.0
-offset_bottom = 686.0
+offset_left = 809.0
+offset_top = 965.0
+offset_right = 1055.0
+offset_bottom = 996.0
 text = "Exit"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
@@ -65,10 +65,10 @@ stream = ExtResource("3_w8050")
 volume_db = 20.0
 
 [node name="Button" type="Button" parent="."]
-offset_left = 906.0
-offset_top = 478.0
-offset_right = 1262.0
-offset_bottom = 834.0
+offset_left = 1491.0
+offset_top = 646.0
+offset_right = 1847.0
+offset_bottom = 1002.0
 icon = ExtResource("5_ssn52")
 
 [node name="DingSoundEffect" type="AudioStreamPlayer2D" parent="."]
@@ -76,6 +76,7 @@ stream = ExtResource("6_y50vc")
 volume_db = 2.971
 
 [node name="PauseMenu" parent="." instance=ExtResource("7_6j03s")]
+visible = false
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0

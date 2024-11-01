@@ -88,15 +88,15 @@ func populateList():
 		while(line != "eol"):
 			#line = file.get_line().strip_edges()
 			line = file.get_line().strip_edges() 
-			#word_list.append_array(line.split(" "))
-			word_list.push_back(line)
+			word_list.append_array(line.split(" "))
+			#word_list.push_back(line)
 			print(word_list)
 	file.close()
 
 	
 func start_new_word():
 	# Choose a random word from the word_list array
-	var word = word_list[random.randi_range(0, word_list.size() - 1)]
+	var word = word_list[random.randi_range(0, word_list.size() - 2)]
 	word_label.text = word
 	print("start_new_word")
 
@@ -114,6 +114,8 @@ func _on_player_input_text_submitted(text):
 			player_input.clear() # Clear the input field for the next word
 			correct_word()
 			if correct_count == winCondition:
+				var playerInput = $MainContainer/PlayerInput
+				playerInput.hide()
 				$VictorySound.play()
 				MusicController.pauseMusic()
 				await get_tree().create_timer(3.1).timeout

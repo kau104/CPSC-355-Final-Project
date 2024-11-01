@@ -114,6 +114,8 @@ func _on_player_input_text_submitted(text):
 			player_input.clear() # Clear the input field for the next word
 			correct_word()
 			if correct_count == winCondition:
+				var playerInput = $MainContainer/PlayerInput
+				playerInput.hide()
 				$VictorySound.play()
 				MusicController.pauseMusic()
 				await get_tree().create_timer(3.1).timeout

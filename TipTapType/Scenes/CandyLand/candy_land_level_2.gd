@@ -76,11 +76,9 @@ func populateList():
 	else:
 		#search for the beginning of the word list of a certain level
 		var line = file.get_line().strip_edges() 
-		print("file name = " + line)
 		while(line != search_str): 
 			#file.get_line().strip_edges() 
 			line = file.get_line().strip_edges() 
-			print("line = " + line)
 			#await get_tree().create_timer(0.99).timeout
 			if(line == search_str):
 				break
@@ -90,7 +88,6 @@ func populateList():
 			line = file.get_line().strip_edges() 
 			#word_list.append_array(line.split(" "))
 			word_list.push_back(line)
-			print(word_list)
 	file.close()
 
 	
@@ -114,6 +111,8 @@ func _on_player_input_text_submitted(text):
 			player_input.clear() # Clear the input field for the next word
 			correct_word()
 			if correct_count == winCondition:
+				var playerInput = $MainContainer/PlayerInput
+				playerInput.hide()
 				$VictorySound.play()
 				MusicController.pauseMusic()
 				await get_tree().create_timer(3.1).timeout

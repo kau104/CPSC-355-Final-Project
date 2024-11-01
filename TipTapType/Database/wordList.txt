@@ -63,3 +63,16 @@
 	Mint taste like toothpaste and is green.
 	Oh we got it! Hot Hot Hot Chocolate!
 	eol
+	
+	SecretLevel
+	Hello World!
+	Good morning, my name is John Doe!
+	System.out.println("Hello World")
+	cout << "Hello World" << endl;
+	for(int i = 0; i < 10; i++){}
+	sudo apt install vim
+	ssh acad.kutztown.edu
+	Try using Arch Linux
+	a^2 + b^2 = c^2
+	if a = b, b = c, then a = c
+	eol

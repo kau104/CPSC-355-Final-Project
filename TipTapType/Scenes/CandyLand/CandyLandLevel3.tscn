@@ -14,8 +14,8 @@ scale = Vector2(1.2191, 1.35166)
 script = ExtResource("1_8m01e")
 
 [node name="TutorialRoom" type="TextureRect" parent="."]
-offset_right = 2310.0
-offset_bottom = 1260.0
+offset_right = 3142.0
+offset_bottom = 1592.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ex56v")
 
@@ -25,7 +25,7 @@ scale = Vector2(0.576999, 1.40492)
 texture = ExtResource("3_38a0c")
 
 [node name="WordBoard" type="Sprite2D" parent="."]
-position = Vector2(516, 78)
+position = Vector2(814.535, 104.316)
 scale = Vector2(0.809609, 0.727778)
 texture = ExtResource("3_38a0c")
 
@@ -37,18 +37,18 @@ offset_bottom = 40.0
 
 [node name="QuitButton" type="Button" parent="MainContainer"]
 layout_mode = 0
-offset_left = 1040.0
-offset_top = 1.0
-offset_right = 1154.0
-offset_bottom = 47.0
+offset_left = 1445.33
+offset_top = 27.3737
+offset_right = 1559.33
+offset_bottom = 73.3737
 text = "QUIT"
 
 [node name="Reset" type="Button" parent="MainContainer"]
 layout_mode = 0
-offset_left = 1040.0
-offset_top = 52.0
-offset_right = 1154.0
-offset_bottom = 98.0
+offset_left = 1439.59
+offset_top = 83.6009
+offset_right = 1553.59
+offset_bottom = 129.601
 text = "RESET"
 
 [node name="WordLabel" type="Label" parent="MainContainer"]
@@ -58,10 +58,10 @@ anchor_left = 17.59
 anchor_top = 0.325
 anchor_right = 17.59
 anchor_bottom = 0.325
-offset_left = -291.6
-offset_top = 51.0
-offset_right = -81.6
-offset_bottom = 93.0
+offset_left = 1.01819
+offset_top = 77.2594
+offset_right = 211.018
+offset_bottom = 119.259
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Temporary"
@@ -74,10 +74,10 @@ anchor_left = 0.838
 anchor_top = 0.5
 anchor_right = 0.838
 anchor_bottom = 0.5
-offset_left = 447.163
-offset_top = 297.388
-offset_right = 709.162
-offset_bottom = 344.388
+offset_left = 666.177
+offset_top = 375.81
+offset_right = 928.176
+offset_bottom = 422.81
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Type Here"
@@ -156,10 +156,10 @@ text = "Tries Left"
 
 [node name="EndBanner" type="Label" parent="MainContainer"]
 layout_mode = 0
-offset_left = 441.309
-offset_top = -31.0729
-offset_right = 1024.31
-offset_bottom = 396.927
+offset_left = 715.282
+offset_top = 5.17886
+offset_right = 1298.28
+offset_bottom = 433.179
 rotation = 0.606855
 theme_override_colors/font_color = Color(0.960784, 0, 0, 1)
 theme_override_font_sizes/font_size = 150
@@ -192,5 +192,5 @@ offset_bottom = -89.5195
 [connection signal="pressed" from="MainContainer/QuitButton" to="MainContainer" method="OnQuitButtonPressed"]
 [connection signal="pressed" from="MainContainer/Reset" to="MainContainer" method="OnResetPressed"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="." method="_on_player_input_text_submitted"]
-[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]
+[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
