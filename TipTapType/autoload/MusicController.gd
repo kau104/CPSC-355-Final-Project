@@ -12,7 +12,7 @@ func play_musicFirstTime():
 		$Music.stream = menuMusic
 		$Music.play()
 		
-func play_menu_music():
+func play_music():
 		$Music.stream = menuMusic
 		$Music.play()
 		

@@ -1,39 +1,3 @@
-	ForestLevel1
-	forest1
-	forest2
-	forest3
-	eol
-	
-	ForestLevel2
-	forest1 1
-	forest2 2
-	forest3 3
-	eol
-	
-	ForestLevel3
-	forest1 1 1
-	forest2 2 2
-	forest3 3 3
-	eol
-	
-	BeachLevel1
-	beach1
-	beach2
-	beach3
-	eol
-	
-	BeachLevel2
-	beach1 1
-	beach2 2
-	beach3 3
-	eol
-	
-	BeachLevel3
-	beach1 1 1
-	beach2 2 2
-	beach3 3 3
-	eol
-	
 	CandyLandLevel1
 	chocolate gummy lollipop
 	taffy caramel jellybean marshmallow
