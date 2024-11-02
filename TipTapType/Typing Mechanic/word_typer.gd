@@ -112,3 +112,8 @@ func _game_end():
 		(characters_typed_succesfully*60)/(5*time_elapsed)
 	)
 	$GameEndScreen.visible = true
+	if correct_words > 2:
+		# the set function can lookup a string and find the global variable 
+		# Associated with it, and the second arguement is the new value of the var
+		# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
+		GlobalLock.set(GlobalLock.nextLevel, true)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4j6iwwthxtgm"
-path="res://.godot/imported/LevelSelectPlaceholder1.png-0b9568447466daa1fe3943170cfe0a86.ctex"
+uid="uid://bwldj3v6e0gjx"
+path="res://.godot/imported/crossroads_art.png-e363666d6bd8b7d6166310e444c09c1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/LevelSelectPlaceholder1.png"
-dest_files=["res://.godot/imported/LevelSelectPlaceholder1.png-0b9568447466daa1fe3943170cfe0a86.ctex"]
+source_file="res://textures/prototype/crossroads_art.png"
+dest_files=["res://.godot/imported/crossroads_art.png-e363666d6bd8b7d6166310e444c09c1d.ctex"]
 
 [params]
 

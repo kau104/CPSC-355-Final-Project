@@ -23,4 +23,4 @@ func _on_h_slider_value_changed(value: float) -> void:
 func _on_button_pressed() -> void:
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Main Menu/main_menu.tscn")
