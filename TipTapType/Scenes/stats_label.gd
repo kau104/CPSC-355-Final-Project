@@ -1,11 +1,13 @@
 extends Label
 
-func _ready():
-	var correct_words = StatsController.correct_words
-	var characters_typed = StatsController.characters_typed
-	var characters_typed_succesfully = StatsController.characters_typed_succesfully
+func _display_stats(correct_words: int, accuracy: float, wpm: float):
 	print(correct_words)
-	self.text = ("Stats:\n"
-	+	"Correct Words: " + str(correct_words) + "\n"
-	+ "Total Letters:" + str(characters_typed)
+	print("\n")
+	print(wpm)
+	print("\n")
+	print(accuracy)
+	self.text = ("Stats:\n
+	Correct Words: %d\n
+	Accuracy: %0.2f%%\n
+	Words Per Minute: %0.2f" % [correct_words, accuracy, wpm]
 	)

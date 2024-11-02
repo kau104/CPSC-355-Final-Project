@@ -15,7 +15,7 @@ metadata/_edit_group_ = true
 position = Vector2(-9, 4)
 texture = ExtResource("1_ljiay")
 
-[node name="Crossroads" type="Button" parent="."]
+[node name="GoToBeach" type="Button" parent="."]
 offset_left = 166.0
 offset_top = 160.0
 offset_right = 316.0
@@ -23,7 +23,7 @@ offset_bottom = 391.0
 text = "Click for
 SNORKLE BEACH"
 
-[node name="Coming Soon2" type="Button" parent="."]
+[node name="GoToForest" type="Button" parent="."]
 offset_left = -308.0
 offset_top = 42.0
 offset_right = -79.0
@@ -31,7 +31,7 @@ offset_bottom = 267.0
 text = "Click for
 SPOOKY FOREST"
 
-[node name="Coming Soon1" type="Button" parent="."]
+[node name="GoToCandyLand" type="Button" parent="."]
 offset_left = 321.0
 offset_top = 104.0
 offset_right = 524.0
@@ -40,7 +40,7 @@ text = "Click for
 CANDY LAND
 "
 
-[node name="TextureButton" type="TextureButton" parent="."]
+[node name="MainMenu" type="TextureButton" parent="."]
 offset_left = -141.632
 offset_top = 346.934
 offset_right = 482.368
@@ -48,7 +48,7 @@ offset_bottom = 612.934
 scale = Vector2(0.55097, 0.55097)
 texture_normal = ExtResource("3_alget")
 
-[node name="Button" type="Button" parent="."]
+[node name="GoToTutorial" type="Button" parent="."]
 offset_left = -861.0
 offset_top = 267.0
 offset_right = -528.0
@@ -59,8 +59,8 @@ KING'S CASTLE"
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_2bm0v")
 
-[connection signal="pressed" from="Crossroads" to="." method="_on_crossroads_pressed"]
-[connection signal="pressed" from="Coming Soon2" to="." method="_on_coming_soon_2_pressed"]
-[connection signal="pressed" from="Coming Soon1" to="." method="_on_coming_soon_pressed"]
-[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GoToBeach" to="." method="_on_gotobeach_pressed"]
+[connection signal="pressed" from="GoToForest" to="." method="_on_gotoforest_pressed"]
+[connection signal="pressed" from="GoToCandyLand" to="." method="_on_gotocandyland_pressed"]
+[connection signal="pressed" from="MainMenu" to="." method="_on_mainmenu_pressed"]
+[connection signal="pressed" from="GoToTutorial" to="." method="_on_gototutorial_pressed"]

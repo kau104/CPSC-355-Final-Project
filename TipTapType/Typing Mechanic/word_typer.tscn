@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://ck7j8yjr0xdt8"]
+[gd_scene load_steps=5 format=3 uid="uid://ck7j8yjr0xdt8"]
 
 [ext_resource type="Script" path="res://Typing Mechanic/word_typer.gd" id="1_dg0mf"]
-[ext_resource type="Script" path="res://Typing Mechanic/current_word.gd" id="3_feu15"]
-[ext_resource type="Script" path="res://Typing Mechanic/upcoming_word.gd" id="4_7w8d7"]
+[ext_resource type="PackedScene" uid="uid://dmc7ib14kb0an" path="res://Scenes/game_end_screen.tscn" id="4_j3ysv"]
 [ext_resource type="Script" path="res://Typing Mechanic/typing_display.gd" id="5_q7dg4"]
 [ext_resource type="Script" path="res://Typing Mechanic/play_timer.gd" id="6_0qy56"]
 
@@ -17,7 +16,6 @@ offset_bottom = 148.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "Word"
 scroll_active = false
-script = ExtResource("3_feu15")
 metadata/_edit_use_anchors_ = true
 
 [node name="UpcomingWord" type="RichTextLabel" parent="."]
@@ -28,7 +26,6 @@ offset_bottom = 78.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "Next Word"
 scroll_active = false
-script = ExtResource("4_7w8d7")
 metadata/_edit_use_anchors_ = true
 
 [node name="StatDisplay" type="RichTextLabel" parent="."]
@@ -86,6 +83,7 @@ offset_bottom = 55.0
 text = "QUIT"
 
 [node name="Reset" type="Button" parent="Buttons"]
+visible = false
 layout_mode = 0
 offset_left = 1020.0
 offset_top = 60.0
@@ -101,6 +99,9 @@ offset_right = 1120.0
 offset_bottom = 165.0
 text = "END
 "
+
+[node name="GameEndScreen" parent="." instance=ExtResource("4_j3ysv")]
+visible = false
 
 [connection signal="text_changed" from="." to="TypingDisplay" method="_on_word_typer_text_changed"]
 [connection signal="timeout" from="Play Timer/Timer" to="." method="_on_timer_timeout"]

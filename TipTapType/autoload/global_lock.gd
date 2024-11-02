@@ -14,9 +14,11 @@ var candy_level2_unlocked = false
 var candy_level3_unlocked = false
 var forest_level2_unlocked = false
 var forest_level3_unlocked = false
+var beach_level2_unlocked = false
+var beach_level3_unlocked = false
 var candy_hidden_object_collected = false
 
-func _unlockCandlyLandLevel2Lock():
+func _unlockCandyLandLevel2Lock():
 	candy_level2_unlocked = true
-func _checkCandlyLandLevel2Lock():
+func _checkCandyLandLevel2Lock():
 	return candy_level2_unlocked

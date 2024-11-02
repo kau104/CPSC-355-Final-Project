@@ -6,18 +6,19 @@ var correct_words : int
 var enterred_word : String
 var characters_typed_succesfully : int
 var characters_typed : int
+var time_elapsed: float
 
 var gameStopped : bool
 const timerLength : int = 20
 signal correct_word_submitted
 signal text_changed(text: String)
+signal exit
+signal game_end
 var end_screen_instance = preload("res://Scenes/game_end_screen.tscn")
 var end_screen = null
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	MusicController.play_tutorialMusic()
-	wordList = ["word1", "word2", "word3", "word4"]
+func _start(list: Array[String]):
+	wordList = list
 	correct_words = 0
 	enterred_word = ""
 	characters_typed_succesfully = 0
@@ -30,11 +31,7 @@ func _ready():
 	$UpcomingWord.text = upcoming_word
 
 	$"Play Timer/Timer".start(timerLength)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
+	$GameEndScreen.visible = false
 
 	
 func _unhandled_input(event: InputEvent) -> void:
@@ -76,16 +73,10 @@ func _on_word_submitted():
 
 
 func _on_timer_timeout():
-	gameStopped = true
-	_display_stats()
-	StatsController.correct_words = correct_words
-	StatsController.characters_typed = characters_typed
-#	StatsController.characters_typed_successfully = characters_typed_succesfully
+	_game_end()
 	
 func _on_quit_button_pressed():
-	await get_tree().create_timer(0.25).timeout
-	MusicController.play_music()
-	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
+	emit_signal("exit")
 
 
 func _on_reset_pressed():
@@ -93,17 +84,10 @@ func _on_reset_pressed():
 	if end_screen:
 		end_screen.queue_free()
 		end_screen = null
-	_ready()
-
+	_start(wordList)
 
 func _on_end_pressed():
-	await get_tree().create_timer(0.25).timeout
-	$"Play Timer/Timer".stop()
-	$"Play Timer/Timer".emit_signal("timeout")
-	if end_screen:
-		end_screen.queue_free()
-	end_screen = end_screen_instance.instantiate()
-	add_child(end_screen)
+	_game_end()
 	
 func calcFinalStats():
 	var wpm = correct_words
@@ -113,5 +97,18 @@ func _display_stats():
 	$StatDisplay.clear()
 	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
 	$StatDisplay.add_text("Accuracy: %.2f%%\n" % (float(characters_typed_succesfully*100)/float(characters_typed)))
-	var timeElapsed : int = timerLength - $"Play Timer/Timer".time_left
-	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*timeElapsed)))
+	time_elapsed = timerLength - $"Play Timer/Timer".time_left + 1
+	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*time_elapsed)))
+
+func _game_end():
+	emit_signal("game_end")
+	gameStopped = true
+	await get_tree().create_timer(0.25).timeout
+	_display_stats()
+	$"Play Timer/Timer".stop()
+	$GameEndScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel._display_stats(
+		correct_words,
+		(float(characters_typed_succesfully*100)/float(characters_typed)),
+		(characters_typed_succesfully*60)/(5*time_elapsed)
+	)
+	$GameEndScreen.visible = true
