@@ -14,6 +14,10 @@ var paused = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pause_menu.hide()
+	$Control/OneButton.modulate.a = 0
+	$Control/ThreeButton.modulate.a = 0
+	$Control/TwoButton.modulate.a = 0
+
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -29,21 +33,40 @@ func pauseMenu():
 		pause_menu.show()
 		Engine.time_scale = 0
 	paused = !paused
-		
-func _on_level_1_btn_pressed() -> void:
-	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel1.tscn")
-
-func _on_level_2_btn_pressed() -> void:
-	if(GlobalLock.forest_level2_unlocked):
-		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel2.tscn")
-
-func _on_level_3_btn_pressed() -> void:
-	if(GlobalLock.forest_level3_unlocked):
-		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/CandlyLandLevel3.tscn")
 
 func _on_exitbtn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
+
+func _on_one_button_mouse_entered() -> void:
+	$Control/OneButton.modulate.a = 1
+
+func _on_one_button_mouse_exited() -> void:
+	$Control/OneButton.modulate.a = 0
+
+func _on_one_button_pressed() -> void:
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel1.tscn")
+
+
+
+func _on_two_button_mouse_entered() -> void:
+	$Control/TwoButton.modulate = Color(13, 1, 0, 1)
+
+func _on_two_button_mouse_exited() -> void:
+	$Control/TwoButton.modulate.a = 0
+
+func _on_two_button_pressed() -> void:
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel1.tscn")
+
+
+func _on_three_button_mouse_entered() -> void:
+	$Control/ThreeButton.modulate = Color(13, 1, 0, 1)
+
+func _on_three_button_mouse_exited() -> void:
+	$Control/ThreeButton.modulate.a = 0
+
+func _on_three_button_pressed() -> void:
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel1.tscn")
