@@ -1,11 +1,11 @@
 [gd_scene load_steps=4 format=3 uid="uid://dmc7ib14kb0an"]
 
-[ext_resource type="Texture2D" uid="uid://e5jwiiaqmxmr" path="res://textures/L1 3 Background.png" id="1_btbap"]
+[ext_resource type="Texture2D" uid="uid://5hxikbrqq3vn" path="res://textures/Stats window.png" id="1_01li7"]
 [ext_resource type="Script" path="res://Scenes/stats_label.gd" id="2_icjb4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cn4ul"]
-texture = ExtResource("1_btbap")
-modulate_color = Color(0.938693, 0.804678, 0, 1)
+texture = ExtResource("1_01li7")
+modulate_color = Color(1, 1, 1, 0.714)
 
 [node name="GameEndScreen" type="CanvasLayer"]
 
@@ -13,10 +13,10 @@ modulate_color = Color(0.938693, 0.804678, 0, 1)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 396.0
-offset_top = 179.0
-offset_right = -423.0
-offset_bottom = -162.0
+offset_left = 596.0
+offset_top = 181.0
+offset_right = -629.0
+offset_bottom = -236.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_cn4ul")
