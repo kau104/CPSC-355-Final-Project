@@ -193,5 +193,5 @@ offset_bottom = -89.5195
 [connection signal="pressed" from="MainContainer/QuitButton" to="MainContainer" method="OnQuitButtonPressed"]
 [connection signal="pressed" from="MainContainer/Reset" to="MainContainer" method="OnResetPressed"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="." method="_on_player_input_text_submitted"]
-[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
 [connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="OnPlayerInputTextChanged"]
+[connection signal="text_submitted" from="MainContainer/PlayerInput" to="MainContainer" method="_on_player_input_text_submitted"]
