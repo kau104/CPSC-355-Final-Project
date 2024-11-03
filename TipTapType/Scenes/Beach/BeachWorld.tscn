@@ -1,26 +1,17 @@
-[gd_scene load_steps=10 format=3 uid="uid://chue3jswf8wtd"]
+[gd_scene load_steps=8 format=3 uid="uid://chue3jswf8wtd"]
 
 [ext_resource type="Script" path="res://Scenes/Beach/beach_world.gd" id="1_hwiob"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="2_jcn7y"]
 [ext_resource type="Texture2D" uid="uid://bivhwomuckv3j" path="res://Scenes/Beach/L3 123 hub guide.png" id="3_rexrs"]
+[ext_resource type="Texture2D" uid="uid://bjjr0ndq6l0q3" path="res://Scenes/Beach/1.png" id="4_2tlvr"]
+[ext_resource type="Texture2D" uid="uid://cd3wqjke5bu50" path="res://Scenes/Beach/2.png" id="5_2wrmn"]
+[ext_resource type="Texture2D" uid="uid://cxunl0h1w023" path="res://Scenes/Beach/3.png" id="6_tsf3g"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wng12"]
-bg_color = Color(1.2514e-06, 0.721245, 0.317537, 0.776471)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npv0p"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ba6m"]
-bg_color = Color(1, 0.305882, 0.478431, 0.643137)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f82t"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gkva5"]
-bg_color = Color(1, 0.313726, 0.462745, 0.639216)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p2ypn"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[sub_resource type="Environment" id="Environment_8g2qt"]
+background_mode = 3
+glow_enabled = true
+glow_strength = 0.9
+glow_blend_mode = 0
 
 [node name="BeachWorld" type="Node2D"]
 script = ExtResource("1_hwiob")
@@ -36,6 +27,9 @@ position = Vector2(942.378, 551.468)
 scale = Vector2(1.02653, 1.03247)
 texture = ExtResource("3_rexrs")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8g2qt")
+
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
@@ -43,36 +37,6 @@ offset_left = 57.0
 offset_top = 56.0
 offset_right = 1831.0
 offset_bottom = 1068.0
-
-[node name="Level1btn" type="Button" parent="Control"]
-layout_mode = 0
-offset_left = 194.0
-offset_top = 257.0
-offset_right = 475.0
-offset_bottom = 697.0
-theme_override_styles/hover = SubResource("StyleBoxFlat_wng12")
-theme_override_styles/normal = SubResource("StyleBoxFlat_npv0p")
-text = "Click me"
-
-[node name="Level2btn" type="Button" parent="Control"]
-layout_mode = 0
-offset_left = 740.0
-offset_top = 283.0
-offset_right = 1040.0
-offset_bottom = 732.0
-theme_override_styles/hover = SubResource("StyleBoxFlat_4ba6m")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8f82t")
-text = "Level 2"
-
-[node name="Level3btn" type="Button" parent="Control"]
-layout_mode = 0
-offset_left = 1264.0
-offset_top = 334.0
-offset_right = 1542.0
-offset_bottom = 753.0
-theme_override_styles/hover = SubResource("StyleBoxFlat_gkva5")
-theme_override_styles/normal = SubResource("StyleBoxFlat_p2ypn")
-text = "Level 3"
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
@@ -82,7 +46,37 @@ offset_right = 1805.0
 offset_bottom = 50.0
 text = "Exit"
 
-[connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
-[connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]
-[connection signal="pressed" from="Control/Level3btn" to="." method="_on_level_3_btn_pressed"]
+[node name="OneButton" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 308.0
+offset_right = 534.0
+offset_bottom = 814.0
+texture_normal = ExtResource("4_2tlvr")
+
+[node name="TwoButton" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 675.0
+offset_top = 332.0
+offset_right = 1084.0
+offset_bottom = 824.0
+texture_normal = ExtResource("5_2wrmn")
+
+[node name="ThreeButton" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 1220.0
+offset_top = 314.0
+offset_right = 1539.0
+offset_bottom = 838.0
+texture_normal = ExtResource("6_tsf3g")
+
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
+[connection signal="mouse_entered" from="Control/OneButton" to="." method="_on_one_button_mouse_entered"]
+[connection signal="mouse_exited" from="Control/OneButton" to="." method="_on_one_button_mouse_exited"]
+[connection signal="pressed" from="Control/OneButton" to="." method="_on_one_button_pressed"]
+[connection signal="mouse_entered" from="Control/TwoButton" to="." method="_on_two_button_mouse_entered"]
+[connection signal="mouse_exited" from="Control/TwoButton" to="." method="_on_two_button_mouse_exited"]
+[connection signal="pressed" from="Control/TwoButton" to="." method="_on_two_button_pressed"]
+[connection signal="mouse_entered" from="Control/ThreeButton" to="." method="_on_three_button_mouse_entered"]
+[connection signal="mouse_exited" from="Control/ThreeButton" to="." method="_on_three_button_mouse_exited"]
+[connection signal="pressed" from="Control/ThreeButton" to="." method="_on_three_button_pressed"]

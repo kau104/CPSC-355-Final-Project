@@ -1,12 +1,22 @@
-[gd_scene load_steps=8 format=3 uid="uid://cpxh44prelmft"]
+[gd_scene load_steps=12 format=3 uid="uid://cpxh44prelmft"]
 
 [ext_resource type="Script" path="res://Scenes/CandyLand/CandyLandWorld.gd" id="1_jbntl"]
 [ext_resource type="Texture2D" uid="uid://dbd4ayj4151cj" path="res://textures/L2 123 hub guide.png" id="2_au0jn"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="2_tbl22"]
+[ext_resource type="Texture2D" uid="uid://8sk6wmytyu3o" path="res://Scenes/CandyLand/1.png" id="3_4fx4u"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]
+[ext_resource type="Texture2D" uid="uid://bsjuhdjwib1tq" path="res://Scenes/CandyLand/2.png" id="4_4wxnj"]
+[ext_resource type="Texture2D" uid="uid://n4mqjj88sx1c" path="res://Scenes/CandyLand/3.png" id="5_i75ai"]
 [ext_resource type="Texture2D" uid="uid://pryxypnhg13h" path="res://textures/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail.png" id="5_ssn52"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="6_y50vc"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="7_6j03s"]
+
+[sub_resource type="Environment" id="Environment_jicp4"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.33
+glow_strength = 0.9
+glow_blend_mode = 0
 
 [node name="CandyLandWorld" type="Node2D"]
 script = ExtResource("1_jbntl")
@@ -25,29 +35,29 @@ position = Vector2(957.186, 534.5)
 scale = Vector2(1.0071, 0.991667)
 texture = ExtResource("2_au0jn")
 
-[node name="Level1btn" type="Button" parent="Control"]
+[node name="OneButton" type="TextureButton" parent="Control"]
 layout_mode = 0
-offset_left = 354.0
-offset_top = 454.0
-offset_right = 567.0
-offset_bottom = 541.0
-text = "Level 1"
+offset_left = 275.0
+offset_top = 256.0
+offset_right = 656.0
+offset_bottom = 794.0
+texture_normal = ExtResource("3_4fx4u")
 
-[node name="Level2btn" type="Button" parent="Control"]
+[node name="TwoButton" type="TextureButton" parent="Control"]
 layout_mode = 0
-offset_left = 855.0
-offset_top = 453.0
-offset_right = 1081.0
-offset_bottom = 544.0
-text = "Level 2"
+offset_left = 724.0
+offset_top = 281.0
+offset_right = 1115.0
+offset_bottom = 791.0
+texture_normal = ExtResource("4_4wxnj")
 
-[node name="Level3btn" type="Button" parent="Control"]
+[node name="ThreeButton" type="TextureButton" parent="Control"]
 layout_mode = 0
-offset_left = 1260.0
-offset_top = 454.0
-offset_right = 1483.0
-offset_bottom = 543.0
-text = "Level 3"
+offset_left = 1193.0
+offset_top = 266.0
+offset_right = 1523.0
+offset_bottom = 798.0
+texture_normal = ExtResource("5_i75ai")
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
@@ -88,8 +98,17 @@ grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(1.12, 1)
 
-[connection signal="pressed" from="Control/Level1btn" to="." method="_on_level_1_btn_pressed"]
-[connection signal="pressed" from="Control/Level2btn" to="." method="_on_level_2_btn_pressed"]
-[connection signal="pressed" from="Control/Level3btn" to="." method="_on_level_3_btn_pressed"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_jicp4")
+
+[connection signal="mouse_entered" from="Control/OneButton" to="." method="_on_one_button_mouse_entered"]
+[connection signal="mouse_exited" from="Control/OneButton" to="." method="_on_one_button_mouse_exited"]
+[connection signal="pressed" from="Control/OneButton" to="." method="_on_one_button_pressed"]
+[connection signal="mouse_entered" from="Control/TwoButton" to="." method="_on_two_button_mouse_entered"]
+[connection signal="mouse_exited" from="Control/TwoButton" to="." method="_on_two_button_mouse_exited"]
+[connection signal="pressed" from="Control/TwoButton" to="." method="_on_two_button_pressed"]
+[connection signal="mouse_entered" from="Control/ThreeButton" to="." method="_on_three_button_mouse_entered"]
+[connection signal="mouse_exited" from="Control/ThreeButton" to="." method="_on_three_button_mouse_exited"]
+[connection signal="pressed" from="Control/ThreeButton" to="." method="_on_three_button_pressed"]
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

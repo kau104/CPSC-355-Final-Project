@@ -34,25 +34,7 @@ func pauseMenu():
 		Engine.time_scale = 0
 	paused = !paused
 		
-func _on_level_1_btn_pressed() -> void:
-	$AudioStreamPlayer2D.play()
-	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel1.tscn")
 
-func _on_level_2_btn_pressed() -> void:
-	if(GlobalLock.candy_level2_unlocked):
-		$AudioStreamPlayer2D.play()
-		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel2.tscn")
-	else:
-		$ErrorSound.play()
-
-func _on_level_3_btn_pressed() -> void:
-	if(GlobalLock.candy_level3_unlocked):
-		$AudioStreamPlayer2D.play()
-		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel3.tscn")
-	$ErrorSound.play()
 
 
 func _on_exitbtn_pressed() -> void:
@@ -64,3 +46,48 @@ func _on_button_pressed() -> void:
 	$Button.visible = false
 	GlobalLock.candy_hidden_object_collected = true
 	$DingSoundEffect.play()
+
+func _on_one_button_mouse_entered() -> void:
+	$Control/OneButton.modulate = Color(0.2, 2, .5, 1)
+
+func _on_one_button_mouse_exited() -> void:
+	$Control/OneButton.modulate.a = 0
+
+func _on_one_button_pressed() -> void:
+	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel1.tscn")
+
+
+
+func _on_two_button_mouse_entered() -> void:
+	if(GlobalLock.candy_level2_unlocked):
+		$Control/TwoButton.modulate = Color(0.2, 2, .5, 1)
+	else: $Control/TwoButton.modulate = Color(2, .4, 0, 1)
+
+func _on_two_button_mouse_exited() -> void:
+	$Control/TwoButton.modulate.a = 0
+
+func _on_two_button_pressed() -> void:
+	if(GlobalLock.candy_level2_unlocked):
+		$AudioStreamPlayer2D.play()
+		await get_tree().create_timer(0.25).timeout
+		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel2.tscn")
+	else:
+		$ErrorSound.play()
+
+
+
+func _on_three_button_mouse_entered() -> void:
+	if(GlobalLock.candy_level3_unlocked):
+		$Control/ThreeButton.modulate = Color(0.2, 2, .5, 1)
+	else: $Control/ThreeButton.modulate = Color(2, .4, 0, 1)
+func _on_three_button_mouse_exited() -> void:
+	$Control/ThreeButton.modulate.a = 0
+
+func _on_three_button_pressed() -> void:
+	if(GlobalLock.candy_level3_unlocked):
+		$AudioStreamPlayer2D.play()
+		await get_tree().create_timer(0.25).timeout
+		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel3.tscn")
+	$ErrorSound.play()

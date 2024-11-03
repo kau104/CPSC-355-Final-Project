@@ -32,18 +32,63 @@ func pauseMenu():
 		
 func _on_level_1_btn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
-	get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel1.tscn")
 
 func _on_level_2_btn_pressed() -> void:
 	if(GlobalLock.beach_level2_unlocked):
 		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel2.tscn")
 
 func _on_level_3_btn_pressed() -> void:
 	if(GlobalLock.beach_level3_unlocked):
 		await get_tree().create_timer(0.25).timeout
-		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel3.tscn")
+
+
+
+
 
 func _on_exitbtn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
+	
+	
+	
+func _on_one_button_mouse_entered() -> void:
+	$Control/OneButton.modulate = Color(0.5,2,.5,1)
+
+func _on_one_button_mouse_exited() -> void:
+	$Control/OneButton.modulate.a = 0
+
+func _on_one_button_pressed() -> void:
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel1.tscn")
+
+
+
+func _on_two_button_mouse_entered() -> void:
+	if(GlobalLock.forest_level2_unlocked):
+		$Control/TwoButton.modulate = Color(2,3,2,1)
+	else: $Control/TwoButton.modulate = Color(13, 1, 0, 1)
+
+func _on_two_button_mouse_exited() -> void:
+	$Control/TwoButton.modulate.a = 0
+
+func _on_two_button_pressed() -> void:
+	if(GlobalLock.forest_level2_unlocked):
+		await get_tree().create_timer(0.25).timeout
+		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel2.tscn")
+	else:
+		pass
+
+
+
+func _on_three_button_mouse_entered() -> void:
+	if(GlobalLock.forest_level3_unlocked):
+		$Control/ThreeButton.modulate = Color(2,3,2,1)
+	else: $Control/ThreeButton.modulate = Color(13, 1, 0, 1)
+func _on_three_button_mouse_exited() -> void:
+	$Control/ThreeButton.modulate.a = 0
+
+func _on_three_button_pressed() -> void:
+	if(GlobalLock.forest_level3_unlocked):
+		await get_tree().create_timer(0.25).timeout
+		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel3.tscn")
+	pass

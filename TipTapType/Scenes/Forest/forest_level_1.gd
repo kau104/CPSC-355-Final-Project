@@ -18,6 +18,7 @@ var random = RandomNumberGenerator.new()
 @onready var pause_menu = $PauseMenu
 var paused = false
 
+
 #key word to search for
 var search_str = "ForestLevel1"  # The string you're searching for
 # Edited by Kenneth Ly Au
@@ -42,6 +43,7 @@ func _ready():
 	MusicController.play_menu_music()
 	populateList()
 	$WordTyper._start(word_list)
+	GlobalLock.nextLevel = "forest_level2_unlocked"
 	
 
 #this function contructs strings, char by char, until the level's word list is completed
