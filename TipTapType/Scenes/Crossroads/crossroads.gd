@@ -1,7 +1,9 @@
 extends Sprite2D
 
 func _ready():
-	MusicController.play_menu_music()
+	MusicController.play_music()
+	if(GlobalLock._checkCandy_hidden_object_collected() == true):
+		$GoToSecretLevel.show()
 	pass
 
 func _on_gotobeach_pressed():
@@ -31,3 +33,10 @@ func _on_gototutorial_pressed():
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Tutorial Level/TutorialLevel1.tscn")
+
+
+func _on_button_pressedSecretLevel() -> void:
+	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://Scenes/secretlevel.tscn")
+	pass # Replace with function body.
