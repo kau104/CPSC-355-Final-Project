@@ -9,11 +9,19 @@
 process_mode = 1
 position = Vector2(961, 540)
 script = ExtResource("2_avvp0")
-metadata/_edit_group_ = true
 
-[node name="PlaceholderHubGuide" type="Sprite2D" parent="."]
-position = Vector2(-9, 4)
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -959.5
+offset_top = -539.5
+offset_right = 959.5
+offset_bottom = 539.5
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_ljiay")
+expand_mode = 1
 
 [node name="Crossroads" type="Button" parent="."]
 offset_left = 166.0

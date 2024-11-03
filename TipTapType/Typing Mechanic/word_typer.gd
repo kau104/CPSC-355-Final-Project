@@ -113,5 +113,23 @@ func _display_stats():
 	$StatDisplay.clear()
 	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
 	$StatDisplay.add_text("Accuracy: %.2f%%\n" % (float(characters_typed_succesfully*100)/float(characters_typed)))
-	var timeElapsed : int = timerLength - $"Play Timer/Timer".time_left
-	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*timeElapsed)))
+	time_elapsed = timerLength - $"Play Timer/Timer".time_left + 1
+	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*time_elapsed)))
+
+func _game_end():
+	emit_signal("game_end")
+	gameStopped = true
+	await get_tree().create_timer(0.25).timeout
+	_display_stats()
+	$"Play Timer/Timer".stop()
+	$GameEndScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel._display_stats(
+		correct_words,
+		(float(characters_typed_succesfully*100)/float(characters_typed)),
+		(characters_typed_succesfully*60)/(5*time_elapsed)
+	)
+	$GameEndScreen.visible = true
+	if correct_words > 2:
+		# the set function can lookup a string and find the global variable 
+		# Associated with it, and the second arguement is the new value of the var
+		# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
+		GlobalLock.set(GlobalLock.nextLevel, true)

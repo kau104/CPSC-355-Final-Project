@@ -12,6 +12,7 @@ extends Node
 @onready var pause_menu = $PauseMenu
 var paused = false
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if GlobalLock.candy_hidden_object_collected:

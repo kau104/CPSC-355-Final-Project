@@ -65,6 +65,9 @@ func _ready():
 	triesleft =  get_node("MainContainer/TriesLeft")
 	# Start the game by displaying the first word
 	populateList()
+	$WordTyper._start(word_list)
+	# Generically unlocks the next level on completion
+	GlobalLock.nextLevel = "candy_level2_unlocked"
 	start_new_word()
 
 #this function contructs strings, char by char, until the level's word list is completed

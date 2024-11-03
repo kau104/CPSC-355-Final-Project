@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://bamypvvparqxf"]
+
+[ext_resource type="Script" path="res://Scripts/settings.gd" id="1_gelur"]
+[ext_resource type="Texture2D" uid="uid://bjt3fuav4gt1j" path="res://textures/title_background_art.png" id="2_ew2d7"]
+[ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="3_yrqa7"]
+[ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="4_uf0wr"]
+[ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="5_cshfc"]
+[ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="6_eap6u"]
+
+[node name="Settings" type="Node2D"]
+script = ExtResource("1_gelur")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1683.0
+offset_bottom = 1016.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = 237.0
+offset_bottom = 299.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ew2d7")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(7.21866, 6.78124)
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 449.0
+offset_right = 1452.0
+offset_bottom = 793.0
+text = "Main Menu"
+
+[node name="HSlider" type="HSlider" parent="."]
+offset_left = 647.0
+offset_top = 265.0
+offset_right = 1336.0
+offset_bottom = 433.0
+min_value = -30.0
+max_value = 0.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_yrqa7")
+
+[node name="ErrorSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_uf0wr")
+volume_db = 10.0
+
+[node name="CorrectSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_cshfc")
+
+[node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_eap6u")
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
