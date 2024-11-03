@@ -5,7 +5,6 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cn4ul"]
 texture = ExtResource("1_01li7")
-modulate_color = Color(1, 1, 1, 0.714)
 
 [node name="GameEndScreen" type="CanvasLayer"]
 
@@ -15,8 +14,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 596.0
 offset_top = 181.0
-offset_right = -629.0
-offset_bottom = -236.0
+offset_right = -574.0
+offset_bottom = -255.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_cn4ul")
