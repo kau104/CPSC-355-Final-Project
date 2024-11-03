@@ -57,6 +57,8 @@ func _on_level_3_btn_pressed() -> void:
 
 func _on_exitbtn_pressed() -> void:
 	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.25).timeout
+	MusicController.play_music()
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
 

@@ -36,6 +36,7 @@ func pauseMenu():
 
 func _on_exitbtn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
+	MusicController.play_music()
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
 func _on_one_button_mouse_entered() -> void:

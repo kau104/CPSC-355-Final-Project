@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3t8qmaxi48bi"
-path="res://.godot/imported/L1 3 Layout Guide.png-e916feecd1ca65ed970f9eca4abb18e0.ctex"
+uid="uid://c0abxj4at3r03"
+path="res://.godot/imported/DesertAct1.png-a07824918224f44da96582685631379b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Forest/L1 3 Layout Guide.png"
-dest_files=["res://.godot/imported/L1 3 Layout Guide.png-e916feecd1ca65ed970f9eca4abb18e0.ctex"]
+source_file="res://textures/DesertAct1.png"
+dest_files=["res://.godot/imported/DesertAct1.png-a07824918224f44da96582685631379b.ctex"]
 
 [params]
 
