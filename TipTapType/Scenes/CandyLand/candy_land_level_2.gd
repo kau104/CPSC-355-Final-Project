@@ -42,6 +42,7 @@ func _ready():
 	MusicController.play_candyMusic()
 	populateList()
 	$WordTyper._start(word_list)
+	GlobalLock.nextLevel = "candy_level3_unlocked"
 	
 
 #this function contructs strings, char by char, until the level's word list is completed

@@ -14,7 +14,10 @@ var paused = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pause_menu.hide()
-	
+	$Control/OneButton.modulate.a = 0
+	$Control/TwoButton.modulate.a = 0
+	$Control/ThreeButton.modulate.a = 0
+			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if(Input.is_action_just_pressed("pause")):
@@ -64,7 +67,7 @@ func _on_one_button_pressed() -> void:
 
 
 func _on_two_button_mouse_entered() -> void:
-	if(GlobalLock.forest_level2_unlocked):
+	if(GlobalLock.beach_level2_unlocked):
 		$Control/TwoButton.modulate = Color(2,3,2,1)
 	else: $Control/TwoButton.modulate = Color(13, 1, 0, 1)
 
@@ -72,7 +75,7 @@ func _on_two_button_mouse_exited() -> void:
 	$Control/TwoButton.modulate.a = 0
 
 func _on_two_button_pressed() -> void:
-	if(GlobalLock.forest_level2_unlocked):
+	if(GlobalLock.beach_level2_unlocked):
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel2.tscn")
 	else:
@@ -81,14 +84,14 @@ func _on_two_button_pressed() -> void:
 
 
 func _on_three_button_mouse_entered() -> void:
-	if(GlobalLock.forest_level3_unlocked):
+	if(GlobalLock.beach_level3_unlocked):
 		$Control/ThreeButton.modulate = Color(2,3,2,1)
 	else: $Control/ThreeButton.modulate = Color(13, 1, 0, 1)
 func _on_three_button_mouse_exited() -> void:
 	$Control/ThreeButton.modulate.a = 0
 
 func _on_three_button_pressed() -> void:
-	if(GlobalLock.forest_level3_unlocked):
+	if(GlobalLock.beach_level3_unlocked):
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel3.tscn")
 	pass
