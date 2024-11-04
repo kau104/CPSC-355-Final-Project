@@ -17,7 +17,6 @@ func _ready() -> void:
 	$Control/OneButton.modulate.a = 0
 	$Control/ThreeButton.modulate.a = 0
 	$Control/TwoButton.modulate.a = 0
-
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -33,21 +33,6 @@ func pauseMenu():
 		Engine.time_scale = 0
 	paused = !paused
 		
-func _on_level_1_btn_pressed() -> void:
-	await get_tree().create_timer(0.25).timeout
-
-func _on_level_2_btn_pressed() -> void:
-	if(GlobalLock.beach_level2_unlocked):
-		await get_tree().create_timer(0.25).timeout
-
-func _on_level_3_btn_pressed() -> void:
-	if(GlobalLock.beach_level3_unlocked):
-		await get_tree().create_timer(0.25).timeout
-
-
-
-
-
 func _on_exitbtn_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
