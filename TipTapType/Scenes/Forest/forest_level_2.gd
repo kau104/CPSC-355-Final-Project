@@ -39,7 +39,7 @@ func _process(delta):
 		pauseMenu()
 	
 func _ready():
-	MusicController.play_menu_music()
+	MusicController.play_music()
 	populateList()
 	$WordTyper._start(word_list)	
 	GlobalLock.nextLevel = "forest_level3_unlocked"

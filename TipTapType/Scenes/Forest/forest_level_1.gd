@@ -18,7 +18,6 @@ var random = RandomNumberGenerator.new()
 @onready var pause_menu = $PauseMenu
 var paused = false
 
-
 #key word to search for
 var search_str = "ForestLevel1"  # The string you're searching for
 # Edited by Kenneth Ly Au
@@ -40,7 +39,7 @@ func _process(delta):
 		pauseMenu()
 	
 func _ready():
-	MusicController.play_menu_music()
+	MusicController.play_music()
 	populateList()
 	$WordTyper._start(word_list)
 	GlobalLock.nextLevel = "forest_level2_unlocked"
@@ -75,10 +74,7 @@ func populateList():
 	file.close()
 
 # Edited by Kenneth Ly Au
-# Added delays and exit condition
-func end_game():
-	GlobalLock.forest_level2_unlocked = true
-	get_tree().change_scene_to_file("res://Scenes/Forest/ForestWorld.tscn")
+
 	
 func _on_word_typer_exit():
 	$ClickSound.play()
