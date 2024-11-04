@@ -48,30 +48,31 @@ func _ready():
 #this function contructs strings, char by char, until the level's word list is completed
 #not elegant but it works
 func populateList():
-	var file = FileAccess.open("res://Database/wordList.txt", FileAccess.READ)
-	if(file == null):  # Check if the file exists
-		return -1
-	else:
-		#search for the beginning of the word list of a certain level
-		var line = file.get_line().strip_edges() 
-		print("file name = " + line)
-		while(line != search_str): 
-			#file.get_line().strip_edges() 
-			line = file.get_line().strip_edges() 
-			print("line = " + line)
-			#await get_tree().create_timer(0.99).timeout
-			if(line == search_str):
-				break
-		#once found the beginning of the level, append to the local level list
-		while(line != "eol"):
-			#line = file.get_line().strip_edges()
-			line = file.get_line().strip_edges() 
-			if line == "eol":
-				break
-			word_list.append_array(line.split(" "))
-			#word_list.push_back(line)
-			print(word_list)
-	file.close()
+	word_list = GlobalWordList.beach1_word_list
+	#var file = FileAccess.open("res://Database/wordList.txt", FileAccess.READ)
+	#if(file == null):  # Check if the file exists
+		#return -1
+	#else:
+		##search for the beginning of the word list of a certain level
+		#var line = file.get_line().strip_edges() 
+		#print("file name = " + line)
+		#while(line != search_str): 
+			##file.get_line().strip_edges() 
+			#line = file.get_line().strip_edges() 
+			#print("line = " + line)
+			##await get_tree().create_timer(0.99).timeout
+			#if(line == search_str):
+				#break
+		##once found the beginning of the level, append to the local level list
+		#while(line != "eol"):
+			##line = file.get_line().strip_edges()
+			#line = file.get_line().strip_edges() 
+			#if line == "eol":
+				#break
+			#word_list.append_array(line.split(" "))
+			##word_list.push_back(line)
+			#print(word_list)
+	#file.close()
 
 # Edited by Kenneth Ly Au
 # Added delays and exit condition

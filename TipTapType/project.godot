@@ -21,6 +21,7 @@ MusicController="*res://autoload/MusicController.tscn"
 GlobalLock="*res://autoload/globalLock.tscn"
 SavingLoading="*res://GameSaving/saver_loader.gd"
 StatsController="*res://autoload/stats_controller.gd"
+GlobalWordList="*res://Database/word_list.gd"
 
 [display]
 
