@@ -1,0 +1,146 @@
+[gd_scene load_steps=5 format=3 uid="uid://dk81oq1t5kihw"]
+
+[ext_resource type="Script" path="res://Scenes/path_follow_2d.gd" id="1_ao1b2"]
+[ext_resource type="Script" path="res://Scenes/credits.gd" id="1_jqlam"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_bto1o"]
+specular_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Curve2D" id="Curve2D_1umqy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 968, -1904, 0, 0, 0, 0, 968, 3192)
+}
+point_count = 2
+
+[node name="Credits" type="Node2D"]
+script = ExtResource("1_jqlam")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1926.0
+offset_bottom = 1086.0
+texture = SubResource("CanvasTexture_bto1o")
+
+[node name="Path2D" type="Path2D" parent="Control"]
+position = Vector2(-56, 1904)
+curve = SubResource("Curve2D_1umqy")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Control/Path2D"]
+position = Vector2(968, -1904)
+rotation = 1.5708
+scale = Vector2(0.270813, 0.358953)
+loop = false
+script = ExtResource("1_ao1b2")
+
+[node name="Label" type="Label" parent="Control/Path2D/PathFollow2D"]
+offset_left = -14962.5
+offset_top = 485.88
+offset_right = -14711.5
+offset_bottom = 3004.88
+rotation = -1.56709
+scale = Vector2(4.24188, 5.88942)
+text = "Production Assistant
+John Doe
+
+Additional Audio
+Au, Kenneth
+
+Lead Level Designer
+Au, Kenneth
+
+Level Design
+Sheets, Arman
+
+Quest Design & Writing
+Brown, Felicity
+
+Senior Designer & Writer
+Brown, Felicity
+
+Interface Art
+Katein, Hannah
+
+Lead Character Artist
+Katein, Hannah
+
+Animation
+Brown, Felicity
+
+Lead Animator
+Brown, Felicity
+
+Special Effects
+Brown, Felicity
+
+Environment Art
+Alexy, Anthony
+Brown, Felicity
+Katein, Hannah
+
+Lead Environment Art
+Katein, Hannah
+
+World Art
+Alexy, Anthony
+Brown, Felicity
+Katein, Hannah
+
+Concept Art
+Alexy, Anthony
+Brown, Felicity
+Katein, Hannah
+
+Interface Programming
+Sheets, Arman
+
+Lead Interface Programmer
+Brown, Felicity
+
+Gameplay Programming
+Au, Kenneth
+Sheets, Arman
+
+Lead Graphics Programmer
+Katein, Hannah
+
+Graphics Programming
+Alexy, Anthony
+
+Lead Systems Programmer
+Sheets, Arman
+
+Systems Programming
+Au, Kenneth
+Brown, Felicity
+
+Lead Producer
+Au, Kenneth
+
+Production Director
+Au, Kenneth
+
+Co-Lead Designer
+Katein, Hannah
+
+Lead Designer
+Brown, Felicity
+
+Lead Artist
+Katein, Hannah
+
+Lead Programmer
+Sheets, Arman
+
+Game Director
+Katein, Hannah/Sheets, Arman
+
+Geodesric Goblins Game Studios
+Game Design"
+horizontal_alignment = 1

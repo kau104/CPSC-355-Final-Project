@@ -3,7 +3,7 @@ extends Node
 var menuMusic = load("res://Sound/732088__gregorquendel__tchaikovsky-the-seasons-12-december-christmas.mp3")
 var candyMusic = load("res://Sound/game-music-loop-7-145285.mp3")
 var tutorialMusdic = load("res://Sound/upbeat-fashion-lounge-186806.mp3")
-var secretLevleMusic = load("res://Sound/happy-birthday-155461.mp3")
+var secretLevelMusic = load("res://Sound/happy-birthday-155461.mp3")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Music.stream = menuMusic
@@ -32,6 +32,6 @@ func play_candyMusic():
 	$Music.stream = candyMusic
 	$Music.play()
 
-func play_secreLevelMusic():
-	$Music.stream = secretLevleMusic
+func play_secretLevelMusic():
+	$Music.stream = secretLevelMusic
 	$Music.play()
