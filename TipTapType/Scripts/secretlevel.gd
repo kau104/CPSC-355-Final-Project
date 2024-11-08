@@ -22,7 +22,7 @@ var winCondition = 3
 var points = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	MusicController.play_secreLevelMusic()
+	MusicController.play_secretLevelMusic()
 	populateList()
 	start_new_word()
 	pass # Replace with function body.

@@ -39,6 +39,14 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(7.21866, 6.78124)
 
+[node name="Credits Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 868.0
+offset_top = 868.0
+offset_right = 1074.0
+offset_bottom = 1039.0
+text = "Click to view credits!"
+
 [node name="Button" type="Button" parent="Control"]
 layout_mode = 0
 offset_left = 536.0
@@ -68,5 +76,6 @@ stream = ExtResource("5_cshfc")
 [node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_eap6u")
 
+[connection signal="pressed" from="Control/Credits Button" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

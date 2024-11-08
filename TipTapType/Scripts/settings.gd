@@ -24,3 +24,8 @@ func _on_button_pressed() -> void:
 	$AudioStreamPlayer2D.play()
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Main Menu/main_menu.tscn")
+
+
+func _on_credits_button_pressed() -> void:
+	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
