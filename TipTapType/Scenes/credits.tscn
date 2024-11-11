@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dk81oq1t5kihw"]
+[gd_scene load_steps=6 format=3 uid="uid://bcvmumpihy425"]
 
 [ext_resource type="Script" path="res://Scenes/path_follow_2d.gd" id="1_ao1b2"]
 [ext_resource type="Script" path="res://Scenes/credits.gd" id="1_jqlam"]
+[ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="3_pdodp"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_bto1o"]
 specular_color = Color(0, 0, 0, 1)
@@ -144,3 +145,10 @@ Katein, Hannah/Sheets, Arman
 Geodesric Goblins Game Studios
 Game Design"
 horizontal_alignment = 1
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_pdodp")]
+visible = false
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 5.0
+offset_bottom = -9.0

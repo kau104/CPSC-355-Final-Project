@@ -82,5 +82,4 @@ func end_game():
 	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandWorld.tscn")
 	
 func _on_word_typer_exit():
-	$ClickSound.play()
 	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandWorld.tscn")

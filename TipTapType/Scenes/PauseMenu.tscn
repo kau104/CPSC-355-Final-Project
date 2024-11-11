@@ -50,35 +50,35 @@ offset_bottom = 545.0
 layout_mode = 0
 offset_left = 3.0
 offset_top = 5.0
-offset_right = 913.0
-offset_bottom = 545.0
+offset_right = 1917.0
+offset_bottom = 1106.0
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 2
-offset_left = -9.0
-offset_top = 2.0
-offset_right = 1159.0
-offset_bottom = 146.0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 1928.0
+offset_bottom = 1094.0
 texture = ExtResource("2_gqkde")
 
 [node name="Quit" type="Button" parent="."]
 layout_mode = 2
-offset_left = 489.0
-offset_top = 392.0
-offset_right = 924.0
-offset_bottom = 423.0
+offset_left = 758.0
+offset_top = 558.0
+offset_right = 1193.0
+offset_bottom = 589.0
 text = "Quit"
 
 [node name="Resume" type="Button" parent="."]
 layout_mode = 2
-offset_left = 493.0
-offset_top = 334.0
-offset_right = 922.0
-offset_bottom = 365.0
+offset_left = 757.0
+offset_top = 481.0
+offset_right = 1186.0
+offset_bottom = 512.0
 text = "Resume"
 
 [node name="Cat" type="AnimatedSprite2D" parent="."]
-position = Vector2(323, 359)
+position = Vector2(441, 547)
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_1m0dh")
 frame_progress = 0.55749

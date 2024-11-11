@@ -38,7 +38,8 @@ func pauseMenu():
 
 
 func _on_exitbtn_pressed() -> void:
-	$AudioStreamPlayer2D.play()
+	$ClickSound.play()
+	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
 
@@ -54,7 +55,7 @@ func _on_one_button_mouse_exited() -> void:
 	$Control/OneButton.modulate.a = 0
 
 func _on_one_button_pressed() -> void:
-	$AudioStreamPlayer2D.play()
+	$ClickSound.play()
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel1.tscn")
 
@@ -70,7 +71,7 @@ func _on_two_button_mouse_exited() -> void:
 
 func _on_two_button_pressed() -> void:
 	if(GlobalLock.candy_level2_unlocked):
-		$AudioStreamPlayer2D.play()
+		$ClickSound.play()
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel2.tscn")
 	else:
@@ -87,7 +88,7 @@ func _on_three_button_mouse_exited() -> void:
 
 func _on_three_button_pressed() -> void:
 	if(GlobalLock.candy_level3_unlocked):
-		$AudioStreamPlayer2D.play()
+		$ClickSound.play()
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel3.tscn")
 	$ErrorSound.play()

@@ -76,10 +76,13 @@ func _on_timer_timeout():
 	_game_end()
 	
 func _on_quit_button_pressed():
+	$ClickSound.play()
+	await get_tree().create_timer(0.25).timeout
 	emit_signal("exit")
 
 
 func _on_reset_pressed():
+	$ClickSound.play()
 	await get_tree().create_timer(0.25).timeout
 	if end_screen:
 		end_screen.queue_free()
@@ -87,6 +90,8 @@ func _on_reset_pressed():
 	_start(wordList)
 
 func _on_end_pressed():
+	$ClickSound.play()
+	await get_tree().create_timer(0.25).timeout
 	_game_end()
 	
 func calcFinalStats():
