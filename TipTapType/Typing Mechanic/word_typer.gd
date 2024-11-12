@@ -50,6 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 func _on_word_submitted():
 	if enterred_word == current_word:
+		$CorrectSound.play()
 		correct_words += 1
 		characters_typed_succesfully += current_word.length()
 		characters_typed += current_word.length()
@@ -61,6 +62,7 @@ func _on_word_submitted():
 		enterred_word = ""
 		text_changed.emit(enterred_word)
 	else:
+		$WrongSound.play()
 		var letterStats = $TypingDisplay._on_word_typer_wrong_word_submitted(current_word, enterred_word)
 		characters_typed += letterStats[0]
 		characters_typed_succesfully += letterStats[1]
@@ -106,6 +108,7 @@ func _display_stats():
 	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*time_elapsed)))
 
 func _game_end():
+	$VictorySound.play()
 	emit_signal("game_end")
 	gameStopped = true
 	await get_tree().create_timer(0.25).timeout

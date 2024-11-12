@@ -34,6 +34,7 @@ func pauseMenu():
 	paused = !paused
 
 func _on_exitbtn_pressed() -> void:
+	$ClickSound.play()
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
@@ -44,6 +45,7 @@ func _on_one_button_mouse_exited() -> void:
 	$Control/OneButton.modulate.a = 0
 
 func _on_one_button_pressed() -> void:
+	$ClickSound.play()
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel1.tscn")
 
@@ -59,10 +61,12 @@ func _on_two_button_mouse_exited() -> void:
 
 func _on_two_button_pressed() -> void:
 	if(GlobalLock.forest_level2_unlocked):
+		$ClickSound.play()
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel2.tscn")
 	else:
-		pass
+		$ErrorSound.play()
+
 
 
 
@@ -77,4 +81,5 @@ func _on_three_button_pressed() -> void:
 	if(GlobalLock.forest_level3_unlocked):
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel3.tscn")
-	pass
+	else:
+		$ErrorSound.play()

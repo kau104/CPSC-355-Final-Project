@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cyr6rof2yfn0m"]
+[gd_scene load_steps=9 format=3 uid="uid://dfx4u0d24wixi"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_level_2.gd" id="1_w2ock"]
 [ext_resource type="Texture2D" uid="uid://diwiesw4r1wxm" path="res://Scenes/Forest/L1 2 Layout Guide.png" id="2_685o8"]
@@ -28,25 +28,44 @@ offset_bottom = -89.5195
 
 [node name="WordTyper" parent="." instance=ExtResource("4_v03h5")]
 
-[node name="CurrentWord" parent="WordTyper" index="0"]
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+scale = Vector2(1, 1)
+stream = ExtResource("8_8rsgd")
+
+[node name="VictorySound" type="AudioStreamPlayer2D" parent="WordTyper"]
+scale = Vector2(1, 1)
+stream = ExtResource("7_waeik")
+volume_db = 10.0
+
+[node name="CorrectSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+scale = Vector2(1, 1)
+stream = ExtResource("5_4bh3d")
+volume_db = 2.0
+
+[node name="WrongSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+scale = Vector2(1, 1)
+stream = ExtResource("6_wgpjv")
+volume_db = 10.0
+
+[node name="CurrentWord" parent="WordTyper" index="4"]
 offset_left = 678.369
 offset_top = 460.915
 offset_right = 1059.37
 offset_bottom = 505.915
 
-[node name="UpcomingWord" parent="WordTyper" index="1"]
+[node name="UpcomingWord" parent="WordTyper" index="5"]
 offset_left = 679.19
 offset_top = 421.704
 offset_right = 1060.2
 offset_bottom = 466.704
 
-[node name="StatDisplay" parent="WordTyper" index="2"]
+[node name="StatDisplay" parent="WordTyper" index="6"]
 offset_left = 41.0139
 offset_top = 147.226
 offset_right = 213.014
 offset_bottom = 404.226
 
-[node name="TypingDisplay" parent="WordTyper" index="3"]
+[node name="TypingDisplay" parent="WordTyper" index="7"]
 offset_left = 681.65
 offset_top = 527.5
 offset_right = 1144.65
@@ -75,21 +94,6 @@ offset_left = 1442.05
 offset_top = 134.414
 offset_right = 1542.05
 offset_bottom = 184.414
-
-[node name="CorrectSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("5_4bh3d")
-volume_db = 2.0
-
-[node name="WrongSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("6_wgpjv")
-volume_db = 10.0
-
-[node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_waeik")
-volume_db = 10.0
-
-[node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("8_8rsgd")
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 
