@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brsq32mp5wbbk"
-path="res://.godot/imported/DesertAct1Sprite.png-711f0af877c69c4380e23ece627dc59f.ctex"
+uid="uid://bsevkhcyu852b"
+path="res://.godot/imported/placeholder hub candy arrow.png-ec00571a5381f97d3156fad7aeb976ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/DesertAct1Sprite.png"
-dest_files=["res://.godot/imported/DesertAct1Sprite.png-711f0af877c69c4380e23ece627dc59f.ctex"]
+source_file="res://Scenes/Crossroads/placeholder hub candy arrow.png"
+dest_files=["res://.godot/imported/placeholder hub candy arrow.png-ec00571a5381f97d3156fad7aeb976ee.ctex"]
 
 [params]
 

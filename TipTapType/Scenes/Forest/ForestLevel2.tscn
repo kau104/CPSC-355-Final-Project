@@ -80,6 +80,7 @@ offset_top = 134.414
 offset_right = 1542.05
 offset_bottom = 184.414
 
+<<<<<<< HEAD
 [node name="VictorySound2" type="AudioStreamPlayer2D" parent="WordTyper"]
 stream = ExtResource("7_waeik")
 volume_db = 10.0
@@ -89,6 +90,20 @@ stream = ExtResource("5_4bh3d")
 volume_db = 2.0
 
 [node name="WrongSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
+=======
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("8_8rsgd")
+
+[node name="VictorySound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("7_waeik")
+volume_db = 10.0
+
+[node name="CorrectSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("5_4bh3d")
+volume_db = 2.0
+
+[node name="WrongSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+>>>>>>> e0d99e3ae142195ea31c7decb65ca14d488d4640
 stream = ExtResource("6_wgpjv")
 volume_db = 10.0
 

@@ -28,44 +28,25 @@ offset_bottom = -89.5195
 
 [node name="WordTyper" parent="." instance=ExtResource("4_dqxi0")]
 
-[node name="ClickSound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("8_7yyt6")
-
-[node name="CorrectSound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("5_4h4gi")
-volume_db = 2.0
-
-[node name="WrongSound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("6_se4mo")
-volume_db = 10.0
-
-[node name="VictorySound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("7_qx0f5")
-volume_db = 10.0
-
-[node name="CurrentWord" parent="WordTyper" index="4"]
+[node name="CurrentWord" parent="WordTyper" index="0"]
 offset_left = 698.056
 offset_top = 402.468
 offset_right = 1079.06
 offset_bottom = 447.468
 
-[node name="UpcomingWord" parent="WordTyper" index="5"]
+[node name="UpcomingWord" parent="WordTyper" index="1"]
 offset_left = 689.853
 offset_top = 365.477
 offset_right = 1070.86
 offset_bottom = 410.477
 
-[node name="StatDisplay" parent="WordTyper" index="6"]
+[node name="StatDisplay" parent="WordTyper" index="2"]
 offset_left = 41.0139
 offset_top = 147.226
 offset_right = 213.014
 offset_bottom = 404.226
 
-[node name="TypingDisplay" parent="WordTyper" index="7"]
+[node name="TypingDisplay" parent="WordTyper" index="3"]
 offset_left = 683.291
 offset_top = 446.118
 offset_right = 1146.29
@@ -94,6 +75,21 @@ offset_left = 1442.05
 offset_top = 134.414
 offset_right = 1542.05
 offset_bottom = 184.414
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("8_7yyt6")
+
+[node name="CorrectSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("5_4h4gi")
+volume_db = 2.0
+
+[node name="WrongSound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("6_se4mo")
+volume_db = 10.0
+
+[node name="VictorySound" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("7_qx0f5")
+volume_db = 10.0
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6t1jbpb2a4un"
-path="res://.godot/imported/DesertSecretLevel1BG.png-b1ddebb25f029b6f2af1fa8cc98d1fca.ctex"
+uid="uid://cxefgafvt4b28"
+path="res://.godot/imported/placeholder hub beach arrow.png-49e951fa95dac744aa63471bbc0f09cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/DesertSecretLevel1BG.png"
-dest_files=["res://.godot/imported/DesertSecretLevel1BG.png-b1ddebb25f029b6f2af1fa8cc98d1fca.ctex"]
+source_file="res://Scenes/Crossroads/placeholder hub beach arrow.png"
+dest_files=["res://.godot/imported/placeholder hub beach arrow.png-49e951fa95dac744aa63471bbc0f09cd.ctex"]
 
 [params]
 
