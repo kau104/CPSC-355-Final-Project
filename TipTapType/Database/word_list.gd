@@ -8,9 +8,6 @@ extends Node
 @export var beach2_word_list: Array[String] = ["Beach1 1", "Beach2 2", "Beach3 3" ]
 @export var beach3_word_list: Array[String] = ["Beach1 1 1", "Beach2 2 2", "Beach3 3 3"]
 
-@export var secret_word_list: Array[String] = ["Hello", "World"]
-
-
 @export var candyland1_word_list: Array[String] = ["chocolate", "gummy", "lollipop", "taffy", 
 "caramel", "jellybean", "marshmallow", 
 "toffee", "bonbon", "licorice", "candybar", "peppermint", "nougat", "sourpatch", "fudge", 
