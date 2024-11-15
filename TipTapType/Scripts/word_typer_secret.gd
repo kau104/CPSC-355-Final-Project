@@ -1,3 +1,12 @@
+#************************************************************/
+#* Author:          Sheets, Arman	                        */
+#* Edited By:       Kenneth Ly Au                           */
+#* Creation Date:   9/10/2024                               */
+#* Course:          CSC355 010                              */
+#* Professor:       Professor Demarco                       */
+#* Assignment:      Capstone                                */
+#* Purpose:         word_typerSecret                        */
+#************************************************************/
 extends Node2D
 var wordList : Array[String]
 var current_word : String
@@ -17,6 +26,14 @@ signal game_end
 var end_screen_instance = preload("res://Scenes/game_end_screen.tscn")
 var end_screen = null
 
+#* Edited:	Kenneth Ly Au											*/
+#* Changes:	Used to keep track of lives count and first is for the	*/
+#* 			stats screem.											*/
+var lives = 3
+var first = true
+#* Edited:	Kenneth Ly Au											*/
+#* Changes:	Had to change the path for Current Word					*/
+#* 			Because current word is now a child of path2d			*/
 func _start(list: Array[String]):
 	wordList = list
 	correct_words = 0
@@ -26,9 +43,9 @@ func _start(list: Array[String]):
 	gameStopped = false
 	
 	current_word = wordList.pick_random()
-	$CurrentWord.text = "Hello"
+	$Path2D/PathFollow2D/CurrentWord.text = current_word
 	upcoming_word = wordList.pick_random()
-	$UpcomingWord.text = "World"
+	$UpcomingWord.text = upcoming_word
 
 	$"Play Timer/Timer".start(timerLength)
 	$GameEndScreen.visible = false
@@ -47,16 +64,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		enterred_word = enterred_word + key_typed
 		text_changed.emit(enterred_word)
 		
-	
+#* Edited:	Kenneth Ly Au									*/
+#* Changes:	Had to change the path for Current Word			*/
+#* 			Because current word is now a child of path2d	*/
+#* 			Also added $Path2D syntax, that resets the		*/
+#* 			object on the path								*/
 func _on_word_submitted():
 	if enterred_word == current_word:
+		$Path2D/PathFollow2D.set_progress(0)
 		$CorrectSound.play()
 		correct_words += 1
 		characters_typed_succesfully += current_word.length()
 		characters_typed += current_word.length()
 		_display_stats()
 		current_word = upcoming_word
-		$CurrentWord.text = upcoming_word
+		$Path2D/PathFollow2D/CurrentWord.text = upcoming_word
 		upcoming_word = wordList.pick_random()
 		$UpcomingWord.text = upcoming_word
 		enterred_word = ""
@@ -107,21 +129,63 @@ func _display_stats():
 	time_elapsed = timerLength - $"Play Timer/Timer".time_left + 1
 	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*time_elapsed)))
 
+#* Edited:	Kenneth Ly Au									*/
+#* Changes:	Added the if, so that it doesn't always try to	*/
+#*			display the stats scene							*/
 func _game_end():
-	$VictorySound.play()
-	emit_signal("game_end")
-	gameStopped = true
-	await get_tree().create_timer(0.25).timeout
-	_display_stats()
-	$"Play Timer/Timer".stop()
-	$GameEndScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel._display_stats(
-		correct_words,
-		(float(characters_typed_succesfully*100)/float(characters_typed)),
-		(characters_typed_succesfully*60)/(5*time_elapsed)
-	)
-	$GameEndScreen.visible = true
-	if correct_words > 2:
-		# The set function can lookup a string and find the global variable 
-		# associated with it, and the second arguement is the new value of the var
-		# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
-		GlobalLock.set(GlobalLock.nextLevel, true)
+	if(first == true):
+		first = false
+		$VictorySound.play()
+		emit_signal("game_end")
+		gameStopped = true
+		await get_tree().create_timer(0.25).timeout
+		_display_stats()
+		$"Play Timer/Timer".stop()
+		$GameEndScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel._display_stats(
+			correct_words,
+			(float(characters_typed_succesfully*100)/float(characters_typed)),
+			(characters_typed_succesfully*60)/(5*time_elapsed)
+		)
+		$GameEndScreen.visible = true
+		if correct_words > 2:
+			# The set function can lookup a string and find the global variable 
+			# associated with it, and the second arguement is the new value of the var
+			# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
+			GlobalLock.set(GlobalLock.nextLevel, true)
+
+#* Added:	Kenneth Ly Au												*/
+#* Notes:	This is the collision box detection. If the box collision	*/
+#*			on current word hits the sprite's box, remove a heart.		*/
+#*			I do not know which signal works or not so I am keeping		*/
+#*			both for now.												*/
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if(lives == 3):
+		$WrongSound.play()
+		lives = lives - 1
+		$Heart3.hide()
+	elif(lives == 2):
+		$WrongSound.play()
+		lives = lives - 1
+		$Heart2.hide()
+	else:
+		$WrongSound.play()
+		$Heart1.hide()
+		await get_tree().create_timer(5).timeout
+		_game_end()
+
+#* Added:	Kenneth Ly Au												*/
+#* Notes:	This is the collision box detection. If the box collision	*/
+#*			on current word hits the sprite's box, remove a heart.		*/
+#*			I do not know which signal works or not so I am keeping		*/
+#*			both for now.												*/
+func _on_area_2d_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
+	if(lives == 3):
+		lives = lives - 1
+		$WordTyperSecret/Heart3.hide
+	elif(lives == 2):
+		lives = lives - 1
+		$WordTyperSecret/Heart2.hide
+	else:
+		$WordTyperSecret/Heart1.hide
+		await get_tree().create_timer(5).timeout
+		_game_end()
