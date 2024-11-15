@@ -81,5 +81,5 @@ func end_game():
 	get_tree().change_scene_to_file("res://Scenes/Forest/ForestWorld.tscn")
 	
 func _on_word_typer_exit():
-	$ClickSound.play()
+	#$ClickSound.play()
 	get_tree().change_scene_to_file("res://Scenes/Forest/ForestWorld.tscn")

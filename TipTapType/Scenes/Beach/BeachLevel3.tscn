@@ -1,11 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://drggvao618ia2"]
+[gd_scene load_steps=12 format=3 uid="uid://drggvao618ia2"]
 
 [ext_resource type="Script" path="res://Scenes/Beach/beach_level_3.gd" id="1_8qbtv"]
 [ext_resource type="Texture2D" uid="uid://bw1dj4anfeg12" path="res://Scenes/Beach/L3 3 Layout Guide.png" id="2_uoytt"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="3_vxcri"]
+[ext_resource type="Texture2D" uid="uid://cp7x8hw7c4rb7" path="res://Scenes/Beach/beach type area.png" id="4_lnewl"]
 [ext_resource type="PackedScene" uid="uid://ck7j8yjr0xdt8" path="res://Typing Mechanic/word_typer.tscn" id="4_xvvvg"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="5_7snf2"]
+[ext_resource type="Texture2D" uid="uid://cgltl8nlsgr74" path="res://Scenes/Beach/beach word display.png" id="5_o84rs"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="6_5sdbo"]
+[ext_resource type="Texture2D" uid="uid://451f20ret8cl" path="res://Scenes/Beach/Quit Beach.png" id="7_u2krj"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="7_u8trh"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_0bkv8"]
 
@@ -26,19 +29,40 @@ offset_top = -89.5195
 offset_right = -125.502
 offset_bottom = -89.5195
 
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 501.19
+offset_top = 516.402
+offset_right = 1115.19
+offset_bottom = 583.402
+texture = ExtResource("4_lnewl")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 586.498
+offset_top = 36.9916
+offset_right = 975.498
+offset_bottom = 230.992
+grow_horizontal = 2
+size_flags_horizontal = 8
+texture = ExtResource("5_o84rs")
+expand_mode = 1
+
 [node name="WordTyper" parent="." instance=ExtResource("4_xvvvg")]
 
 [node name="CurrentWord" parent="WordTyper" index="0"]
-offset_left = 848.987
-offset_top = 244.884
-offset_right = 1229.99
-offset_bottom = 289.884
+offset_left = 618.489
+offset_top = 158.324
+offset_right = 999.492
+offset_bottom = 203.324
 
 [node name="UpcomingWord" parent="WordTyper" index="1"]
-offset_left = 850.628
-offset_top = 202.714
-offset_right = 1231.63
-offset_bottom = 247.714
+offset_left = 618.489
+offset_top = 66.5848
+offset_right = 999.491
+offset_bottom = 111.585
 
 [node name="StatDisplay" parent="WordTyper" index="2"]
 offset_left = 41.0139
@@ -47,10 +71,10 @@ offset_right = 213.014
 offset_bottom = 404.226
 
 [node name="TypingDisplay" parent="WordTyper" index="3"]
-offset_left = 680.01
-offset_top = 531.199
-offset_right = 1143.02
-offset_bottom = 576.199
+offset_left = 522.517
+offset_top = 536.378
+offset_right = 985.527
+offset_bottom = 581.378
 
 [node name="Label" parent="WordTyper/Play Timer" index="1"]
 offset_left = 156.273
@@ -59,10 +83,13 @@ offset_right = 327.273
 offset_bottom = 84.0322
 
 [node name="QuitButton" parent="WordTyper/Buttons" index="0"]
-offset_left = 1442.05
-offset_top = 24.4144
-offset_right = 1542.05
-offset_bottom = 74.4144
+offset_left = 1393.65
+offset_top = 15.5365
+offset_right = 1557.65
+offset_bottom = 101.536
+text = ""
+icon = ExtResource("7_u2krj")
+flat = true
 
 [node name="Reset" parent="WordTyper/Buttons" index="1"]
 offset_left = 1442.05

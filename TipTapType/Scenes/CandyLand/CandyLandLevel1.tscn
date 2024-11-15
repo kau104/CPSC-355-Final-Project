@@ -1,11 +1,14 @@
-[gd_scene load_steps=5 format=3 uid="uid://bf2nrhqdi5xm4"]
+[gd_scene load_steps=8 format=3 uid="uid://bf2nrhqdi5xm4"]
 
 [ext_resource type="Texture2D" uid="uid://d1y6xxcp0vrbk" path="res://Scenes/CandyLand/L2 1 Layout Guide.png" id="1_3d7w7"]
 [ext_resource type="Script" path="res://Scenes/CandyLand/candy_land_level_1.gd" id="1_67hn5"]
 [ext_resource type="PackedScene" uid="uid://ck7j8yjr0xdt8" path="res://Typing Mechanic/word_typer.tscn" id="3_kjrq4"]
+[ext_resource type="Texture2D" uid="uid://be03v03uhlhdk" path="res://Scenes/CandyLand/candy type area.png" id="4_u3tjp"]
+[ext_resource type="Texture2D" uid="uid://cxdk0n11iir85" path="res://Scenes/CandyLand/candy word display.png" id="5_r4vbw"]
+[ext_resource type="Texture2D" uid="uid://dxk4np1fp7irx" path="res://Scenes/CandyLand/Quit Candy.png" id="7_45ky2"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="8_pj6xl"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D2" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
 script = ExtResource("1_67hn5")
 
@@ -22,19 +25,35 @@ offset_top = -89.5195
 offset_right = -125.502
 offset_bottom = -89.5195
 
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 500.369
+offset_top = 514.922
+offset_right = 1114.37
+offset_bottom = 581.922
+texture = ExtResource("4_u3tjp")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+offset_left = 602.083
+offset_top = 21.4551
+offset_right = 991.083
+offset_bottom = 215.455
+texture = ExtResource("5_r4vbw")
+expand_mode = 1
+
 [node name="WordTyper" parent="." instance=ExtResource("3_kjrq4")]
 
 [node name="CurrentWord" parent="WordTyper" index="0"]
-offset_left = 706.259
-offset_top = 358.818
-offset_right = 1087.26
-offset_bottom = 403.818
+offset_left = 634.074
+offset_top = 142.787
+offset_right = 1015.08
+offset_bottom = 187.787
 
 [node name="UpcomingWord" parent="WordTyper" index="1"]
-offset_left = 705.438
-offset_top = 293.713
-offset_right = 1086.44
-offset_bottom = 338.713
+offset_left = 633.254
+offset_top = 52.528
+offset_right = 1014.26
+offset_bottom = 97.528
 
 [node name="StatDisplay" parent="WordTyper" index="2"]
 offset_left = 41.0139
@@ -43,10 +62,10 @@ offset_right = 213.014
 offset_bottom = 404.226
 
 [node name="TypingDisplay" parent="WordTyper" index="3"]
-offset_left = 701.337
-offset_top = 456.476
-offset_right = 1164.34
-offset_bottom = 501.476
+offset_left = 524.157
+offset_top = 536.378
+offset_right = 987.16
+offset_bottom = 581.378
 
 [node name="Label" parent="WordTyper/Play Timer" index="1"]
 offset_left = 107.056
@@ -55,10 +74,13 @@ offset_right = 278.056
 offset_bottom = 81.8127
 
 [node name="QuitButton" parent="WordTyper/Buttons" index="0"]
-offset_left = 1442.05
-offset_top = 24.4144
-offset_right = 1542.05
-offset_bottom = 74.4144
+offset_left = 1397.75
+offset_top = 11.0975
+offset_right = 1561.75
+offset_bottom = 97.0975
+text = ""
+icon = ExtResource("7_45ky2")
+flat = true
 
 [node name="Reset" parent="WordTyper/Buttons" index="1"]
 offset_left = 1442.05

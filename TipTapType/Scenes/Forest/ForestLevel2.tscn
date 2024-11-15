@@ -1,11 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://dfx4u0d24wixi"]
+[gd_scene load_steps=12 format=3 uid="uid://dfx4u0d24wixi"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_level_2.gd" id="1_w2ock"]
 [ext_resource type="Texture2D" uid="uid://diwiesw4r1wxm" path="res://Scenes/Forest/L1 2 Layout Guide.png" id="2_685o8"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="3_mjkot"]
+[ext_resource type="Texture2D" uid="uid://bhc6tef50ftlx" path="res://Scenes/Forest/forest type area.png" id="4_rxer1"]
 [ext_resource type="PackedScene" uid="uid://ck7j8yjr0xdt8" path="res://Typing Mechanic/word_typer.tscn" id="4_v03h5"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="5_4bh3d"]
+[ext_resource type="Texture2D" uid="uid://cvgifmno4c6gb" path="res://Scenes/Forest/forest word display.png" id="5_fngv0"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="6_wgpjv"]
+[ext_resource type="Texture2D" uid="uid://b7n4616keecxg" path="res://Scenes/Forest/Quit Forest.png" id="7_qaumq"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="7_waeik"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_8rsgd"]
 
@@ -26,50 +29,52 @@ offset_top = -89.5195
 offset_right = -125.502
 offset_bottom = -89.5195
 
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 501.189
+offset_top = 516.402
+offset_right = 1115.19
+offset_bottom = 583.402
+texture = ExtResource("4_rxer1")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 586.498
+offset_top = 36.9916
+offset_right = 975.498
+offset_bottom = 230.992
+grow_horizontal = 2
+size_flags_horizontal = 8
+texture = ExtResource("5_fngv0")
+expand_mode = 1
+
 [node name="WordTyper" parent="." instance=ExtResource("4_v03h5")]
 
-[node name="ClickSound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("8_8rsgd")
+[node name="CurrentWord" parent="WordTyper" index="0"]
+offset_left = 618.489
+offset_top = 156.844
+offset_right = 999.49
+offset_bottom = 201.844
 
-[node name="VictorySound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("7_waeik")
-volume_db = 10.0
+[node name="UpcomingWord" parent="WordTyper" index="1"]
+offset_left = 619.309
+offset_top = 67.3246
+offset_right = 1000.32
+offset_bottom = 112.325
 
-[node name="CorrectSound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("5_4bh3d")
-volume_db = 2.0
-
-[node name="WrongSound" type="AudioStreamPlayer2D" parent="WordTyper"]
-scale = Vector2(1, 1)
-stream = ExtResource("6_wgpjv")
-volume_db = 10.0
-
-[node name="CurrentWord" parent="WordTyper" index="4"]
-offset_left = 678.369
-offset_top = 460.915
-offset_right = 1059.37
-offset_bottom = 505.915
-
-[node name="UpcomingWord" parent="WordTyper" index="5"]
-offset_left = 679.19
-offset_top = 421.704
-offset_right = 1060.2
-offset_bottom = 466.704
-
-[node name="StatDisplay" parent="WordTyper" index="6"]
+[node name="StatDisplay" parent="WordTyper" index="2"]
 offset_left = 41.0139
 offset_top = 147.226
 offset_right = 213.014
 offset_bottom = 404.226
 
-[node name="TypingDisplay" parent="WordTyper" index="7"]
-offset_left = 681.65
-offset_top = 527.5
-offset_right = 1144.65
-offset_bottom = 572.5
+[node name="TypingDisplay" parent="WordTyper" index="3"]
+offset_left = 524.157
+offset_top = 535.638
+offset_right = 987.157
+offset_bottom = 580.638
 
 [node name="Label" parent="WordTyper/Play Timer" index="1"]
 offset_left = 156.273
@@ -78,10 +83,13 @@ offset_right = 327.273
 offset_bottom = 84.0322
 
 [node name="QuitButton" parent="WordTyper/Buttons" index="0"]
-offset_left = 1442.05
-offset_top = 24.4144
-offset_right = 1542.05
-offset_bottom = 74.4144
+offset_left = 1393.65
+offset_top = 18.4958
+offset_right = 1557.65
+offset_bottom = 104.496
+text = ""
+icon = ExtResource("7_qaumq")
+flat = true
 
 [node name="Reset" parent="WordTyper/Buttons" index="1"]
 offset_left = 1442.05
@@ -94,6 +102,21 @@ offset_left = 1442.05
 offset_top = 134.414
 offset_right = 1542.05
 offset_bottom = 184.414
+
+[node name="ClickSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("8_8rsgd")
+
+[node name="VictorySound2" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("7_waeik")
+volume_db = 10.0
+
+[node name="CorrectSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("5_4bh3d")
+volume_db = 2.0
+
+[node name="WrongSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
+stream = ExtResource("6_wgpjv")
+volume_db = 10.0
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 
