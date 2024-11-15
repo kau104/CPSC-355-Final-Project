@@ -1,0 +1,128 @@
+[gd_scene load_steps=7 format=3 uid="uid://brxo13suj8pku"]
+
+[ext_resource type="Script" path="res://Scripts/word_typer_secret.gd" id="1_4tg47"]
+[ext_resource type="Script" path="res://Typing Mechanic/typing_display.gd" id="2_n6ogb"]
+[ext_resource type="Script" path="res://Typing Mechanic/play_timer.gd" id="3_s11hg"]
+[ext_resource type="PackedScene" uid="uid://dmc7ib14kb0an" path="res://Scenes/game_end_screen.tscn" id="4_btdej"]
+[ext_resource type="Script" path="res://Scripts/path_follow_2d.gd" id="5_rrkss"]
+
+[sub_resource type="Curve2D" id="Curve2D_4nsy8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -301, 790, 0, 0, 0, 0, 1457, 789)
+}
+point_count = 2
+
+[node name="WordTyperSecret" type="Node2D"]
+script = ExtResource("1_4tg47")
+
+[node name="UpcomingWord" type="RichTextLabel" parent="."]
+offset_left = 489.0
+offset_top = 33.0
+offset_right = 870.0
+offset_bottom = 78.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "Next Word"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="StatDisplay" type="RichTextLabel" parent="."]
+offset_left = 26.0
+offset_top = 127.0
+offset_right = 198.0
+offset_bottom = 384.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "--------- Stats -----------"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="TypingDisplay" type="RichTextLabel" parent="."]
+offset_left = 252.0
+offset_top = 681.0
+offset_right = 715.0
+offset_bottom = 726.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "This is what you are typing"
+scroll_active = false
+script = ExtResource("2_n6ogb")
+metadata/_edit_use_anchors_ = true
+
+[node name="Play Timer" type="Node2D" parent="."]
+visible = false
+position = Vector2(1125, 15)
+script = ExtResource("3_s11hg")
+
+[node name="Timer" type="Timer" parent="Play Timer"]
+wait_time = 60.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Play Timer"]
+offset_left = -344.0
+offset_top = 20.0
+offset_right = -173.0
+offset_bottom = 85.0
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Timer"
+metadata/_edit_use_anchors_ = true
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="QuitButton" type="Button" parent="Buttons"]
+visible = false
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 5.0
+offset_right = 1120.0
+offset_bottom = 55.0
+text = "QUIT"
+
+[node name="Reset" type="Button" parent="Buttons"]
+visible = false
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 60.0
+offset_right = 1120.0
+offset_bottom = 110.0
+text = "RESET"
+
+[node name="End" type="Button" parent="Buttons"]
+visible = false
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 115.0
+offset_right = 1120.0
+offset_bottom = 165.0
+text = "END
+"
+
+[node name="GameEndScreen" parent="." instance=ExtResource("4_btdej")]
+visible = false
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_4nsy8")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+position = Vector2(-301, 790)
+rotation = -0.000568828
+script = ExtResource("5_rrkss")
+
+[node name="CurrentWord" type="RichTextLabel" parent="Path2D/PathFollow2D"]
+offset_left = -4.99316
+offset_top = -12.0029
+offset_right = 376.007
+offset_bottom = 32.9971
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "Word"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[connection signal="text_changed" from="." to="TypingDisplay" method="_on_word_typer_text_changed"]
+[connection signal="timeout" from="Play Timer/Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Buttons/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="Buttons/End" to="." method="_on_end_pressed"]
