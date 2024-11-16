@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w52lni8altfr"
-path="res://.godot/imported/placeholder hub guide.png-1c7d10ef5aeb4d55daa8b7a5f4ee1527.ctex"
+uid="uid://bluub1esumva7"
+path="res://.godot/imported/Main menu hub GUIDE.png-3dc75a9641cc12ddd98db52a6f21cca7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Crossroads/placeholder hub guide.png"
-dest_files=["res://.godot/imported/placeholder hub guide.png-1c7d10ef5aeb4d55daa8b7a5f4ee1527.ctex"]
+source_file="res://Scenes/Crossroads/Assets/Main menu hub GUIDE.png"
+dest_files=["res://.godot/imported/Main menu hub GUIDE.png-3dc75a9641cc12ddd98db52a6f21cca7.ctex"]
 
 [params]
 

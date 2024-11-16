@@ -1,9 +1,14 @@
-[gd_scene load_steps=5 format=3 uid="uid://bkynpra8usck3"]
+[gd_scene load_steps=10 format=3 uid="uid://bkynpra8usck3"]
 
-[ext_resource type="Texture2D" uid="uid://w52lni8altfr" path="res://Scenes/Crossroads/placeholder hub guide.png" id="1_ljiay"]
+[ext_resource type="Texture2D" uid="uid://dcstap8ouyyum" path="res://Scenes/Crossroads/Assets/Main menu hub BG.png" id="2_3neie"]
 [ext_resource type="Script" path="res://Scenes/Crossroads/crossroads.gd" id="2_avvp0"]
 [ext_resource type="Texture2D" uid="uid://bnasarnvgtllt" path="res://textures/words and buttons/main_menu_art.png" id="3_alget"]
+[ext_resource type="Texture2D" uid="uid://dcuygqeta841o" path="res://Scenes/Crossroads/Assets/Beach Arrow.png" id="3_au20l"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="4_2bm0v"]
+[ext_resource type="Texture2D" uid="uid://gpyv1muppf7s" path="res://Scenes/Crossroads/Assets/Forest Arrow.png" id="4_e2evy"]
+[ext_resource type="Texture2D" uid="uid://dt7rqd72l672s" path="res://Scenes/Crossroads/Assets/Candy Arrow.png" id="5_1uixc"]
+[ext_resource type="Texture2D" uid="uid://dlhbbamy17nb7" path="res://Scenes/Crossroads/Assets/Castle Arrow.png" id="7_px5ib"]
+[ext_resource type="Texture2D" uid="uid://bspq71yrwp0ha" path="res://Scenes/Crossroads/Assets/Secret Arrow.png" id="9_qvvvo"]
 
 [node name="CrossroadsArt" type="Sprite2D"]
 process_mode = 1
@@ -20,33 +25,36 @@ offset_right = 959.5
 offset_bottom = 539.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_ljiay")
+texture = ExtResource("2_3neie")
 expand_mode = 1
 
 [node name="GoToBeach" type="Button" parent="."]
-offset_left = 166.0
-offset_top = 160.0
-offset_right = 316.0
-offset_bottom = 391.0
-text = "Click for
-SNORKLE BEACH"
+offset_left = 107.0
+offset_top = 105.0
+offset_right = 298.0
+offset_bottom = 387.0
+focus_mode = 0
+icon = ExtResource("3_au20l")
+flat = true
 
 [node name="GoToForest" type="Button" parent="."]
-offset_left = -308.0
-offset_top = 42.0
-offset_right = -79.0
-offset_bottom = 267.0
-text = "Click for
-SPOOKY FOREST"
+offset_left = -322.0
+offset_top = 6.0
+offset_right = -93.0
+offset_bottom = 293.0
+focus_mode = 0
+icon = ExtResource("4_e2evy")
+flat = true
 
 [node name="GoToCandyLand" type="Button" parent="."]
-offset_left = 321.0
-offset_top = 104.0
-offset_right = 524.0
-offset_bottom = 313.001
-text = "Click for
-CANDY LAND
-"
+offset_left = 456.0
+offset_top = 57.0
+offset_right = 728.0
+offset_bottom = 426.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+icon = ExtResource("5_1uixc")
+flat = true
 
 [node name="MainMenu" type="TextureButton" parent="."]
 offset_left = -141.632
@@ -57,23 +65,26 @@ scale = Vector2(0.55097, 0.55097)
 texture_normal = ExtResource("3_alget")
 
 [node name="GoToTutorial" type="Button" parent="."]
-offset_left = -861.0
-offset_top = 267.0
-offset_right = -528.0
-offset_bottom = 377.0
-text = "Click for
-KING'S CASTLE"
+offset_left = -813.0
+offset_top = 235.0
+offset_right = -480.0
+offset_bottom = 513.0
+focus_mode = 0
+icon = ExtResource("7_px5ib")
+flat = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_2bm0v")
 
 [node name="GoToSecretLevel" type="Button" parent="."]
 visible = false
-offset_left = 483.0
-offset_top = 377.0
-offset_right = 831.0
-offset_bottom = 475.0
-text = "Secret Level"
+offset_left = 607.0
+offset_top = 361.0
+offset_right = 955.0
+offset_bottom = 546.0
+focus_mode = 0
+icon = ExtResource("9_qvvvo")
+flat = true
 
 [connection signal="pressed" from="GoToBeach" to="." method="_on_gotobeach_pressed"]
 [connection signal="pressed" from="GoToForest" to="." method="_on_gotoforest_pressed"]

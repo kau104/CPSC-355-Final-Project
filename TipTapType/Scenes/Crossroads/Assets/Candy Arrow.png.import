@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwwmfmvel7g5m"
-path="res://.godot/imported/Quit Beach.png-dee969a19bf31aeb316ff0abb5eb7cfb.ctex"
+uid="uid://dt7rqd72l672s"
+path="res://.godot/imported/Candy Arrow.png-c94df54940062e01ec87944d465c1018.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typing Mechanic/Quit Beach.png"
-dest_files=["res://.godot/imported/Quit Beach.png-dee969a19bf31aeb316ff0abb5eb7cfb.ctex"]
+source_file="res://Scenes/Crossroads/Assets/Candy Arrow.png"
+dest_files=["res://.godot/imported/Candy Arrow.png-c94df54940062e01ec87944d465c1018.ctex"]
 
 [params]
 
