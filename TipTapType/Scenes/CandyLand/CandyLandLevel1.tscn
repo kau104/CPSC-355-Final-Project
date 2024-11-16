@@ -12,7 +12,7 @@
 scale = Vector2(1.2191, 1.35166)
 script = ExtResource("1_67hn5")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 offset_right = 3150.0
 offset_bottom = 1600.0
 scale = Vector2(0.5, 0.5)
@@ -25,7 +25,7 @@ offset_top = -89.5195
 offset_right = -125.502
 offset_bottom = -89.5195
 
-[node name="TextureRect2" type="TextureRect" parent="."]
+[node name="TypingArea" type="TextureRect" parent="."]
 offset_left = 500.369
 offset_top = 514.922
 offset_right = 1114.37
@@ -33,7 +33,7 @@ offset_bottom = 581.922
 texture = ExtResource("4_u3tjp")
 expand_mode = 1
 
-[node name="TextureRect3" type="TextureRect" parent="."]
+[node name="DisplayArea" type="TextureRect" parent="."]
 offset_left = 602.083
 offset_top = 21.4551
 offset_right = 991.083

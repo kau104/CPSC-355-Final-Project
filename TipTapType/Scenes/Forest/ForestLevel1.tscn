@@ -16,7 +16,7 @@
 scale = Vector2(1.2191, 1.35166)
 script = ExtResource("1_xdr86")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 offset_right = 3150.0
 offset_bottom = 1600.0
 scale = Vector2(0.5, 0.5)
@@ -30,25 +30,21 @@ offset_right = -125.502
 offset_bottom = -89.5195
 
 [node name="ClickSound2" type="AudioStreamPlayer2D" parent="."]
-scale = Vector2(1, 1)
 stream = ExtResource("8_7yyt6")
 
 [node name="CorrectSound2" type="AudioStreamPlayer2D" parent="."]
-scale = Vector2(1, 1)
 stream = ExtResource("5_4h4gi")
 volume_db = 2.0
 
 [node name="WrongSound2" type="AudioStreamPlayer2D" parent="."]
-scale = Vector2(1, 1)
 stream = ExtResource("6_se4mo")
 volume_db = 10.0
 
 [node name="VictorySound2" type="AudioStreamPlayer2D" parent="."]
-scale = Vector2(1, 1)
 stream = ExtResource("7_qx0f5")
 volume_db = 10.0
 
-[node name="TextureRect2" type="TextureRect" parent="."]
+[node name="TypingArea" type="TextureRect" parent="."]
 offset_left = 501.189
 offset_top = 516.402
 offset_right = 1115.19
@@ -56,7 +52,7 @@ offset_bottom = 583.402
 texture = ExtResource("8_bfqg4")
 expand_mode = 1
 
-[node name="TextureRect3" type="TextureRect" parent="."]
+[node name="DisplayArea" type="TextureRect" parent="."]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

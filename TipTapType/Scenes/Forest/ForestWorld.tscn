@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cyro1c6rlxoan"]
+[gd_scene load_steps=12 format=3 uid="uid://cyro1c6rlxoan"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_world.gd" id="1_okryr"]
 [ext_resource type="Texture2D" uid="uid://ds23fde0inqfa" path="res://textures/L1 123 hub GUIDE.png" id="2_xojor"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dpr6odvqva4h8" path="res://Scenes/Forest/ForestHub2.png" id="4_dqany"]
 [ext_resource type="Texture2D" uid="uid://cdu05c6rtu8iv" path="res://Scenes/Forest/ForestHub3.png" id="4_hxevn"]
 [ext_resource type="Texture2D" uid="uid://cuph2y4rc8vxy" path="res://Scenes/Forest/Ghost Cat.png" id="7_d1a6a"]
+[ext_resource type="Texture2D" uid="uid://b7n4616keecxg" path="res://Scenes/Forest/Quit Forest.png" id="7_nyumy"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_ndg8c"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="9_emgb0"]
 
@@ -73,11 +74,12 @@ texture_normal = ExtResource("4_hxevn")
 
 [node name="Exitbtn" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 1559.0
-offset_top = 19.0
-offset_right = 1805.0
-offset_bottom = 50.0
-text = "Exit"
+offset_left = 813.0
+offset_top = 878.0
+offset_right = 977.0
+offset_bottom = 964.0
+icon = ExtResource("7_nyumy")
+flat = true
 
 [node name="GhostCat" type="Sprite2D" parent="Control"]
 position = Vector2(892, 499)
