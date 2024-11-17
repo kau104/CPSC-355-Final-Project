@@ -43,7 +43,7 @@ func _on_exitbtn_pressed() -> void:
 	
 	
 func _on_one_button_mouse_entered() -> void:
-	$Control/OneButton.modulate = Color(0.5,2,.5,1)
+	$Control/OneButton.modulate = Color(0.5,2,.8,1)
 
 func _on_one_button_mouse_exited() -> void:
 	$Control/OneButton.modulate.a = 0
@@ -57,7 +57,7 @@ func _on_one_button_pressed() -> void:
 
 func _on_two_button_mouse_entered() -> void:
 	if(GlobalLock.beach_level2_unlocked):
-		$Control/TwoButton.modulate = Color(2,3,2,1)
+		$Control/TwoButton.modulate = Color(0.5,2,.8,1)
 	else: $Control/TwoButton.modulate = Color(13, 1, 0, 1)
 
 func _on_two_button_mouse_exited() -> void:
@@ -75,7 +75,7 @@ func _on_two_button_pressed() -> void:
 
 func _on_three_button_mouse_entered() -> void:
 	if(GlobalLock.beach_level3_unlocked):
-		$Control/ThreeButton.modulate = Color(2,3,2,1)
+		$Control/ThreeButton.modulate = Color(0.5,2,.8,1)
 	else: $Control/ThreeButton.modulate = Color(13, 1, 0, 1)
 func _on_three_button_mouse_exited() -> void:
 	$Control/ThreeButton.modulate.a = 0

@@ -58,18 +58,18 @@ ignore_texture_size = true
 modulate = Color(13, 1, 0, 1)
 layout_mode = 0
 offset_left = 662.0
-offset_top = 247.0
+offset_top = 242.0
 offset_right = 1094.0
-offset_bottom = 808.0
+offset_bottom = 803.0
 texture_normal = ExtResource("4_dqany")
 
 [node name="ThreeButton" type="TextureButton" parent="Control"]
 modulate = Color(13.514, 1, 0, 1)
 layout_mode = 0
 offset_left = 1262.0
-offset_top = 231.0
+offset_top = 230.0
 offset_right = 1571.0
-offset_bottom = 807.0
+offset_bottom = 806.0
 texture_normal = ExtResource("4_hxevn")
 
 [node name="Exitbtn" type="Button" parent="Control"]

@@ -38,10 +38,11 @@ texture = ExtResource("2_au0jn")
 
 [node name="OneButton" type="TextureButton" parent="Control"]
 layout_mode = 0
-offset_left = 275.0
-offset_top = 256.0
-offset_right = 656.0
-offset_bottom = 794.0
+offset_left = 274.0
+offset_top = 255.0
+offset_right = 655.0
+offset_bottom = 793.0
+scale = Vector2(1.001, 1.001)
 texture_normal = ExtResource("3_4fx4u")
 
 [node name="TwoButton" type="TextureButton" parent="Control"]
@@ -54,10 +55,10 @@ texture_normal = ExtResource("4_4wxnj")
 
 [node name="ThreeButton" type="TextureButton" parent="Control"]
 layout_mode = 0
-offset_left = 1193.0
-offset_top = 266.0
-offset_right = 1523.0
-offset_bottom = 798.0
+offset_left = 1191.0
+offset_top = 263.0
+offset_right = 1521.0
+offset_bottom = 795.0
 texture_normal = ExtResource("5_i75ai")
 
 [node name="Exitbtn" type="Button" parent="Control"]
