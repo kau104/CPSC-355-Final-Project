@@ -43,7 +43,6 @@ func _ready():
 	populateList()
 	$WordTyper._start(word_list)
 	GlobalLock.nextLevel = "forest_level2_unlocked"
-	
 
 #this function contructs strings, char by char, until the level's word list is completed
 #not elegant but it works

@@ -13,6 +13,8 @@ extends Node
 var word_label
 var player_input
 var random = RandomNumberGenerator.new()
+var currentHubWorld = "res://Scenes/Beach/BeachWorld.tscn"
+
 
 #set up for the pause menu
 @onready var pause_menu = $PauseMenu

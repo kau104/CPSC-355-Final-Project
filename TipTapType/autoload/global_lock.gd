@@ -18,6 +18,7 @@ var beach_level2_unlocked = false
 var beach_level3_unlocked = false
 var candy_hidden_object_collected = false
 var nextLevel = ""
+var currentHub = ""
 
 func _unlockCandyLandLevel2Lock():
 	candy_level2_unlocked = true

@@ -11,3 +11,8 @@ func _display_stats(correct_words: int, accuracy: float, wpm: float):
 	Accuracy: %0.2f%%\n
 	Words Per Minute: %0.2f" % [correct_words, accuracy, wpm]
 	)
+
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().change_scene_to_file(GlobalLock.currentHub)

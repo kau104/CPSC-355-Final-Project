@@ -19,7 +19,9 @@ func _ready() -> void:
 	$Control/OneButton.modulate.a = 0
 	$Control/TwoButton.modulate.a = 0
 	$Control/ThreeButton.modulate.a = 0
-			
+	# Add currentHub update for quit to work on stats endscreen
+	GlobalLock.currentHub = "res://Scenes/Beach/BeachWorld.tscn"
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if(Input.is_action_just_pressed("pause")):

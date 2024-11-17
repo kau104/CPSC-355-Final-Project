@@ -18,6 +18,9 @@ func _ready() -> void:
 	if GlobalLock.candy_hidden_object_collected:
 		$Button.visible = false
 	pause_menu.hide()
+	# Add currentHub update for quit to work on stats endscreen
+	GlobalLock.currentHub = "res://Scenes/CandyLand/CandyLandWorld.tscn"
+
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
