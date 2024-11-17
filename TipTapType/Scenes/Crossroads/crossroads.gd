@@ -1,11 +1,18 @@
 extends Sprite2D
 
+@onready var idle_timer = $IdleTimer
+@onready var message_label = $Label
+
 func _ready():
 	MusicController.play_music()
 	if(GlobalLock._checkCandy_hidden_object_collected() == true):
 		$GoToSecretLevel.show()
-	pass
+	# Hide the label initially
+	message_label.visible = false
 
+func _on_idle_timer_timeout():
+	message_label.visible = true
+	
 func _on_gotobeach_pressed():
 	var tween: Tween = create_tween()
 	tween.tween_property($GoToBeach, "modulate:v", 1.5, 0.01).from(1)
