@@ -109,7 +109,9 @@ func _on_reset_pressed():
 	$ClickSound.play()
 		# Reset the lives and show all hearts again
 	lives = 3
+#	print(lives, ' lives left')
 	first = true
+	$Path2D/PathFollow2D.set_progress(0)
 	$Heart1.show()
 	$Heart2.show()
 	$Heart3.show()
@@ -120,7 +122,6 @@ func _on_reset_pressed():
 		end_screen = null
 	_start(wordList)
 	$"Play Timer/Timer".stop()
-	$"Play Timer/Timer".start(timerLength)
 
 func _on_end_pressed():
 	$ClickSound.play()
@@ -141,8 +142,10 @@ func _display_stats():
 #* Edited:	Kenneth Ly Au									*/
 #* Changes:	Added the if, so that it doesn't always try to	*/
 #*			display the stats scene							*/
+# We don't need the if anymore because _on_area_2d_area_entered gets returned
+# when gameStopped is true
 func _game_end():
-	if(first == true):
+#	if(first == true):
 		first = false
 		$VictorySound.play()
 		emit_signal("game_end")
@@ -176,6 +179,8 @@ func _on_play_again_button_pressed():
 #*			I do not know which signal works or not so I am keeping		*/
 #*			both for now.												*/
 func _on_area_2d_area_entered(area: Area2D) -> void:
+	# Break out if the game is stopped
+	if gameStopped: return
 	if(lives == 3):
 		$WrongSound.play()
 		lives = lives - 1
@@ -185,10 +190,13 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		lives = lives - 1
 		$Heart2.hide()
 	else:
+		lives = lives - 1
 		$WrongSound.play()
 		$Heart1.hide()
-		await get_tree().create_timer(5).timeout
+#		this was causing bugs
+#		await get_tree().create_timer(5).timeout
 		_game_end()
+
 
 #* Added:	Kenneth Ly Au												*/
 #* Notes:	This is the collision box detection. If the box collision	*/
