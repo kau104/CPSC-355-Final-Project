@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://pw3tkpdn8k2r"]
+[gd_scene load_steps=10 format=3 uid="uid://pw3tkpdn8k2r"]
 
 [ext_resource type="Script" path="res://Scenes/Tutorial Level/tutorial_level_1.gd" id="1_y1mcq"]
 [ext_resource type="Texture2D" uid="uid://byqlvmkgyn1ox" path="res://Scenes/Tutorial Level/tutorial BG.png" id="2_fpjh1"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c6svvvb3j7hbj" path="res://Scenes/Tutorial Level/tutorial type area.png" id="4_klbkh"]
 [ext_resource type="Texture2D" uid="uid://dovhtirqbgdq8" path="res://Scenes/Tutorial Level/tutorial word display.png" id="5_u2j85"]
 [ext_resource type="Texture2D" uid="uid://dfmf082pbijo1" path="res://Scenes/Tutorial Level/Quit Tutorial.png" id="7_elo0w"]
+[ext_resource type="PackedScene" uid="uid://b386w73y2v7k8" path="res://Scenes/Tutorial Level/SpeechBubble.tscn" id="9_m2sjo"]
 
 [node name="Node2D2" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -100,6 +101,12 @@ offset_bottom = 184.414
 
 [node name="ClickSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
 stream = ExtResource("4_h68is")
+
+[node name="Control" parent="." instance=ExtResource("9_m2sjo")]
+offset_left = 375.687
+offset_top = 20.7153
+offset_right = 415.687
+offset_bottom = 60.7153
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 [connection signal="game_end" from="WordTyper" to="." method="_on_game_end"]
