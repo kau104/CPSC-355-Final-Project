@@ -109,6 +109,7 @@ func _on_reset_pressed():
 	$ClickSound.play()
 		# Reset the lives and show all hearts again
 	lives = 3
+	first = true
 	$Heart1.show()
 	$Heart2.show()
 	$Heart3.show()
@@ -139,8 +140,8 @@ func _display_stats():
 #* Changes:	Added the if, so that it doesn't always try to	*/
 #*			display the stats scene							*/
 func _game_end():
-#	if(first == true):
-#		first = false
+	if(first == true):
+		first = false
 		$VictorySound.play()
 		emit_signal("game_end")
 		gameStopped = true
