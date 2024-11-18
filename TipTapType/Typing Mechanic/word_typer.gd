@@ -7,6 +7,7 @@ var enterred_word : String
 var characters_typed_succesfully : int
 var characters_typed : int
 var time_elapsed: float
+var timer_started : bool = false
 
 var gameStopped : bool
 const timerLength : int = 20
@@ -30,12 +31,16 @@ func _start(list: Array[String]):
 	upcoming_word = wordList.pick_random()
 	$UpcomingWord.text = upcoming_word
 
-	$"Play Timer/Timer".start(timerLength)
+#	$"Play Timer/Timer".start(timerLength)
 	$GameEndScreen.visible = false
 
 	
 func _unhandled_input(event: InputEvent) -> void:
+
 	if not gameStopped and event is InputEventKey and event.is_pressed() and not event.is_echo():
+		if not timer_started:
+			$"Play Timer/Timer".start(timerLength)
+			timer_started = true
 		var typed_event = event as InputEventKey
 		if typed_event.get_physical_keycode() == KEY_ENTER:
 			_on_word_submitted()
@@ -85,6 +90,7 @@ func _on_quit_button_pressed():
 
 func _on_reset_pressed():
 	$ClickSound.play()
+	timer_started = false
 	await get_tree().create_timer(0.25).timeout
 	if end_screen:
 		end_screen.queue_free()
