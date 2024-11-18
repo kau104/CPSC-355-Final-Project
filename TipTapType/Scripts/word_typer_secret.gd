@@ -28,7 +28,7 @@ var end_screen = null
 
 #* Edited:	Kenneth Ly Au											*/
 #* Changes:	Used to keep track of lives count and first is for the	*/
-#* 			stats screem.											*/
+#* 			stats screen.											*/
 var lives = 3
 var first = true
 #* Edited:	Kenneth Ly Au											*/
@@ -119,6 +119,8 @@ func _on_reset_pressed():
 		end_screen.queue_free()
 		end_screen = null
 	_start(wordList)
+	$"Play Timer/Timer".stop()
+	$"Play Timer/Timer".start(timerLength)
 
 func _on_end_pressed():
 	$ClickSound.play()
