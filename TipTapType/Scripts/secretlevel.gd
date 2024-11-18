@@ -49,7 +49,8 @@ func _ready():
 	populateList()
 	var wordTyper = $WordTyperSecret
 	wordTyper._start(word_list)
-	# Generically unlocks the next level on completion
+	GlobalLock.currentHub = "res://Scenes/Crossroads/crossroads.tscn"
+
 	
 #populates local word array with the data base file
 func populateList():

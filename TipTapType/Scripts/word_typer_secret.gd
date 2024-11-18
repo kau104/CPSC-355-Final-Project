@@ -107,6 +107,12 @@ func _on_quit_button_pressed():
 
 func _on_reset_pressed():
 	$ClickSound.play()
+		# Reset the lives and show all hearts again
+	lives = 3
+	$Heart1.show()
+	$Heart2.show()
+	$Heart3.show()
+	
 	await get_tree().create_timer(0.25).timeout
 	if end_screen:
 		end_screen.queue_free()
@@ -133,8 +139,8 @@ func _display_stats():
 #* Changes:	Added the if, so that it doesn't always try to	*/
 #*			display the stats scene							*/
 func _game_end():
-	if(first == true):
-		first = false
+#	if(first == true):
+#		first = false
 		$VictorySound.play()
 		emit_signal("game_end")
 		gameStopped = true
@@ -147,11 +153,19 @@ func _game_end():
 			(characters_typed_succesfully*60)/(5*time_elapsed)
 		)
 		$GameEndScreen.visible = true
+		$GameEndScreen/PlayAgainButton.visible = true
+		$GameEndScreen/PlayAgainButton.connect("pressed", Callable(self, "_on_play_again_button_pressed"))
 		if correct_words > 2:
 			# The set function can lookup a string and find the global variable 
 			# associated with it, and the second arguement is the new value of the var
 			# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
 			GlobalLock.set(GlobalLock.nextLevel, true)
+
+func _on_play_again_button_pressed():
+# Hide the Play Again button again
+	$GameEndScreen/PlayAgainButton.visible = false
+	_on_reset_pressed()
+
 
 #* Added:	Kenneth Ly Au												*/
 #* Notes:	This is the collision box detection. If the box collision	*/

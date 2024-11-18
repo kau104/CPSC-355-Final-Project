@@ -79,4 +79,5 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1yiko")
 text = "Quit"
 
+[connection signal="pressed" from="PlayAgainButton" to="PanelContainer/MarginContainer/VBoxContainer/StatsLabel" method="_on_play_again_button_pressed"]
 [connection signal="pressed" from="QuitButton" to="PanelContainer/MarginContainer/VBoxContainer/StatsLabel" method="_on_quit_button_pressed"]

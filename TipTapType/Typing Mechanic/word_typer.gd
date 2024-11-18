@@ -120,8 +120,17 @@ func _game_end():
 		(characters_typed_succesfully*60)/(5*time_elapsed)
 	)
 	$GameEndScreen.visible = true
+	$GameEndScreen/PlayAgainButton.visible = true 
+	$GameEndScreen/PlayAgainButton.connect("pressed", Callable(self, "_on_play_again_button_pressed"))
+
 	if correct_words > 2:
 		# The set function can lookup a string and find the global variable 
 		# associated with it, and the second arguement is the new value of the var
 		# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
 		GlobalLock.set(GlobalLock.nextLevel, true)
+		
+
+func _on_play_again_button_pressed():
+# Hide the Play Again button again
+	$GameEndScreen/PlayAgainButton.visible = false
+	_on_reset_pressed()
