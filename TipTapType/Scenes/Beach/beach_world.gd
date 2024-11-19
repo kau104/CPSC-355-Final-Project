@@ -19,6 +19,8 @@ func _ready() -> void:
 	$Control/OneButton.modulate.a = 0
 	$Control/TwoButton.modulate.a = 0
 	$Control/ThreeButton.modulate.a = 0
+	if GlobalLock.beach_hidden_object_collected:
+		$BeackKey.visible = false
 	# Add currentHub update for quit to work on stats endscreen
 	GlobalLock.currentHub = "res://Scenes/Beach/BeachWorld.tscn"
 
@@ -89,3 +91,9 @@ func _on_three_button_pressed() -> void:
 	else:
 		$ErrorSound.play()
 	pass
+
+
+func _on_beach_key_pressed() -> void:
+	$BeachKey.visible = false
+	GlobalLock.beach_hidden_object_collected = true
+	$DingSoundEffect.play()

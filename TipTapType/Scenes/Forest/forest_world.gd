@@ -13,6 +13,8 @@ extends Node
 var paused = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if GlobalLock.forest_hidden_object_collected:
+		$ForestKey.visible = false
 	pause_menu.hide()
 	$Control/OneButton.modulate.a = 0
 	$Control/ThreeButton.modulate.a = 0
@@ -85,3 +87,9 @@ func _on_three_button_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/Forest/ForestLevel3.tscn")
 	else:
 		$ErrorSound.play()
+
+
+func _on_forest_key_pressed() -> void:
+	$ForestKey.visible = false
+	GlobalLock.forest_hidden_object_collected = true
+	$DingSoundEffect.play()

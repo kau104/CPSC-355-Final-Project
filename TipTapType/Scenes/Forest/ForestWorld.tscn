@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cyro1c6rlxoan"]
+[gd_scene load_steps=14 format=3 uid="uid://cyro1c6rlxoan"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_world.gd" id="1_okryr"]
 [ext_resource type="Texture2D" uid="uid://ds23fde0inqfa" path="res://textures/L1 123 hub GUIDE.png" id="2_xojor"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://b7n4616keecxg" path="res://Scenes/Forest/Quit Forest.png" id="7_nyumy"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_ndg8c"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="9_emgb0"]
+[ext_resource type="Texture2D" uid="uid://bnyyj4lqqh8w3" path="res://textures/Secret Keys/SECRETKEY1.png" id="11_73uyb"]
+[ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="12_0qg7e"]
 
 [sub_resource type="Environment" id="Environment_l3key"]
 background_mode = 3
@@ -91,6 +93,20 @@ stream = ExtResource("8_ndg8c")
 [node name="ErrorSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_emgb0")
 
+[node name="ForestKey" type="TextureButton" parent="."]
+modulate = Color(2, 3, 2, 0.897)
+offset_left = 623.0
+offset_top = 927.0
+offset_right = 1122.0
+offset_bottom = 1551.0
+scale = Vector2(0.301303, 0.20137)
+tooltip_text = "Click Here!"
+texture_normal = ExtResource("11_73uyb")
+ignore_texture_size = true
+
+[node name="DingSoundEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_0qg7e")
+
 [connection signal="mouse_entered" from="Control/OneButton" to="." method="_on_one_button_mouse_entered"]
 [connection signal="mouse_exited" from="Control/OneButton" to="." method="_on_one_button_mouse_exited"]
 [connection signal="pressed" from="Control/OneButton" to="." method="_on_one_button_pressed"]
@@ -101,3 +117,4 @@ stream = ExtResource("9_emgb0")
 [connection signal="mouse_exited" from="Control/ThreeButton" to="." method="_on_three_button_mouse_exited"]
 [connection signal="pressed" from="Control/ThreeButton" to="." method="_on_three_button_pressed"]
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
+[connection signal="pressed" from="ForestKey" to="." method="_on_forest_key_pressed"]

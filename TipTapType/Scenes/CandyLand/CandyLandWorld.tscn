@@ -7,10 +7,10 @@
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="3_w8050"]
 [ext_resource type="Texture2D" uid="uid://bsjuhdjwib1tq" path="res://Scenes/CandyLand/2.png" id="4_4wxnj"]
 [ext_resource type="Texture2D" uid="uid://n4mqjj88sx1c" path="res://Scenes/CandyLand/3.png" id="5_i75ai"]
-[ext_resource type="Texture2D" uid="uid://pryxypnhg13h" path="res://textures/png-clipart-emoji-key-text-messaging-sms-sticker-keys-material-emoticon-thumbnail.png" id="5_ssn52"]
 [ext_resource type="Texture2D" uid="uid://dxk4np1fp7irx" path="res://Scenes/CandyLand/Quit Candy.png" id="6_wroer"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="6_y50vc"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="7_6j03s"]
+[ext_resource type="Texture2D" uid="uid://bfh7q88bwr3s0" path="res://textures/Secret Keys/SECRETKEY3.png" id="11_4sl26"]
 
 [sub_resource type="Environment" id="Environment_jicp4"]
 background_mode = 3
@@ -70,19 +70,20 @@ offset_bottom = 1030.0
 icon = ExtResource("6_wroer")
 flat = true
 
+[node name="CandyKey" type="TextureButton" parent="."]
+offset_left = 11.0
+offset_top = 919.0
+offset_right = 1931.0
+offset_bottom = 1999.0
+scale = Vector2(0.277348, 0.274218)
+texture_normal = ExtResource("11_4sl26")
+
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_tbl22")
 
 [node name="ErrorSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_w8050")
 volume_db = 20.0
-
-[node name="Button" type="Button" parent="."]
-offset_left = 1491.0
-offset_top = 646.0
-offset_right = 1847.0
-offset_bottom = 1002.0
-icon = ExtResource("5_ssn52")
 
 [node name="DingSoundEffect" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_y50vc")
@@ -114,4 +115,6 @@ environment = SubResource("Environment_jicp4")
 [connection signal="mouse_exited" from="Control/ThreeButton" to="." method="_on_three_button_mouse_exited"]
 [connection signal="pressed" from="Control/ThreeButton" to="." method="_on_three_button_pressed"]
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="CandyKey" to="." method="_on_one_button_mouse_entered"]
+[connection signal="mouse_exited" from="CandyKey" to="." method="_on_one_button_mouse_exited"]
+[connection signal="pressed" from="CandyKey" to="." method="_on_candy_key_pressed"]

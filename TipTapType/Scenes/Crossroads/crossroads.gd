@@ -5,7 +5,9 @@ extends Sprite2D
 
 func _ready():
 	MusicController.play_music()
-	if(GlobalLock._checkCandy_hidden_object_collected() == true):
+	if((GlobalLock._checkCandy_hidden_object_collected() == true)
+	and (GlobalLock._checkBeach_hidden_object_collected() == true)
+	and (GlobalLock._checkForest_hidden_object_collected() == true)):
 		$GoToSecretLevel.show()
 	# Hide the label initially
 	message_label.visible = false

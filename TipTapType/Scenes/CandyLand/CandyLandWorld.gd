@@ -16,7 +16,7 @@ var paused = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if GlobalLock.candy_hidden_object_collected:
-		$Button.visible = false
+		$CandyKey.visible = false
 	pause_menu.hide()
 	# Add currentHub update for quit to work on stats endscreen
 	GlobalLock.currentHub = "res://Scenes/CandyLand/CandyLandWorld.tscn"
@@ -62,8 +62,6 @@ func _on_one_button_pressed() -> void:
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel1.tscn")
 
-
-
 func _on_two_button_mouse_entered() -> void:
 	if(GlobalLock.candy_level2_unlocked):
 		$Control/TwoButton.modulate = Color(0.2, 2, .5, 1)
@@ -95,3 +93,9 @@ func _on_three_button_pressed() -> void:
 		await get_tree().create_timer(0.25).timeout
 		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel3.tscn")
 	$ErrorSound.play()
+
+
+func _on_candy_key_pressed() -> void:
+	$CandyKey.visible = false
+	GlobalLock.candy_hidden_object_collected = true
+	$DingSoundEffect.play()
