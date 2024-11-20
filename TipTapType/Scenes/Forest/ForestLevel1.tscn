@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dvf2ut0pxjxu1"]
+[gd_scene load_steps=13 format=3 uid="uid://dvf2ut0pxjxu1"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_level_1.gd" id="1_xdr86"]
 [ext_resource type="Texture2D" uid="uid://2u5xi1p6r8gv" path="res://Scenes/Forest/L1 1 Layout Guide.png" id="2_3f5qb"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bhc6tef50ftlx" path="res://Scenes/Forest/forest type area.png" id="8_bfqg4"]
 [ext_resource type="Texture2D" uid="uid://cvgifmno4c6gb" path="res://Scenes/Forest/forest word display.png" id="9_2y28a"]
 [ext_resource type="Texture2D" uid="uid://b7n4616keecxg" path="res://Scenes/Forest/Quit Forest.png" id="11_2cjyk"]
+[ext_resource type="Texture2D" uid="uid://diclqut25june" path="res://textures/Keyboard.png" id="12_df7mu"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -117,6 +118,11 @@ offset_left = 1442.05
 offset_top = 134.414
 offset_right = 1542.05
 offset_bottom = 184.414
+
+[node name="Keyboard" type="Sprite2D" parent="."]
+position = Vector2(807.153, 705.799)
+scale = Vector2(0.828076, 0.828076)
+texture = ExtResource("12_df7mu")
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 

@@ -71,8 +71,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Cat" type="AnimatedSprite2D" parent="MarginContainer/HBoxContainer/CenterContainer"]
-position = Vector2(381.25, 365)
-scale = Vector2(0.8, 0.8)
+position = Vector2(184, 492)
+scale = Vector2(1.20445, 1.17182)
 sprite_frames = SubResource("SpriteFrames_ewbf4")
 frame = 1
 frame_progress = 0.405592
