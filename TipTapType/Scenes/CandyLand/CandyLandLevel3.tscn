@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bejx5oevt0q2i"]
+[gd_scene load_steps=13 format=3 uid="uid://bejx5oevt0q2i"]
 
 [ext_resource type="Script" path="res://Scenes/CandyLand/candy_land_level_3.gd" id="1_8m01e"]
 [ext_resource type="Texture2D" uid="uid://cfk4j5jbkmat2" path="res://Scenes/CandyLand/L2 3 Layout Guide.png" id="2_imcs7"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dxk4np1fp7irx" path="res://Scenes/CandyLand/Quit Candy.png" id="7_51w2n"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="7_o2eag"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="8_314d1"]
+[ext_resource type="Texture2D" uid="uid://diclqut25june" path="res://textures/Keyboard.png" id="12_x5x03"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -112,6 +113,11 @@ volume_db = 10.0
 
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("7_o2eag")
+
+[node name="Keyboard" type="Sprite2D" parent="."]
+position = Vector2(809.614, 697.661)
+scale = Vector2(0.82, 0.735)
+texture = ExtResource("12_x5x03")
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 

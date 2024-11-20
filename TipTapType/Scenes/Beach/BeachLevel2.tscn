@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://4leuxwc0la7y"]
+[gd_scene load_steps=13 format=3 uid="uid://4leuxwc0la7y"]
 
 [ext_resource type="Script" path="res://Scenes/Beach/beach_level_2.gd" id="1_tbwvo"]
 [ext_resource type="Texture2D" uid="uid://cosmbgi2co6dy" path="res://Scenes/Beach/L3 2 Layout Guide.png" id="2_8wo3a"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="7_3byyg"]
 [ext_resource type="Texture2D" uid="uid://451f20ret8cl" path="res://Scenes/Beach/Quit Beach.png" id="7_ihey8"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_4y0jb"]
+[ext_resource type="Texture2D" uid="uid://diclqut25june" path="res://textures/Keyboard.png" id="12_3h5ao"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -117,6 +118,11 @@ volume_db = 10.0
 [node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("7_3byyg")
 volume_db = 10.0
+
+[node name="Keyboard" type="Sprite2D" parent="."]
+position = Vector2(808.793, 698.401)
+scale = Vector2(0.82, 0.735)
+texture = ExtResource("12_3h5ao")
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 
