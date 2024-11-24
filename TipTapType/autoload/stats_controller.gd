@@ -1,3 +1,5 @@
+# global autoload: stats_controller.gd
+
 extends Node
 var correct_words : int = 0
 var characters_typed : int = 0 

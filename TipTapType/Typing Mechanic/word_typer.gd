@@ -1,3 +1,6 @@
+# word_typer.gd
+# Main gameplay mechanic: handles the instances of current_word, next_word, game_end_scene
+
 extends Node2D
 var wordList : Array[String]
 var current_word : String
@@ -9,6 +12,7 @@ var characters_typed : int
 var time_elapsed: float
 var timer_started : bool = false
 var accuracy : float = 0
+var curr_index : int = -1
 
 var gameStopped : bool
 const timerLength : int = 20
@@ -27,15 +31,48 @@ func _start(list: Array[String]):
 	characters_typed = 0
 	accuracy = 0
 	gameStopped = false
-	
+	curr_index = 0
 	current_word = wordList.pick_random()
 	$CurrentWord.text = current_word
 	upcoming_word = wordList.pick_random()
 	$UpcomingWord.text = upcoming_word
-
+	highlightFinger(current_word[curr_index])
 #	$"Play Timer/Timer".start(timerLength)
 	$GameEndScreen.visible = false
 
+func highlightFinger(char):
+	char = char.to_lower()
+	match char:
+		'a', 'z', 'q', '1':
+			$LeftHand.frame = 5
+			$RightHand.frame = 0
+		's', 'x', 'w', '2':
+			$LeftHand.frame = 4
+			$RightHand.frame = 0
+		'd', 'c', 'e', '3':
+			$LeftHand.frame = 3
+			$RightHand.frame = 0
+		'f', 'v', 'r', '4', 't', 'g', 'b', '5':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+		'n', 'h', 'y', '6', '7', 'u', 'j', 'm':
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+		',', 'k', 'i', '8':
+			$LeftHand.frame = 0
+			$RightHand.frame = 3
+		'.', 'l', 'o', '9':
+			$LeftHand.frame = 0
+			$RightHand.frame = 4
+		'/', ';', 'p', '0', "'", '-', 'key_enter':
+			$LeftHand.frame = 0
+			$RightHand.frame = 5
+		' ':
+			$LeftHand.frame = 1
+			$RightHand.frame = 1
+		_:
+			$LeftHand.frame = 0
+			$RightHand.frame = 0
 	
 func _unhandled_input(event: InputEvent) -> void:
 
@@ -44,10 +81,22 @@ func _unhandled_input(event: InputEvent) -> void:
 			$"Play Timer/Timer".start(timerLength)
 			timer_started = true
 		var typed_event = event as InputEventKey
+		if typed_event.get_physical_keycode() == KEY_SHIFT or typed_event.get_physical_keycode() == KEY_TAB:
+			return
+		curr_index += 1
+		if curr_index >= current_word.length():  
+			highlightFinger('KEY_ENTER')
+		elif curr_index >= 0:
+			highlightFinger(current_word[curr_index])
 		if typed_event.get_physical_keycode() == KEY_ENTER:
+			curr_index = 0
 			_on_word_submitted()
 			return
 		if typed_event.get_physical_keycode() == KEY_BACKSPACE:
+			curr_index -= 2
+			if curr_index < 0: curr_index = 0
+			if curr_index < current_word.length():
+				highlightFinger(current_word[curr_index])
 			enterred_word = enterred_word.left(enterred_word.length()-1)
 			text_changed.emit(enterred_word)
 		var key_typed = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
@@ -68,6 +117,7 @@ func _on_word_submitted():
 		$UpcomingWord.text = upcoming_word
 		enterred_word = ""
 		text_changed.emit(enterred_word)
+		highlightFinger(current_word[curr_index])
 	else:
 		$WrongSound.play()
 		var letterStats = $TypingDisplay._on_word_typer_wrong_word_submitted(current_word, enterred_word)
@@ -79,7 +129,7 @@ func _on_word_submitted():
 		get_tree().paused = false
 		enterred_word = ""
 		text_changed.emit(enterred_word)
-
+		highlightFinger(current_word[curr_index])
 
 func _on_timer_timeout():
 	_game_end()

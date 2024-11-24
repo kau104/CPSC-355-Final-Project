@@ -1,6 +1,6 @@
 #************************************************************/
 #* Author:          Sheets, Arman	                        */
-#* Edited By:       Kenneth Ly Au                           */
+#* Edited By:       Kenneth Ly Au and Felicity              */
 #* Creation Date:   9/10/2024                               */
 #* Course:          CSC355 010                              */
 #* Professor:       Professor Demarco                       */

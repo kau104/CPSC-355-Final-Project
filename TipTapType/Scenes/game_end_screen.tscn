@@ -39,7 +39,7 @@ layout_mode = 2
 [node name="GameCompleteLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 60
-text = "Game Complete! 
+text = "Level Complete! 
 Play again?"
 horizontal_alignment = 1
 
@@ -58,7 +58,6 @@ offset_right = 913.0
 offset_bottom = 875.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
-tooltip_text = "Return to level select"
 theme_type_variation = &"FlatButton"
 theme_override_colors/font_hover_color = Color(0.766442, 0.990301, 0.774838, 1)
 theme_override_colors/font_pressed_color = Color(0, 0.517647, 0, 1)
@@ -72,6 +71,7 @@ offset_left = 1115.0
 offset_top = 797.0
 offset_right = 1228.0
 offset_bottom = 874.0
+tooltip_text = "Pick a different level!"
 theme_type_variation = &"FlatButton"
 theme_override_colors/font_hover_color = Color(0.952771, 0.785735, 0.720545, 1)
 theme_override_colors/font_pressed_color = Color(0.602713, 0.272836, 0.126765, 1)

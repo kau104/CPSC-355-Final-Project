@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bf2nrhqdi5xm4"]
+[gd_scene load_steps=9 format=3 uid="uid://bf2nrhqdi5xm4"]
 
 [ext_resource type="Texture2D" uid="uid://d1y6xxcp0vrbk" path="res://Scenes/CandyLand/L2 1 Layout Guide.png" id="1_3d7w7"]
 [ext_resource type="Script" path="res://Scenes/CandyLand/candy_land_level_1.gd" id="1_67hn5"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cxdk0n11iir85" path="res://Scenes/CandyLand/candy word display.png" id="5_r4vbw"]
 [ext_resource type="Texture2D" uid="uid://dxk4np1fp7irx" path="res://Scenes/CandyLand/Quit Candy.png" id="7_45ky2"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="8_pj6xl"]
+[ext_resource type="Texture2D" uid="uid://diclqut25june" path="res://textures/Keyboard.png" id="8_ukf0i"]
 
 [node name="Node2D2" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -93,6 +94,11 @@ offset_left = 1442.05
 offset_top = 134.414
 offset_right = 1542.05
 offset_bottom = 184.414
+
+[node name="Keyboard" type="Sprite2D" parent="."]
+position = Vector2(811.245, 693.503)
+scale = Vector2(0.820292, 0.733894)
+texture = ExtResource("8_ukf0i")
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 

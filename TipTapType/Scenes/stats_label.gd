@@ -1,3 +1,5 @@
+# stats_label.gd attached to node in GameEndScreen scene
+
 extends Label
 
 func _display_stats(correct_words: int, accuracy: float, wpm: float):

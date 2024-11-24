@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ck7j8yjr0xdt8"]
+[gd_scene load_steps=16 format=3 uid="uid://ck7j8yjr0xdt8"]
 
 [ext_resource type="Script" path="res://Typing Mechanic/word_typer.gd" id="1_dg0mf"]
 [ext_resource type="PackedScene" uid="uid://dmc7ib14kb0an" path="res://Scenes/game_end_screen.tscn" id="4_j3ysv"]
@@ -8,6 +8,38 @@
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="6_mygay"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="7_40sdg"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="8_ml0sn"]
+[ext_resource type="Texture2D" uid="uid://daxsqvik78ol" path="res://textures/HANDS/0.png" id="9_ae4d8"]
+[ext_resource type="Texture2D" uid="uid://fow6k0rrwqn1" path="res://textures/HANDS/1.png" id="10_cm8mo"]
+[ext_resource type="Texture2D" uid="uid://b2r1l6se408fb" path="res://textures/HANDS/2.png" id="11_nnf7f"]
+[ext_resource type="Texture2D" uid="uid://b28yl7aors1fs" path="res://textures/HANDS/3.png" id="12_k5u1t"]
+[ext_resource type="Texture2D" uid="uid://cfyp7oyxkylx0" path="res://textures/HANDS/4.png" id="13_5xwyu"]
+[ext_resource type="Texture2D" uid="uid://c0rfbl2vqijkb" path="res://textures/HANDS/5.png" id="14_57shs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mvqdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ae4d8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_cm8mo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nnf7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_k5u1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5xwyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_57shs")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="WordTyper" type="Node2D"]
 script = ExtResource("1_dg0mf")
@@ -118,6 +150,22 @@ stream = ExtResource("7_40sdg")
 
 [node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("8_ml0sn")
+
+[node name="LeftHand" type="AnimatedSprite2D" parent="."]
+top_level = true
+position = Vector2(305, 900)
+scale = Vector2(0.425416, 0.425416)
+sprite_frames = SubResource("SpriteFrames_mvqdx")
+frame = 5
+frame_progress = 1.0
+
+[node name="RightHand" type="AnimatedSprite2D" parent="."]
+top_level = true
+position = Vector2(1659, 902)
+scale = Vector2(0.425416, 0.425416)
+sprite_frames = SubResource("SpriteFrames_mvqdx")
+frame_progress = 0.202813
+flip_h = true
 
 [connection signal="text_changed" from="." to="TypingDisplay" method="_on_word_typer_text_changed"]
 [connection signal="timeout" from="Play Timer/Timer" to="." method="_on_timer_timeout"]

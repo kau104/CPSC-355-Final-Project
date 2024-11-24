@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dfx4u0d24wixi"]
+[gd_scene load_steps=13 format=3 uid="uid://dfx4u0d24wixi"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_level_2.gd" id="1_w2ock"]
 [ext_resource type="Texture2D" uid="uid://diwiesw4r1wxm" path="res://Scenes/Forest/L1 2 Layout Guide.png" id="2_685o8"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b7n4616keecxg" path="res://Scenes/Forest/Quit Forest.png" id="7_qaumq"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="7_waeik"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_8rsgd"]
+[ext_resource type="Texture2D" uid="uid://diclqut25june" path="res://textures/Keyboard.png" id="12_nf3qw"]
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(1.2191, 1.35166)
@@ -117,6 +118,11 @@ volume_db = 2.0
 [node name="WrongSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
 stream = ExtResource("6_wgpjv")
 volume_db = 10.0
+
+[node name="Keyboard" type="Sprite2D" parent="."]
+position = Vector2(811.245, 693.503)
+scale = Vector2(0.820292, 0.733894)
+texture = ExtResource("12_nf3qw")
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 
