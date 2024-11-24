@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bamypvvparqxf"]
+[gd_scene load_steps=13 format=3 uid="uid://bamypvvparqxf"]
 
 [ext_resource type="Script" path="res://Scripts/settings.gd" id="1_gelur"]
 [ext_resource type="Texture2D" uid="uid://bjt3fuav4gt1j" path="res://textures/title_background_art.png" id="2_ew2d7"]
@@ -8,6 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="5_cshfc"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="6_eap6u"]
 [ext_resource type="Texture2D" uid="uid://ct4opfomx2ild" path="res://textures/words and buttons/credits_art.png" id="7_jw1t8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5y8mm"]
+bg_color = Color(0.905882, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gw2q"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjh4r"]
+bg_color = Color(0.929412, 1, 0.964706, 1)
 
 [sub_resource type="Theme" id="Theme_f0cqa"]
 default_font_size = 50
@@ -44,22 +53,35 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(7.21866, 6.78124)
 
+[node name="StatsButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 793.0
+offset_top = 177.0
+offset_right = 1211.0
+offset_bottom = 317.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxFlat_5y8mm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0gw2q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjh4r")
+text = "Statistics"
+
 [node name="Button" type="TextureButton" parent="Control"]
 layout_mode = 0
-offset_left = 804.0
-offset_top = 897.0
-offset_right = 1428.0
-offset_bottom = 1175.0
+offset_left = 350.0
+offset_top = 840.0
+offset_right = 1178.0
+offset_bottom = 1250.0
 scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("4_6s31g")
-ignore_texture_size = true
+stretch_mode = 0
 
 [node name="CreditsButton" type="TextureButton" parent="Control"]
 layout_mode = 1
-offset_left = 780.0
-offset_top = 720.0
-offset_right = 1222.0
-offset_bottom = 924.0
+offset_left = 1155.0
+offset_top = 882.0
+offset_right = 1597.0
+offset_bottom = 1086.0
 scale = Vector2(0.75, 0.75)
 texture_normal = ExtResource("7_jw1t8")
 ignore_texture_size = true
@@ -107,6 +129,7 @@ stream = ExtResource("5_cshfc")
 [node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_eap6u")
 
+[connection signal="pressed" from="Control/StatsButton" to="." method="_on_stats_button_pressed"]
 [connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Control/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="value_changed" from="Control/ColorRect/HSlider" to="." method="_on_h_slider_value_changed"]

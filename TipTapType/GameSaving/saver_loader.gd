@@ -11,7 +11,11 @@ func save_game():
 	saved_game.beach2_unlocked = GlobalLock.beach_level2_unlocked
 	saved_game.beach3_unlocked = GlobalLock.beach_level3_unlocked
 	saved_game.candy_hidden_object = GlobalLock.candy_hidden_object_collected
-	
+	saved_game.beach_hidden_object = GlobalLock.beach_hidden_object_collected
+	saved_game.forest_hidden_object = GlobalLock.forest_hidden_object_collected
+	saved_game.global_words = StatsController.global_words
+	saved_game.global_chars = StatsController.global_chars
+	saved_game.global_chars_succ = StatsController.global_chars_succ
 	ResourceSaver.save(saved_game, "user://savegame.tres")
 
 func load_game():
@@ -26,7 +30,13 @@ func load_game():
 	GlobalLock.beach_level2_unlocked = saved_game.beach2_unlocked
 	GlobalLock.beach_level3_unlocked = saved_game.beach3_unlocked
 	GlobalLock.candy_hidden_object_collected = saved_game.candy_hidden_object
-	
+	GlobalLock.beach_hidden_object_collected = saved_game.beach_hidden_object
+	GlobalLock.forest_hidden_object_collected = saved_game.forest_hidden_object
+	StatsController.global_words = saved_game.global_words
+	StatsController.global_chars = saved_game.global_chars
+	StatsController.global_chars_succ = saved_game.global_chars_succ
+
+
 func new_game():
 	GlobalLock.candy_level2_unlocked = false
 	GlobalLock.candy_level3_unlocked = false
@@ -35,5 +45,8 @@ func new_game():
 	GlobalLock.beach_level2_unlocked = false
 	GlobalLock.beach_level3_unlocked = false
 	GlobalLock.candy_hidden_object_collected = false
-	
-	
+	GlobalLock.forest_hidden_object_collected = false
+	GlobalLock.beach_hidden_object_collected = false
+	StatsController.global_chars_succ = 0
+	StatsController.global_chars = 0
+	StatsController.global_words = 0

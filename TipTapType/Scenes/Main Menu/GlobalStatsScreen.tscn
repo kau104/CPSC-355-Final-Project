@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://cn0g7rpm02k55"]
+
+[ext_resource type="PackedScene" uid="uid://dmc7ib14kb0an" path="res://Scenes/game_end_screen.tscn" id="1_iq4w5"]
+[ext_resource type="Texture2D" uid="uid://e5jwiiaqmxmr" path="res://textures/L1 3 Background.png" id="2_v8wn8"]
+[ext_resource type="Script" path="res://Scenes/Main Menu/panel_container.gd" id="3_tf0v0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5u6oj"]
+texture = ExtResource("2_v8wn8")
+modulate_color = Color(0.32549, 0.741176, 0.839216, 1)
+
+[node name="GameEndScreen" instance=ExtResource("1_iq4w5")]
+
+[node name="PanelContainer" parent="." index="0"]
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 8.0
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5u6oj")
+script = ExtResource("3_tf0v0")
+
+[node name="GameCompleteLabel" parent="PanelContainer/MarginContainer/VBoxContainer" index="0"]
+text = "All Time Stats:"
+
+[node name="MainMenuButton" type="Button" parent="." index="1"]
+offset_left = 1297.0
+offset_top = 950.0
+offset_right = 1558.0
+offset_bottom = 1060.0
+theme_override_font_sizes/font_size = 35
+text = "Main Menu"
+
+[node name="PlayAgainButton" parent="." index="2"]
+visible = false
+
+[node name="QuitButton" parent="." index="3"]
+visible = false
+offset_left = 1390.0
+offset_top = 967.0
+offset_right = 1670.0
+offset_bottom = 1044.0
+text = "Main Menu"
+
+[connection signal="pressed" from="MainMenuButton" to="PanelContainer" method="_on_main_menu_button_pressed"]

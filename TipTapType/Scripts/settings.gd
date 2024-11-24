@@ -28,3 +28,7 @@ func _on_button_pressed() -> void:
 
 func _on_credits_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
+
+
+func _on_stats_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Main Menu/GlobalStatsScreen.tscn")

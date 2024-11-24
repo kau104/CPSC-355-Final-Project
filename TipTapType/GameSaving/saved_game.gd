@@ -8,3 +8,8 @@ extends Resource
 @export var beach2_unlocked:bool
 @export var beach3_unlocked:bool
 @export var candy_hidden_object:bool
+@export var beach_hidden_object:bool
+@export var forest_hidden_object:bool
+@export var global_words : int
+@export var global_chars : int
+@export var global_chars_succ : int

@@ -100,7 +100,8 @@ offset_top = 20.0
 offset_right = -173.0
 offset_bottom = 85.0
 size_flags_horizontal = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 3
 text = "Timer"
 metadata/_edit_use_anchors_ = true
 
@@ -156,8 +157,6 @@ top_level = true
 position = Vector2(305, 900)
 scale = Vector2(0.425416, 0.425416)
 sprite_frames = SubResource("SpriteFrames_mvqdx")
-frame = 5
-frame_progress = 1.0
 
 [node name="RightHand" type="AnimatedSprite2D" parent="."]
 top_level = true
