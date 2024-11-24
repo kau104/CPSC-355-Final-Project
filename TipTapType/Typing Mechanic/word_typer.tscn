@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ck7j8yjr0xdt8"]
+[gd_scene load_steps=51 format=3 uid="uid://ck7j8yjr0xdt8"]
 
 [ext_resource type="Script" path="res://Typing Mechanic/word_typer.gd" id="1_dg0mf"]
 [ext_resource type="PackedScene" uid="uid://dmc7ib14kb0an" path="res://Scenes/game_end_screen.tscn" id="4_j3ysv"]
@@ -14,6 +14,39 @@
 [ext_resource type="Texture2D" uid="uid://b28yl7aors1fs" path="res://textures/HANDS/3.png" id="12_k5u1t"]
 [ext_resource type="Texture2D" uid="uid://cfyp7oyxkylx0" path="res://textures/HANDS/4.png" id="13_5xwyu"]
 [ext_resource type="Texture2D" uid="uid://c0rfbl2vqijkb" path="res://textures/HANDS/5.png" id="14_57shs"]
+[ext_resource type="Texture2D" uid="uid://b0pujqevhlma5" path="res://textures/keyboard/2024_11_24_0hl_Kleki.png" id="15_5j4n6"]
+[ext_resource type="Texture2D" uid="uid://dpsj4iw8txp2f" path="res://textures/keyboard/2024_11_24_0hl_Kleki_02_p.png" id="16_8oyk3"]
+[ext_resource type="Texture2D" uid="uid://d1wc3wl2if86e" path="res://textures/keyboard/2024_11_24_0hl_Kleki_03_o.png" id="17_xsvxx"]
+[ext_resource type="Texture2D" uid="uid://ujvg7s5x2gr1" path="res://textures/keyboard/2024_11_24_0hl_Kleki_04_i.png" id="18_cy4lt"]
+[ext_resource type="Texture2D" uid="uid://cou3phdw7ev1d" path="res://textures/keyboard/2024_11_24_0hl_Kleki_05_u.png" id="19_fpwrq"]
+[ext_resource type="Texture2D" uid="uid://dq6ryli2n6v5m" path="res://textures/keyboard/2024_11_24_0hl_Kleki_06_y.png" id="20_q1y66"]
+[ext_resource type="Texture2D" uid="uid://cqi6y4dmh530m" path="res://textures/keyboard/2024_11_24_0hl_Kleki_07_t.png" id="21_polbb"]
+[ext_resource type="Texture2D" uid="uid://dlxqhe5q2a75v" path="res://textures/keyboard/2024_11_24_0hl_Kleki_08_r.png" id="22_chkna"]
+[ext_resource type="Texture2D" uid="uid://dy25ahj1xqii7" path="res://textures/keyboard/2024_11_24_0hl_Kleki_09_e.png" id="23_ge00b"]
+[ext_resource type="Texture2D" uid="uid://qqd6nw2kp8qk" path="res://textures/keyboard/2024_11_24_0hl_Kleki_10_w.png" id="24_7jmww"]
+[ext_resource type="Texture2D" uid="uid://bmp4kw1xnrqbb" path="res://textures/keyboard/2024_11_24_0hl_Kleki_11_q.png" id="25_51ijr"]
+[ext_resource type="Texture2D" uid="uid://dot7whm7v35de" path="res://textures/keyboard/2024_11_24_0hl_Kleki_12_a.png" id="26_6uqet"]
+[ext_resource type="Texture2D" uid="uid://872m82wlgn3r" path="res://textures/keyboard/2024_11_24_0hl_Kleki_13_s.png" id="27_p4kru"]
+[ext_resource type="Texture2D" uid="uid://bhwh4cgrbwmr8" path="res://textures/keyboard/2024_11_24_0hl_Kleki_14_d.png" id="28_g5b7b"]
+[ext_resource type="Texture2D" uid="uid://c82at4tsabldt" path="res://textures/keyboard/2024_11_24_0hl_Kleki_15_g.png" id="29_p8iuy"]
+[ext_resource type="Texture2D" uid="uid://dh70khm5d60lg" path="res://textures/keyboard/2024_11_24_0hl_Kleki_16_f.png" id="30_617p5"]
+[ext_resource type="Texture2D" uid="uid://ca2t1ucy83q0u" path="res://textures/keyboard/2024_11_24_0hq_Kleki_01_space.png" id="31_d68kn"]
+[ext_resource type="Texture2D" uid="uid://c1nqdkncfdgvl" path="res://textures/keyboard/2024_11_24_0hq_Kleki_02_shift.png" id="32_ghtvx"]
+[ext_resource type="Texture2D" uid="uid://c7wpec7q5bvy5" path="res://textures/keyboard/2024_11_24_0hq_Kleki_03_..png" id="33_a8d66"]
+[ext_resource type="Texture2D" uid="uid://gtn0k3rpep86" path="res://textures/keyboard/2024_11_24_0hq_Kleki_04_,.png" id="34_fei6w"]
+[ext_resource type="Texture2D" uid="uid://dd6b476dmofsy" path="res://textures/keyboard/2024_11_24_0hq_Kleki_05_m.png" id="35_i6vth"]
+[ext_resource type="Texture2D" uid="uid://bhag5j407j01q" path="res://textures/keyboard/2024_11_24_0hq_Kleki_06_n.png" id="36_ihrrv"]
+[ext_resource type="Texture2D" uid="uid://225d6l0d1tdp" path="res://textures/keyboard/2024_11_24_0hq_Kleki_07_b.png" id="37_8fah4"]
+[ext_resource type="Texture2D" uid="uid://dtjmfjwkdbdp7" path="res://textures/keyboard/2024_11_24_0hq_Kleki_08_v.png" id="38_de1hg"]
+[ext_resource type="Texture2D" uid="uid://cm2lkxb5td7y" path="res://textures/keyboard/2024_11_24_0hq_Kleki_09_c.png" id="39_nojlr"]
+[ext_resource type="Texture2D" uid="uid://c6mv1xci5ar0i" path="res://textures/keyboard/2024_11_24_0hq_Kleki_10_x.png" id="40_o25jj"]
+[ext_resource type="Texture2D" uid="uid://c4c2fuqamv7k8" path="res://textures/keyboard/2024_11_24_0hq_Kleki_11_z.png" id="41_0q5ct"]
+[ext_resource type="Texture2D" uid="uid://cigcl3a0ihgay" path="res://textures/keyboard/2024_11_24_0hq_Kleki_12_enter.png" id="42_72vjq"]
+[ext_resource type="Texture2D" uid="uid://qi40xs2l6vhs" path="res://textures/keyboard/2024_11_24_0hq_Kleki_13_l.png" id="43_4df8s"]
+[ext_resource type="Texture2D" uid="uid://f60s0kwwg2s3" path="res://textures/keyboard/2024_11_24_0ix_Kleki_01_apostrophy.png" id="44_bnk14"]
+[ext_resource type="Texture2D" uid="uid://d2v6ojii8t6k1" path="res://textures/keyboard/2024_11_24_0ix_Kleki_02_k.png" id="45_f5mje"]
+[ext_resource type="Texture2D" uid="uid://bq8dvpirfd33m" path="res://textures/keyboard/2024_11_24_0ix_Kleki_03_j.png" id="46_bmde4"]
+[ext_resource type="Texture2D" uid="uid://dwlegjdsjsno5" path="res://textures/keyboard/2024_11_24_0ix_Kleki_04_h.png" id="47_ab0k3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mvqdx"]
 animations = [{
@@ -41,6 +74,116 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_phnva"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_5j4n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_8oyk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xsvxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_cy4lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_fpwrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_q1y66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_polbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_chkna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ge00b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_7jmww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_51ijr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_6uqet")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_p4kru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_g5b7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_p8iuy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_617p5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_d68kn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_ghtvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_a8d66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_fei6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_i6vth")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ihrrv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_8fah4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_de1hg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_nojlr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_o25jj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_0q5ct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_72vjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_4df8s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_bnk14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_f5mje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_bmde4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_ab0k3")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pu1a8"]
+load_path = "res://.godot/imported/circle.png-4a59456dd508d8f8654dcd44a46b6012.ctex"
+
 [node name="WordTyper" type="Node2D"]
 script = ExtResource("1_dg0mf")
 
@@ -50,6 +193,7 @@ offset_top = 103.0
 offset_right = 866.0
 offset_bottom = 148.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
 text = "Word"
 scroll_active = false
 metadata/_edit_use_anchors_ = true
@@ -59,7 +203,7 @@ offset_left = 489.0
 offset_top = 33.0
 offset_right = 870.0
 offset_bottom = 78.0
-theme_override_colors/default_color = Color(0, 0, 0, 0.65)
+theme_override_colors/default_color = Color(0, 0, 0, 0.419608)
 text = "Next Word"
 scroll_active = false
 metadata/_edit_use_anchors_ = true
@@ -152,12 +296,6 @@ stream = ExtResource("7_40sdg")
 [node name="VictorySound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("8_ml0sn")
 
-[node name="LeftHand" type="AnimatedSprite2D" parent="."]
-top_level = true
-position = Vector2(305, 900)
-scale = Vector2(0.425416, 0.425416)
-sprite_frames = SubResource("SpriteFrames_mvqdx")
-
 [node name="RightHand" type="AnimatedSprite2D" parent="."]
 top_level = true
 position = Vector2(1659, 902)
@@ -165,6 +303,23 @@ scale = Vector2(0.425416, 0.425416)
 sprite_frames = SubResource("SpriteFrames_mvqdx")
 frame_progress = 0.202813
 flip_h = true
+
+[node name="Keyboard" type="AnimatedSprite2D" parent="RightHand"]
+position = Vector2(-1579.63, 79.9224)
+scale = Vector2(2.35064, 2.35064)
+sprite_frames = SubResource("SpriteFrames_phnva")
+
+[node name="LeftHand" type="AnimatedSprite2D" parent="."]
+top_level = true
+position = Vector2(305, 900)
+scale = Vector2(0.425416, 0.425416)
+sprite_frames = SubResource("SpriteFrames_mvqdx")
+
+[node name="Circle" type="Sprite2D" parent="."]
+top_level = true
+position = Vector2(841, 707)
+scale = Vector2(0.29, 0.26)
+texture = SubResource("CompressedTexture2D_pu1a8")
 
 [connection signal="text_changed" from="." to="TypingDisplay" method="_on_word_typer_text_changed"]
 [connection signal="timeout" from="Play Timer/Timer" to="." method="_on_timer_timeout"]

@@ -40,39 +40,181 @@ func _start(list: Array[String]):
 #	$"Play Timer/Timer".start(timerLength)
 	$GameEndScreen.visible = false
 
+# This took forever and ever -fb
 func highlightFinger(char):
 	char = char.to_lower()
 	match char:
-		'a', 'z', 'q', '1':
+		'a':
 			$LeftHand.frame = 5
 			$RightHand.frame = 0
-		's', 'x', 'w', '2':
+			$RightHand/Keyboard.frame = 11
+		'z':
+			$LeftHand.frame = 5
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 26
+		'q':
+			$LeftHand.frame = 5
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 10
+		'1':
+			$LeftHand.frame = 5
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 0
+
+		's':
 			$LeftHand.frame = 4
 			$RightHand.frame = 0
-		'd', 'c', 'e', '3':
+			$RightHand/Keyboard.frame = 12
+		'x':
+			$LeftHand.frame = 4
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 25
+		'w':
+			$LeftHand.frame = 4
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 9
+		'2':
+			$LeftHand.frame = 4
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 0
+
+		'd':
 			$LeftHand.frame = 3
 			$RightHand.frame = 0
-		'f', 'v', 'r', '4', 't', 'g', 'b', '5':
+			$RightHand/Keyboard.frame = 13
+		'c':
+			$LeftHand.frame = 3
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 24
+		'e':
+			$LeftHand.frame = 3
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 8
+		'3':
+			$LeftHand.frame = 3
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 0
+
+		'f':
 			$LeftHand.frame = 2
 			$RightHand.frame = 0
-		'n', 'h', 'y', '6', '7', 'u', 'j', 'm':
+			$RightHand/Keyboard.frame = 15
+		'v':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 23
+		'r':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 7
+		'4','5':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 0
+		't':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 6
+		'g':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 14
+		'b':
+			$LeftHand.frame = 2
+			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 22
+
+
+		'n':
 			$LeftHand.frame = 0
 			$RightHand.frame = 2
-		',', 'k', 'i', '8':
+			$RightHand/Keyboard.frame = 21
+		'h': 
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+			$RightHand/Keyboard.frame = 32
+		'y':
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+			$RightHand/Keyboard.frame = 5
+		'6', '7':
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+			$RightHand/Keyboard.frame = 0
+		'u':
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+			$RightHand/Keyboard.frame = 4
+		'j': 
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+			$RightHand/Keyboard.frame = 31
+		'm':
+			$LeftHand.frame = 0
+			$RightHand.frame = 2
+			$RightHand/Keyboard.frame = 20
+
+
+
+		',':
 			$LeftHand.frame = 0
 			$RightHand.frame = 3
-		'.', 'l', 'o', '9':
+			$RightHand/Keyboard.frame = 19
+		'k':
+			$LeftHand.frame = 0
+			$RightHand.frame = 3
+			$RightHand/Keyboard.frame = 30
+		'i':
+			$LeftHand.frame = 0
+			$RightHand.frame = 3
+			$RightHand/Keyboard.frame = 3
+		'8':
+			$LeftHand.frame = 0
+			$RightHand.frame = 3
+			$RightHand/Keyboard.frame = 0
+
+		'.':
 			$LeftHand.frame = 0
 			$RightHand.frame = 4
-		'/', ';', 'p', '0', "'", '-', 'key_enter':
+			$RightHand/Keyboard.frame = 18
+		'l':
+			$LeftHand.frame = 0
+			$RightHand.frame = 4
+			$RightHand/Keyboard.frame = 28
+		'o':
+			$LeftHand.frame = 0
+			$RightHand.frame = 4
+			$RightHand/Keyboard.frame = 2
+		'9':
+			$LeftHand.frame = 0
+			$RightHand.frame = 4
+			$RightHand/Keyboard.frame = 0
+
+		'p':
 			$LeftHand.frame = 0
 			$RightHand.frame = 5
+			$RightHand/Keyboard.frame = 1
+		"'",'"': 
+			$LeftHand.frame = 0
+			$RightHand.frame = 5
+			$RightHand/Keyboard.frame = 29
+		'/', ';', '-', '0':
+			$LeftHand.frame = 0
+			$RightHand.frame = 5
+			$RightHand/Keyboard.frame = 0
+		'key_enter':
+			$LeftHand.frame = 0
+			$RightHand.frame = 5
+			$RightHand/Keyboard.frame = 27
+
 		' ':
 			$LeftHand.frame = 1
 			$RightHand.frame = 1
+			$RightHand/Keyboard.frame = 16
 		_:
 			$LeftHand.frame = 0
 			$RightHand.frame = 0
+			$RightHand/Keyboard.frame = 0
 	
 func _unhandled_input(event: InputEvent) -> void:
 
