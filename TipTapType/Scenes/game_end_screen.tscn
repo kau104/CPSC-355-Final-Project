@@ -39,7 +39,8 @@ layout_mode = 2
 [node name="GameCompleteLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 60
-text = "Game Complete!"
+text = "Game Complete! 
+Play again?"
 horizontal_alignment = 1
 
 [node name="StatsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]

@@ -20,7 +20,7 @@ func _ready() -> void:
 	$Control/TwoButton.modulate.a = 0
 	$Control/ThreeButton.modulate.a = 0
 	if GlobalLock.beach_hidden_object_collected:
-		$BeackKey.visible = false
+		$BeachKey.visible = false
 	# Add currentHub update for quit to work on stats endscreen
 	GlobalLock.currentHub = "res://Scenes/Beach/BeachWorld.tscn"
 

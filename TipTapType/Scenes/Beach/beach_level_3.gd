@@ -42,7 +42,8 @@ func _ready():
 	MusicController.play_music()
 	populateList()
 	$WordTyper._start(word_list)
-	
+	GlobalLock.nextLevel = "world_complete"
+
 
 #this function contructs strings, char by char, until the level's word list is completed
 #not elegant but it works

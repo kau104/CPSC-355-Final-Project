@@ -16,6 +16,7 @@ var enterred_word : String
 var characters_typed_succesfully : int
 var characters_typed : int
 var time_elapsed: float
+var accuracy : float = 0
 
 var gameStopped : bool
 const timerLength : int = 20
@@ -133,9 +134,11 @@ func calcFinalStats():
 	pass
 	
 func _display_stats():
+	if characters_typed != 0:
+		accuracy = float(characters_typed_succesfully*100)/float(characters_typed)
 	$StatDisplay.clear()
 	$StatDisplay.add_text("Correct Words: %s\n" % correct_words)
-	$StatDisplay.add_text("Accuracy: %.2f%%\n" % (float(characters_typed_succesfully*100)/float(characters_typed)))
+	$StatDisplay.add_text("Accuracy: %0.2f%%\n" % accuracy)
 	time_elapsed = timerLength - $"Play Timer/Timer".time_left + 1
 	$StatDisplay.add_text("Words Per Minute: %d\n" % ((characters_typed_succesfully*60)/(5*time_elapsed)))
 
@@ -153,19 +156,24 @@ func _game_end():
 		await get_tree().create_timer(0.25).timeout
 		_display_stats()
 		$"Play Timer/Timer".stop()
+		StatsController.global_words += correct_words
+		StatsController.global_chars += characters_typed
+		StatsController.global_chars_succ += characters_typed_succesfully
 		$GameEndScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel._display_stats(
-			correct_words,
-			(float(characters_typed_succesfully*100)/float(characters_typed)),
-			(characters_typed_succesfully*60)/(5*time_elapsed)
-		)
+		correct_words,
+		accuracy,
+		(characters_typed_succesfully*60)/(5*time_elapsed)
+	)
 		$GameEndScreen.visible = true
-		$GameEndScreen/PlayAgainButton.visible = true
+		$GameEndScreen/PlayAgainButton.visible = true 
 		$GameEndScreen/PlayAgainButton.connect("pressed", Callable(self, "_on_play_again_button_pressed"))
 		if correct_words > 2:
 			# The set function can lookup a string and find the global variable 
 			# associated with it, and the second arguement is the new value of the var
 			# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
 			GlobalLock.set(GlobalLock.nextLevel, true)
+			$GameEndScreen/PanelContainer/MarginContainer/VBoxContainer/GameCompleteLabel.text = "You've defeated this world!
+			Congratulations!!"
 
 func _on_play_again_button_pressed():
 # Hide the Play Again button again

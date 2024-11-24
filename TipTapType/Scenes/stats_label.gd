@@ -1,11 +1,10 @@
 extends Label
 
 func _display_stats(correct_words: int, accuracy: float, wpm: float):
-	print(correct_words)
-	print("\n")
-	print(wpm)
-	print("\n")
-	print(accuracy)
+	print(StatsController.global_words)
+	print("chars\n")
+	print(StatsController.global_chars)
+
 	self.text = ("Stats:\n
 	Correct Words: %d\n
 	Accuracy: %0.2f%%\n
