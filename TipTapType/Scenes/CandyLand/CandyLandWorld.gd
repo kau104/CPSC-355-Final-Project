@@ -11,6 +11,10 @@ extends Node
 #variables use to access and use PauseMenu Script
 @onready var pause_menu = $PauseMenu
 var paused = false
+const PROGRESS0 = preload("res://textures/Progress Bar/ProgressBar0.png")
+const PROGRESS1 = preload("res://textures/Progress Bar/ProgressBar33.png")
+const PROGRESS2 = preload("res://textures/Progress Bar/ProgressBar66.png")
+const PROGRESS3 = preload("res://textures/Progress Bar/ProgressBar99.99.png")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -18,6 +22,16 @@ func _ready() -> void:
 	if GlobalLock.candy_hidden_object_collected:
 		$CandyKey.visible = false
 	pause_menu.hide()
+	
+	# Update progress bar
+	if GlobalLock.candy_world_completed:
+		$ProgressBar.texture = PROGRESS3
+	elif GlobalLock.candy_level3_unlocked:
+		$ProgressBar.texture = PROGRESS2
+	elif GlobalLock.candy_level2_unlocked:
+		$ProgressBar.texture = PROGRESS1
+	else:
+		$ProgressBar.texture = PROGRESS0
 	# Add currentHub update for quit to work on stats endscreen
 	GlobalLock.currentHub = "res://Scenes/CandyLand/CandyLandWorld.tscn"
 

@@ -42,7 +42,7 @@ func _ready():
 	MusicController.play_music()
 	populateList()
 	$WordTyper._start(word_list)
-	GlobalLock.nextLevel = "world_complete"
+	GlobalLock.nextLevel = "forest_world_completed"
 
 	
 
@@ -78,6 +78,7 @@ func populateList():
 # Edited by Kenneth Ly Au
 # Added delays and exit condition
 func end_game():
+	GlobalLock.forest_world_completed = true
 	get_tree().change_scene_to_file("res://Scenes/Forest/ForestWorld.tscn")
 	
 func _on_word_typer_exit():

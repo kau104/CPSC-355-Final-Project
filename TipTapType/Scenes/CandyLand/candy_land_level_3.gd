@@ -42,7 +42,7 @@ func _ready():
 	MusicController.play_candyMusic()
 	populateList()
 	$WordTyper._start(word_list)
-	GlobalLock.nextLevel = "world_complete"
+	GlobalLock.nextLevel = "candy_world_completed"
 
 
 #this function contructs strings, char by char, until the level's word list is completed
@@ -77,6 +77,7 @@ func populateList():
 # Edited by Kenneth Ly Au
 # Added delays and exit condition
 func end_game():
+	GlobalLock.candy_world_completed = true
 	get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandWorld.tscn")
 	
 func _on_word_typer_exit():

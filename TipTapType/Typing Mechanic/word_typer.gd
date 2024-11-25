@@ -247,6 +247,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	
 func _on_word_submitted():
+	enterred_word = enterred_word.strip_edges(true, true)
 	if enterred_word == current_word:
 		$CorrectSound.play()
 		correct_words += 1

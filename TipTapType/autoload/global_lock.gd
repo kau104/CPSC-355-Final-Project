@@ -12,12 +12,15 @@ extends Node
 ##declare your locks here
 var candy_level2_unlocked = false
 var candy_level3_unlocked = false
+var candy_world_completed = false
 
 var forest_level2_unlocked = false
 var forest_level3_unlocked = false
+var forest_world_completed = false
 
 var beach_level2_unlocked = false
 var beach_level3_unlocked = false
+var beach_world_completed = false
 
 var candy_hidden_object_collected = false
 var forest_hidden_object_collected = false

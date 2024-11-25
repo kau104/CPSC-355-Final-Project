@@ -6,10 +6,13 @@ func save_game():
 	
 	saved_game.candy2_unlocked = GlobalLock.candy_level2_unlocked
 	saved_game.candy3_unlocked = GlobalLock.candy_level3_unlocked
+	saved_game.candy_world_done = GlobalLock.candy_world_completed
 	saved_game.forest2_unlocked = GlobalLock.forest_level2_unlocked
 	saved_game.forest3_unlocked = GlobalLock.forest_level3_unlocked
+	saved_game.forest_world_done = GlobalLock.forest_world_completed
 	saved_game.beach2_unlocked = GlobalLock.beach_level2_unlocked
 	saved_game.beach3_unlocked = GlobalLock.beach_level3_unlocked
+	saved_game.beach_world_done = GlobalLock.beach_world_completed
 	saved_game.candy_hidden_object = GlobalLock.candy_hidden_object_collected
 	saved_game.beach_hidden_object = GlobalLock.beach_hidden_object_collected
 	saved_game.forest_hidden_object = GlobalLock.forest_hidden_object_collected
@@ -25,10 +28,13 @@ func load_game():
 	
 	GlobalLock.candy_level2_unlocked = saved_game.candy2_unlocked
 	GlobalLock.candy_level3_unlocked = saved_game.candy3_unlocked
+	GlobalLock.candy_world_completed = saved_game.candy_world_done
 	GlobalLock.forest_level2_unlocked = saved_game.forest2_unlocked
 	GlobalLock.forest_level3_unlocked = saved_game.forest3_unlocked
+	GlobalLock.forest_world_completed = saved_game.forest_world_done
 	GlobalLock.beach_level2_unlocked = saved_game.beach2_unlocked
 	GlobalLock.beach_level3_unlocked = saved_game.beach3_unlocked
+	GlobalLock.beach_world_completed = saved_game.beach_world_done
 	GlobalLock.candy_hidden_object_collected = saved_game.candy_hidden_object
 	GlobalLock.beach_hidden_object_collected = saved_game.beach_hidden_object
 	GlobalLock.forest_hidden_object_collected = saved_game.forest_hidden_object
@@ -40,10 +46,13 @@ func load_game():
 func new_game():
 	GlobalLock.candy_level2_unlocked = false
 	GlobalLock.candy_level3_unlocked = false
+	GlobalLock.candy_world_completed = false
 	GlobalLock.forest_level2_unlocked = false
 	GlobalLock.forest_level3_unlocked = false
+	GlobalLock.forest_world_completed = false
 	GlobalLock.beach_level2_unlocked = false
 	GlobalLock.beach_level3_unlocked = false
+	GlobalLock.beach_world_completed = false
 	GlobalLock.candy_hidden_object_collected = false
 	GlobalLock.forest_hidden_object_collected = false
 	GlobalLock.beach_hidden_object_collected = false
