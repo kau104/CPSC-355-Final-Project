@@ -2,6 +2,9 @@ extends Sprite2D
 
 @onready var idle_timer = $IdleTimer
 @onready var message_label = $Label
+@onready var PBC1 = $ProgressBarCrown
+@onready var PBC2 = $ProgressBarCrown2
+@onready var PBC3 = $ProgressBarCrown3
 
 func _ready():
 	MusicController.play_music()
@@ -10,7 +13,20 @@ func _ready():
 	and (GlobalLock._checkForest_hidden_object_collected() == true)):
 		$GoToSecretLevel.show()
 	# Hide the label initially
+	if(GlobalLock.candy_world_completed):
+		PBC3.show()
+	if(GlobalLock.forest_world_completed):
+		PBC1.show()
+	if(GlobalLock.beach_world_completed):
+		PBC2.show()
+	if((GlobalLock.candy_world_completed)
+	and (GlobalLock.forest_world_completed)
+	and (GlobalLock.beach_world_completed)):
+		$Label.set_size(Vector2(600,220))
+		$Label/LabelMessage.text = "Wow! \nYou defeated the whole game! \nCongrats, meow!"
+		return
 	message_label.visible = false
+
 
 func _on_idle_timer_timeout():
 	message_label.visible = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://chue3jswf8wtd"]
+[gd_scene load_steps=15 format=3 uid="uid://chue3jswf8wtd"]
 
 [ext_resource type="Script" path="res://Scenes/Beach/beach_world.gd" id="1_hwiob"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="2_jcn7y"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://denesmevjmpy5" path="res://textures/Secret Keys/SECRETKEY2test.png" id="10_c750m"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="11_fp7sl"]
 [ext_resource type="Texture2D" uid="uid://2xl6p15dyqo3" path="res://textures/Progress Bar/ProgressBar0.png" id="12_mdk17"]
+[ext_resource type="Texture2D" uid="uid://f82gfcib5uxc" path="res://textures/Progress Bar/ProgressBarCrown.png" id="13_4hpoq"]
 
 [sub_resource type="Environment" id="Environment_8g2qt"]
 background_mode = 3
@@ -98,8 +99,15 @@ texture_normal = ExtResource("10_c750m")
 stream = ExtResource("11_fp7sl")
 
 [node name="ProgressBar" type="Sprite2D" parent="."]
-position = Vector2(960, 930)
+modulate = Color(1, 0.607843, 0.980392, 1)
+position = Vector2(951, 86)
 texture = ExtResource("12_mdk17")
+
+[node name="ProgressBarCrown" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.990241, 0.541108, 0.292765, 1)
+position = Vector2(912, 49)
+texture = ExtResource("13_4hpoq")
 
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
 [connection signal="mouse_entered" from="Control/OneButton" to="." method="_on_one_button_mouse_entered"]

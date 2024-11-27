@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cpxh44prelmft"]
+[gd_scene load_steps=15 format=3 uid="uid://cpxh44prelmft"]
 
 [ext_resource type="Script" path="res://Scenes/CandyLand/CandyLandWorld.gd" id="1_jbntl"]
 [ext_resource type="Texture2D" uid="uid://dbd4ayj4151cj" path="res://textures/L2 123 hub guide.png" id="2_au0jn"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="7_6j03s"]
 [ext_resource type="Texture2D" uid="uid://bfh7q88bwr3s0" path="res://textures/Secret Keys/SECRETKEY3.png" id="11_4sl26"]
 [ext_resource type="Texture2D" uid="uid://2xl6p15dyqo3" path="res://textures/Progress Bar/ProgressBar0.png" id="12_xnesj"]
+[ext_resource type="Texture2D" uid="uid://f82gfcib5uxc" path="res://textures/Progress Bar/ProgressBarCrown.png" id="13_r18xq"]
 
 [sub_resource type="Environment" id="Environment_jicp4"]
 background_mode = 3
@@ -107,8 +108,13 @@ scale = Vector2(1.12, 1)
 environment = SubResource("Environment_jicp4")
 
 [node name="ProgressBar" type="Sprite2D" parent="."]
-position = Vector2(960, 890)
+position = Vector2(964, 81)
 texture = ExtResource("12_xnesj")
+
+[node name="ProgressBarCrown" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(966, 45)
+texture = ExtResource("13_r18xq")
 
 [connection signal="mouse_entered" from="Control/OneButton" to="." method="_on_one_button_mouse_entered"]
 [connection signal="mouse_exited" from="Control/OneButton" to="." method="_on_one_button_mouse_exited"]

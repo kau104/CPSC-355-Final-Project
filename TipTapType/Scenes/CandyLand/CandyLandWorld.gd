@@ -10,6 +10,8 @@ extends Node
 
 #variables use to access and use PauseMenu Script
 @onready var pause_menu = $PauseMenu
+@onready var PBC1 = $ProgressBarCrown
+
 var paused = false
 const PROGRESS0 = preload("res://textures/Progress Bar/ProgressBar0.png")
 const PROGRESS1 = preload("res://textures/Progress Bar/ProgressBar33.png")
@@ -26,6 +28,7 @@ func _ready() -> void:
 	# Update progress bar
 	if GlobalLock.candy_world_completed:
 		$ProgressBar.texture = PROGRESS3
+		PBC1.show()
 	elif GlobalLock.candy_level3_unlocked:
 		$ProgressBar.texture = PROGRESS2
 	elif GlobalLock.candy_level2_unlocked:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bkynpra8usck3"]
+[gd_scene load_steps=13 format=3 uid="uid://bkynpra8usck3"]
 
 [ext_resource type="Texture2D" uid="uid://dcstap8ouyyum" path="res://Scenes/Crossroads/Assets/Main menu hub BG.png" id="2_3neie"]
 [ext_resource type="Script" path="res://Scenes/Crossroads/crossroads.gd" id="2_avvp0"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dlhbbamy17nb7" path="res://Scenes/Crossroads/Assets/Castle Arrow.png" id="7_px5ib"]
 [ext_resource type="Texture2D" uid="uid://bspq71yrwp0ha" path="res://Scenes/Crossroads/Assets/Secret Arrow.png" id="9_qvvvo"]
 [ext_resource type="Texture2D" uid="uid://26a6dbjnq1om" path="res://Scenes/Crossroads/Assets/Speech bubble square small.png" id="10_2nyws"]
+[ext_resource type="Texture2D" uid="uid://f82gfcib5uxc" path="res://textures/Progress Bar/ProgressBarCrown.png" id="11_eq20u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hr6ab"]
 line_spacing = 6.0
@@ -57,10 +58,10 @@ icon = ExtResource("4_e2evy")
 flat = true
 
 [node name="GoToCandyLand" type="Button" parent="."]
-offset_left = 456.0
-offset_top = 57.0
-offset_right = 728.0
-offset_bottom = 426.0
+offset_left = 489.0
+offset_top = 54.0
+offset_right = 761.0
+offset_bottom = 423.0
 scale = Vector2(0.75, 0.75)
 focus_mode = 0
 icon = ExtResource("5_1uixc")
@@ -101,7 +102,7 @@ modulate = Color(0.968613, 0.980248, 0.976999, 1)
 offset_left = 263.0
 offset_top = -363.0
 offset_right = 948.0
-offset_bottom = -235.0
+offset_bottom = -244.0
 texture = ExtResource("10_2nyws")
 expand_mode = 1
 flip_h = true
@@ -109,10 +110,10 @@ flip_v = true
 
 [node name="LabelMessage" type="Label" parent="Label"]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 52.0
-offset_right = 629.0
-offset_bottom = 94.0
+offset_left = 81.0
+offset_top = 43.0
+offset_right = 654.0
+offset_bottom = 85.0
 text = "Click on a sign to travel to that location!"
 label_settings = SubResource("LabelSettings_hr6ab")
 
@@ -120,6 +121,28 @@ label_settings = SubResource("LabelSettings_hr6ab")
 wait_time = 2.5
 one_shot = true
 autostart = true
+
+[node name="ProgressBarCrown2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(289, 184)
+rotation = 0.568977
+scale = Vector2(0.76776, 0.768402)
+texture = ExtResource("11_eq20u")
+flip_h = true
+
+[node name="ProgressBarCrown3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(547, 110)
+rotation = -0.282743
+scale = Vector2(0.873441, 0.843581)
+texture = ExtResource("11_eq20u")
+flip_h = true
+
+[node name="ProgressBarCrown" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-164, 62)
+rotation = 0.284489
+texture = ExtResource("11_eq20u")
 
 [connection signal="pressed" from="GoToBeach" to="." method="_on_gotobeach_pressed"]
 [connection signal="pressed" from="GoToForest" to="." method="_on_gotoforest_pressed"]
