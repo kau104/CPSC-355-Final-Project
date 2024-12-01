@@ -1,30 +1,29 @@
 extends Node2D
 @onready var speech_bubble_scene = preload("res://Scenes/Tutorial Level/SpeechBubble.tscn")
-
+@onready var text_list1: Array[String] = ['Hi! Welcome to my Kingdom! \nMy name is King Purrsworth.',
+	"Let's teach you to type!", "Place your left fingers on the 'a', 's', 'd', and 'f' keys.", "And with your right hand, 
+	place your right fingers on the 'j', 'k','l', and ';' keys.", "This is called the home row, you will always return 
+	your fingers here after typing other letters.", "Let's try it out!"] 
+@onready var text_list2: Array[String] = ['testing 2']
 func _ready():
 	MusicController.play_tutorialMusic()
-	var arr: Array[String] = ["word1", "word2", "word3", "word4"]
+	var arr: Array[String] = ['a','s','d','f','j','k','l']
+	$WordTyper.setTimerLength(300)
 	$WordTyper._start(arr)
 	# Add currentHub update for quit to work on stats endscreen
 	GlobalLock.currentHub = "res://Scenes/Crossroads/crossroads.tscn"
+	show_speech_bubble(text_list1)
 
 
 func _on_word_typer_exit():
 	get_tree().change_scene_to_file("res://Scenes/Crossroads/crossroads.tscn")
 
-func show_speech_bubble(text: String, position: Vector2):
+func show_speech_bubble(text_list):
 	# Instance the speech bubble scene
 	var speech_bubble = speech_bubble_scene.instantiate()
-	
-	# Set the text on the speech bubble
-	speech_bubble.get_node("Label").text = text
-	
+	speech_bubble.set_text_list(text_list)
 	# Position the speech bubble
 	speech_bubble.position = position
 	
-	# Add the speech bubble to the current scene
 	add_child(speech_bubble)
 	
-	# Optional: Remove it after some time or trigger
-	await get_tree().create_timer(3).timeout
-	speech_bubble.queue_free()

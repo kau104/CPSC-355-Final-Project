@@ -61,6 +61,7 @@ offset_right = 1001.13
 offset_bottom = 112.325
 
 [node name="StatDisplay" parent="WordTyper" index="2"]
+visible = false
 offset_left = 18.8663
 offset_top = 230.827
 offset_right = 190.866
@@ -102,11 +103,11 @@ offset_bottom = 184.414
 [node name="ClickSound2" type="AudioStreamPlayer2D" parent="WordTyper"]
 stream = ExtResource("4_h68is")
 
-[node name="Control" parent="." instance=ExtResource("9_m2sjo")]
+[node name="SpeechBubble" parent="." instance=ExtResource("9_m2sjo")]
 offset_left = 375.687
-offset_top = 20.7153
+offset_top = 5.91865
 offset_right = 415.687
-offset_bottom = 60.7153
+offset_bottom = 45.9186
 
 [connection signal="exit" from="WordTyper" to="." method="_on_word_typer_exit"]
 [connection signal="game_end" from="WordTyper" to="." method="_on_game_end"]

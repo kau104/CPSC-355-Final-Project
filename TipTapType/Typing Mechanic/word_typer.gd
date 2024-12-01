@@ -15,7 +15,7 @@ var accuracy : float = 0
 var curr_index : int = -1
 
 var gameStopped : bool
-const timerLength : int = 20
+var timerLength : int = 20
 signal correct_word_submitted
 signal text_changed(text: String)
 signal exit
@@ -273,6 +273,10 @@ func _on_word_submitted():
 		enterred_word = ""
 		text_changed.emit(enterred_word)
 		highlightFinger(current_word[curr_index])
+
+func setTimerLength(x):
+	timerLength = x
+	
 
 func _on_timer_timeout():
 	_game_end()
