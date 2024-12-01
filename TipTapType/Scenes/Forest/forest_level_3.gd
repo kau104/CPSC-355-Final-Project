@@ -1,11 +1,10 @@
 #************************************************************/
-#* Author:          Anthony Alexi?                          */
-#* Edited By:       Kenneth Ly Au                           */
+#* Author:          Felicity/Kenneth/Arman                          */
 #* Creation Date:   9/10/2024                               */
 #* Course:          CSC355 010                              */
 #* Professor:       Professor Demarco                       */
 #* Assignment:      Capstone                                */
-#* Purpose:         CandyLand Level 1                       */
+#* Purpose:         forest level 3                 */
 #************************************************************/
 extends Node
 
