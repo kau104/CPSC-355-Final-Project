@@ -9,6 +9,7 @@ var is_typing: bool = false               # Tracks if typing animation is ongoin
 var full_text: String = ""                # Full sentence being typed out
 var displayed_text: String = ""           # Text currently shown on the Label
 var new_list
+var end_screen_instance = preload("res://Scenes/game_end_screen.tscn")
 
 func _ready():
 	update_text()  # Display the first sentence

@@ -61,7 +61,6 @@ offset_right = 1001.13
 offset_bottom = 112.325
 
 [node name="StatDisplay" parent="WordTyper" index="2"]
-visible = false
 offset_left = 18.8663
 offset_top = 230.827
 offset_right = 190.866
