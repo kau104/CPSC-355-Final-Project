@@ -19,6 +19,7 @@ const PROGRESS3 = preload("res://textures/Progress Bar/ProgressBar99.99.png")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	MusicController.play_forestMusic()
 	if GlobalLock.forest_hidden_object_collected:
 		$ForestKey.visible = false
 	pause_menu.hide()

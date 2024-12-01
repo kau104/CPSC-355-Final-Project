@@ -74,8 +74,8 @@
 	eol
 	
 	CandyLandLevel3
-	I don't like Cocoa, it is not sweet enough.
-	I love Milk Chocolate better than mint.
+	Cocoa is bad, it is too sweet.
+	Milk Chocolate better is mint.
 	Dark Chocolate taste gross and bad.
 	Hershey Bars are great, better King Size!
 	Please give me more than 5 Hershey's kisses.
