@@ -111,8 +111,13 @@ func _on_three_button_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/CandyLand/CandyLandLevel3.tscn")
 	$ErrorSound.play()
 
-
 func _on_candy_key_pressed() -> void:
 	$CandyKey.visible = false
 	GlobalLock.candy_hidden_object_collected = true
 	$DingSoundEffect.play()
+
+func _on_candy_key_mouse_entered() -> void:
+	$CandyKey.modulate = Color(2, 2, .1, 1)
+
+func _on_candy_key_mouse_exited() -> void:
+	$CandyKey.modulate = Color(.85,.85,.85,1)

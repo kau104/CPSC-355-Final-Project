@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://denesmevjmpy5"
-path="res://.godot/imported/SECRETKEY2test.png-24f6dccba62c4e99bb069898b00c4438.ctex"
+uid="uid://53wrelciw5j4"
+path="res://.godot/imported/Witch Cat.png-4c3123438c0d1f39149b5a69ecb619f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Secret Keys/SECRETKEY2test.png"
-dest_files=["res://.godot/imported/SECRETKEY2test.png-24f6dccba62c4e99bb069898b00c4438.ctex"]
+source_file="res://textures/Witch Cat.png"
+dest_files=["res://.godot/imported/Witch Cat.png-4c3123438c0d1f39149b5a69ecb619f0.ctex"]
 
 [params]
 

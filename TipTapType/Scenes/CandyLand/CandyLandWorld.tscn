@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dxk4np1fp7irx" path="res://Scenes/CandyLand/Quit Candy.png" id="6_wroer"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="6_y50vc"]
 [ext_resource type="PackedScene" uid="uid://cej6g1h8xm75b" path="res://Scenes/PauseMenu.tscn" id="7_6j03s"]
-[ext_resource type="Texture2D" uid="uid://bfh7q88bwr3s0" path="res://textures/Secret Keys/SECRETKEY3.png" id="11_4sl26"]
+[ext_resource type="Texture2D" uid="uid://bxocaua07pck3" path="res://textures/Secret Keys/SECRETKEY3.png" id="7_v7ck5"]
 [ext_resource type="Texture2D" uid="uid://2xl6p15dyqo3" path="res://textures/Progress Bar/ProgressBar0.png" id="12_xnesj"]
 [ext_resource type="Texture2D" uid="uid://f82gfcib5uxc" path="res://textures/Progress Bar/ProgressBarCrown.png" id="13_r18xq"]
 
@@ -73,12 +73,13 @@ icon = ExtResource("6_wroer")
 flat = true
 
 [node name="CandyKey" type="TextureButton" parent="."]
-offset_left = 11.0
-offset_top = 919.0
-offset_right = 1931.0
-offset_bottom = 1999.0
-scale = Vector2(0.277348, 0.274218)
-texture_normal = ExtResource("11_4sl26")
+modulate = Color(0.85, 0.85, 0.85, 1)
+offset_left = 705.0
+offset_top = 722.0
+offset_right = 1099.0
+offset_bottom = 1159.0
+scale = Vector2(0.117, 0.175)
+texture_normal = ExtResource("7_v7ck5")
 
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_tbl22")
@@ -126,6 +127,6 @@ texture = ExtResource("13_r18xq")
 [connection signal="mouse_exited" from="Control/ThreeButton" to="." method="_on_three_button_mouse_exited"]
 [connection signal="pressed" from="Control/ThreeButton" to="." method="_on_three_button_pressed"]
 [connection signal="pressed" from="Control/Exitbtn" to="." method="_on_exitbtn_pressed"]
-[connection signal="mouse_entered" from="CandyKey" to="." method="_on_one_button_mouse_entered"]
-[connection signal="mouse_exited" from="CandyKey" to="." method="_on_one_button_mouse_exited"]
+[connection signal="mouse_entered" from="CandyKey" to="." method="_on_candy_key_mouse_entered"]
+[connection signal="mouse_exited" from="CandyKey" to="." method="_on_candy_key_mouse_exited"]
 [connection signal="pressed" from="CandyKey" to="." method="_on_candy_key_pressed"]

@@ -19,6 +19,7 @@ const PROGRESS3 = preload("res://textures/Progress Bar/ProgressBar99.99.png")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#$Button.visible = false
 	MusicController.play_forestMusic()
 	if GlobalLock.forest_hidden_object_collected:
 		$ForestKey.visible = false
@@ -63,7 +64,7 @@ func _on_one_button_mouse_entered() -> void:
 	$Control/OneButton.modulate = Color(2,3,2,1)
 
 func _on_one_button_mouse_exited() -> void:
-	$Control/OneButton.modulate.a = 0
+	$Control/OneButton.modulate = Color(1,1,1,1)
 
 func _on_one_button_pressed() -> void:
 	$ClickSound.play()
@@ -78,7 +79,7 @@ func _on_two_button_mouse_entered() -> void:
 	else: $Control/TwoButton.modulate = Color(13, 1, 0, 1)
 
 func _on_two_button_mouse_exited() -> void:
-	$Control/TwoButton.modulate.a = 0
+	$Control/TwoButton.modulate = Color(1,1,1,1)
 
 func _on_two_button_pressed() -> void:
 	if(GlobalLock.forest_level2_unlocked):
@@ -96,7 +97,7 @@ func _on_three_button_mouse_entered() -> void:
 		$Control/ThreeButton.modulate = Color(2,3,2,1)
 	else: $Control/ThreeButton.modulate = Color(13, 1, 0, 1)
 func _on_three_button_mouse_exited() -> void:
-	$Control/ThreeButton.modulate.a = 0
+	$Control/ThreeButton.modulate = Color(1,1,1,1)
 
 func _on_three_button_pressed() -> void:
 	if(GlobalLock.forest_level3_unlocked):
@@ -110,3 +111,25 @@ func _on_forest_key_pressed() -> void:
 	$ForestKey.visible = false
 	GlobalLock.forest_hidden_object_collected = true
 	$DingSoundEffect.play()
+
+
+func _on_forest_key_mouse_entered() -> void:
+	$ForestKey.modulate = Color(2,3,2,.65)
+
+
+func _on_forest_key_mouse_exited() -> void:
+	$ForestKey.modulate = Color(1,1,1,1)
+
+
+func _on_button_pressed() -> void:
+	GlobalLock.candy_level2_unlocked = true
+	GlobalLock.candy_level3_unlocked = true
+	GlobalLock.candy_world_completed = true
+
+	GlobalLock.forest_level2_unlocked = true
+	GlobalLock.forest_level3_unlocked = true
+	GlobalLock.forest_world_completed = true
+
+	GlobalLock.beach_level2_unlocked = true
+	GlobalLock.beach_level3_unlocked = true
+	GlobalLock.beach_world_completed = true

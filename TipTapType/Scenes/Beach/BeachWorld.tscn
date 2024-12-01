@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cxunl0h1w023" path="res://Scenes/Beach/3.png" id="6_tsf3g"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="7_ln5x5"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="8_oj3qo"]
-[ext_resource type="Texture2D" uid="uid://denesmevjmpy5" path="res://textures/Secret Keys/SECRETKEY2test.png" id="10_c750m"]
+[ext_resource type="Texture2D" uid="uid://dgvtgimdrb51a" path="res://textures/Secret Keys/SECRETKEY2.png" id="10_ca4gb"]
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="11_fp7sl"]
 [ext_resource type="Texture2D" uid="uid://2xl6p15dyqo3" path="res://textures/Progress Bar/ProgressBar0.png" id="12_mdk17"]
 [ext_resource type="Texture2D" uid="uid://f82gfcib5uxc" path="res://textures/Progress Bar/ProgressBarCrown.png" id="13_4hpoq"]
@@ -88,12 +88,13 @@ stream = ExtResource("7_ln5x5")
 stream = ExtResource("8_oj3qo")
 
 [node name="BeachKey" type="TextureButton" parent="."]
-offset_left = 1790.0
-offset_top = 951.0
-offset_right = 3710.0
-offset_bottom = 2031.0
-scale = Vector2(0.341735, 0.292436)
-texture_normal = ExtResource("10_c750m")
+modulate = Color(1.5, 1.2, 1, 1)
+offset_left = 1531.0
+offset_top = 885.0
+offset_right = 1951.0
+offset_bottom = 1314.0
+scale = Vector2(0.3, 0.2)
+texture_normal = ExtResource("10_ca4gb")
 
 [node name="DingSoundEffect" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("11_fp7sl")
@@ -119,6 +120,6 @@ texture = ExtResource("13_4hpoq")
 [connection signal="mouse_entered" from="Control/ThreeButton" to="." method="_on_three_button_mouse_entered"]
 [connection signal="mouse_exited" from="Control/ThreeButton" to="." method="_on_three_button_mouse_exited"]
 [connection signal="pressed" from="Control/ThreeButton" to="." method="_on_three_button_pressed"]
-[connection signal="mouse_entered" from="BeachKey" to="." method="_on_one_button_mouse_entered"]
-[connection signal="mouse_exited" from="BeachKey" to="." method="_on_one_button_mouse_exited"]
+[connection signal="mouse_entered" from="BeachKey" to="." method="_on_beach_key_mouse_entered"]
+[connection signal="mouse_exited" from="BeachKey" to="." method="_on_beach_key_mouse_exited"]
 [connection signal="pressed" from="BeachKey" to="." method="_on_beach_key_pressed"]

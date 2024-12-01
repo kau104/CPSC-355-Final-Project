@@ -63,7 +63,7 @@ func _on_exitbtn_pressed() -> void:
 	
 	
 func _on_one_button_mouse_entered() -> void:
-	$Control/OneButton.modulate = Color(0.5,2,.8,1)
+	$Control/OneButton.modulate = Color(0,2,0,.65)
 
 func _on_one_button_mouse_exited() -> void:
 	$Control/OneButton.modulate.a = 0
@@ -77,8 +77,8 @@ func _on_one_button_pressed() -> void:
 
 func _on_two_button_mouse_entered() -> void:
 	if(GlobalLock.beach_level2_unlocked):
-		$Control/TwoButton.modulate = Color(0.5,2,.8,1)
-	else: $Control/TwoButton.modulate = Color(13, 1, 0, 1)
+		$Control/TwoButton.modulate = Color(0,2,0,.65)
+	else: $Control/TwoButton.modulate = Color(2.08,.18,0,.69)
 
 func _on_two_button_mouse_exited() -> void:
 	$Control/TwoButton.modulate.a = 0
@@ -89,14 +89,13 @@ func _on_two_button_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel2.tscn")
 	else:
 		$ErrorSound.play()
-		pass
 
 
 
 func _on_three_button_mouse_entered() -> void:
 	if(GlobalLock.beach_level3_unlocked):
-		$Control/ThreeButton.modulate = Color(0.5,2,.8,1)
-	else: $Control/ThreeButton.modulate = Color(13, 1, 0, 1)
+		$Control/ThreeButton.modulate = Color(0,2,0,.65)
+	else: $Control/ThreeButton.modulate = Color(2.08,.18,0,.69)
 func _on_three_button_mouse_exited() -> void:
 	$Control/ThreeButton.modulate.a = 0
 
@@ -106,10 +105,16 @@ func _on_three_button_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/Beach/BeachLevel3.tscn")
 	else:
 		$ErrorSound.play()
-	pass
 
 
 func _on_beach_key_pressed() -> void:
 	$BeachKey.visible = false
 	GlobalLock.beach_hidden_object_collected = true
 	$DingSoundEffect.play()
+
+
+func _on_beach_key_mouse_entered() -> void:
+	$BeachKey.modulate = Color(2,1.2,1.6,1)
+
+func _on_beach_key_mouse_exited() -> void:
+	$BeachKey.modulate = Color(1,1,1,1)
