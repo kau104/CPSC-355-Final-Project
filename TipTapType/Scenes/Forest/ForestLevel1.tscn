@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dvf2ut0pxjxu1"]
+[gd_scene load_steps=13 format=3 uid="uid://dvf2ut0pxjxu1"]
 
 [ext_resource type="Script" path="res://Scenes/Forest/forest_level_1.gd" id="1_xdr86"]
 [ext_resource type="Texture2D" uid="uid://2u5xi1p6r8gv" path="res://Scenes/Forest/L1 1 Layout Guide.png" id="2_3f5qb"]
@@ -7,9 +7,10 @@
 [ext_resource type="AudioStream" uid="uid://ddyka3viycie5" path="res://Sound/ding-126626.mp3" id="5_4h4gi"]
 [ext_resource type="AudioStream" uid="uid://bkffn1b3kv4us" path="res://Sound/error-126627 (mp3cut.net).mp3" id="6_se4mo"]
 [ext_resource type="AudioStream" uid="uid://c5sui3fqlroaa" path="res://Sound/ringtone-132673.mp3" id="7_qx0f5"]
+[ext_resource type="Texture2D" uid="uid://d0rkk4ppobndp" path="res://Scenes/Forest/forest type area LIGHT.png" id="8_7gpon"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="8_7yyt6"]
-[ext_resource type="Texture2D" uid="uid://bhc6tef50ftlx" path="res://Scenes/Forest/forest type area.png" id="8_bfqg4"]
-[ext_resource type="Texture2D" uid="uid://cvgifmno4c6gb" path="res://Scenes/Forest/forest word display.png" id="9_2y28a"]
+[ext_resource type="Texture2D" uid="uid://de6qg777vwy6s" path="res://Scenes/Forest/forest word display LIGHT.png" id="9_682hh"]
+[ext_resource type="Texture2D" uid="uid://ciw8g8be3exeq" path="res://Scenes/Forest/L1 3 Scoreboard LIGHT.png" id="10_yd33w"]
 [ext_resource type="Texture2D" uid="uid://b7n4616keecxg" path="res://Scenes/Forest/Quit Forest.png" id="11_2cjyk"]
 
 [node name="Node2D" type="Node2D"]
@@ -49,7 +50,7 @@ offset_left = 501.189
 offset_top = 516.402
 offset_right = 1115.19
 offset_bottom = 583.402
-texture = ExtResource("8_bfqg4")
+texture = ExtResource("8_7gpon")
 expand_mode = 1
 
 [node name="DisplayArea" type="TextureRect" parent="."]
@@ -62,7 +63,15 @@ offset_right = 975.498
 offset_bottom = 230.992
 grow_horizontal = 2
 size_flags_horizontal = 8
-texture = ExtResource("9_2y28a")
+texture = ExtResource("9_682hh")
+expand_mode = 1
+
+[node name="StatArea" type="TextureRect" parent="."]
+offset_left = -2.0
+offset_top = 123.0
+offset_right = 287.0
+offset_bottom = 658.0
+texture = ExtResource("10_yd33w")
 expand_mode = 1
 
 [node name="WordTyper" parent="." instance=ExtResource("4_dqxi0")]

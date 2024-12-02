@@ -8,7 +8,7 @@ func _display_stats(correct_words: int, accuracy: float, wpm: float):
 	print(StatsController.global_chars)
 
 	self.text = ("Stats:
-	Correct Words: %d\n
+	Correct Words: %d / 4\n
 	Accuracy: %0.2f%%\n
 	Words Per Minute: %0.2f" % [correct_words, accuracy, wpm]
 	)

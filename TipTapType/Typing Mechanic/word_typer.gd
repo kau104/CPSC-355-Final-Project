@@ -15,7 +15,7 @@ var accuracy : float = 0
 var curr_index : int = -1
 
 var gameStopped : bool
-var timerLength : int = 20
+var timerLength : int = 40
 signal correct_word_submitted
 signal text_changed(text: String)
 signal exit
@@ -38,7 +38,13 @@ func _start(list: Array[String]):
 	upcoming_word = wordList.pick_random()
 	$UpcomingWord.text = upcoming_word
 	highlightFinger(current_word[curr_index])
-#	$"Play Timer/Timer".start(timerLength)
+
+	# Set up stat display
+	$StatDisplay.clear()
+	$StatDisplay.add_text("Correct Words: 0\n")
+	$StatDisplay.add_text("Accuracy: 0%\n")
+	$StatDisplay.add_text("Words Per Minute: 0\n")
+	
 	$GameEndScreen.visible = false
 
 
@@ -163,7 +169,7 @@ func _game_end():
 	if GlobalLock.currentHub == "res://Scenes/Crossroads/crossroads.tscn":
 		get_parent().wordTyperidxSetter() # Inc word set in tutorial by one
 		get_parent().check()
-	if correct_words > 2:
+	if correct_words > 4:
 		# The set function can lookup a string and find the global variable 
 		# associated with it, and the second arguement is the new value of the var
 		# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"
