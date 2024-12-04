@@ -169,7 +169,7 @@ func _game_end():
 	if GlobalLock.currentHub == "res://Scenes/Crossroads/crossroads.tscn":
 		get_parent().wordTyperidxSetter() # Inc word set in tutorial by one
 		get_parent().check()
-	if correct_words > 4:
+	if correct_words >= 4:
 		# The set function can lookup a string and find the global variable 
 		# associated with it, and the second arguement is the new value of the var
 		# In every level, declare GlobalLock.nextLevel = "[levelname_level#_unlocked]"

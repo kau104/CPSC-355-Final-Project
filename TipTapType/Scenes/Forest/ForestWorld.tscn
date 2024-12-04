@@ -124,7 +124,6 @@ position = Vector2(966, 46)
 texture = ExtResource("14_h5tv8")
 
 [node name="Button" type="Button" parent="."]
-visible = false
 offset_left = 1828.0
 offset_top = 1040.0
 offset_right = 1911.0
