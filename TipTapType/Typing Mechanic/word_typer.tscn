@@ -271,7 +271,6 @@ offset_bottom = 110.0
 text = "RESET"
 
 [node name="End" type="Button" parent="Buttons"]
-visible = false
 layout_mode = 0
 offset_left = 1020.0
 offset_top = 115.0
