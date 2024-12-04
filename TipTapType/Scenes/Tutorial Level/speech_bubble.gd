@@ -3,7 +3,7 @@ extends Control
 @onready var label = $Label
 
 @export var text_list: Array[String] = []  # List of sentences to display
-@export var typing_speed: float = 0.05    # Time delay between characters
+var typing_speed: float = 0.05    # Time delay between characters
 var current_index: int = 0                # Current sentence index
 var is_typing: bool = false               # Tracks if typing animation is ongoing
 var full_text: String = ""                # Full sentence being typed out
@@ -34,7 +34,8 @@ func type_text(text: String):
 			break
 		displayed_text += char
 		label.text = displayed_text
-		await get_tree().create_timer(typing_speed).timeout
+		if is_inside_tree():
+			await get_tree().create_timer(typing_speed).timeout
 	is_typing = false
 	label.text = full_text  # Ensure full text is displayed at the end
 

@@ -224,7 +224,6 @@ offset_right = 905.0
 offset_bottom = 292.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
-text = "This is what you are typing"
 scroll_active = false
 script = ExtResource("5_q7dg4")
 metadata/_edit_use_anchors_ = true
