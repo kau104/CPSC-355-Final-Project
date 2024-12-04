@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://uey313wipwks"]
+[gd_scene load_steps=16 format=3 uid="uid://uey313wipwks"]
 
 [ext_resource type="Texture2D" uid="uid://fimauboen7vm" path="res://textures/words and buttons/title_art.png" id="1_h1qm5"]
 [ext_resource type="Script" path="res://Scenes/Main Menu/main_menu.gd" id="1_if1vu"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ctdufhgcbeqi1" path="res://textures/prototype/cat2.png" id="5_ou2gy"]
 [ext_resource type="Script" path="res://prototype stuff/cat.gd" id="6_j01ym"]
 [ext_resource type="Texture2D" uid="uid://be5smh844atsi" path="res://textures/prototype/cat3.png" id="6_ng4fq"]
+[ext_resource type="Texture2D" uid="uid://40tlibkp1uki" path="res://textures/words and buttons/Screenshot 2024-12-04 101336.png" id="7_go5da"]
 [ext_resource type="Texture2D" uid="uid://0rwq7rsituoa" path="res://textures/words and buttons/new_game_art.png" id="7_rolc4"]
 [ext_resource type="Texture2D" uid="uid://ck3vgf2pksi63" path="res://Scenes/Main Menu/load_game_art.png" id="8_xnef3"]
 [ext_resource type="AudioStream" uid="uid://cpttttwirdioq" path="res://Sound/mouse-click-153941.mp3" id="11_yogxb"]
@@ -77,6 +78,10 @@ sprite_frames = SubResource("SpriteFrames_ewbf4")
 frame = 1
 frame_progress = 0.405592
 script = ExtResource("6_j01ym")
+
+[node name="Screenshot2024-12-04101336" type="Sprite2D" parent="MarginContainer/HBoxContainer/CenterContainer"]
+position = Vector2(166, 187)
+texture = ExtResource("7_go5da")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2
